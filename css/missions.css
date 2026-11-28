@@ -1,0 +1,51 @@
+/* Shared mission stage primitives. Each mission builds a 16:9 .scene-box whose SVG background
+   uses viewBox 0 0 1600 900, so % positions of interactive items line up with the art. */
+.stage { display: grid; place-items: center; }
+.scene-box { position: relative; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; overflow: hidden; }
+.scene-box > svg.scene-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.abs { position: absolute; }
+.char { position: absolute; height: 22%; width: auto; filter: drop-shadow(0 10px 10px rgba(30, 10, 60, .25)); pointer-events: none; user-select: none; transition: left .9s ease-in-out, top .9s ease-in-out, transform .4s; }
+.char.bob { animation: bob 3s ease-in-out infinite; }
+.char.hop { animation: hop .6s ease-in-out 2; }
+.char.flip { transform: scaleX(-1); }
+@keyframes hop { 50% { transform: translateY(-14%); } }
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@keyframes pulse { 50% { transform: scale(1.08); } }
+@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes floaty { 50% { transform: translateY(-8px); } }
+.tap-target { cursor: pointer; }
+.tap-target:active { transform: scale(.96); }
+.wiggle { animation: wiggle .5s ease-in-out; }
+.pulse { animation: pulse 1.4s ease-in-out infinite; }
+.dragging { z-index: 50 !important; filter: drop-shadow(0 14px 14px rgba(0,0,0,.3)); cursor: grabbing; }
+.draggable { cursor: grab; touch-action: none; }
+.drop-hover { outline: 5px dashed #fff !important; outline-offset: 4px; background-color: rgba(255,255,255,.25) !important; }
+.glow-hint { box-shadow: 0 0 0 6px rgba(255, 230, 120, .9), 0 0 30px 10px rgba(255, 230, 120, .7) !important; animation: pulse 1.2s ease-in-out infinite; }
+.help-btn { position: absolute; z-index: 25; display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; padding: 10px 18px 10px 10px; font-family: var(--font-fun); font-weight: 800; color: var(--purple); box-shadow: var(--shadow); font-size: 1.1rem; animation: pop .4s; }
+.help-btn img { height: 44px; width: auto; }
+.bubble { position: absolute; background: #fff; border-radius: 22px; padding: 10px 16px; font-family: var(--font-fun); font-weight: 700; color: var(--ink); box-shadow: var(--shadow-sm); font-size: clamp(.9rem, 1.6vw, 1.2rem); animation: pop .35s; z-index: 15; max-width: 30%; }
+.bubble::after { content: ''; position: absolute; bottom: -12px; left: 24px; border: 12px solid transparent; border-top-color: #fff; border-bottom: 0; }
+.sparkle-burst { position: absolute; pointer-events: none; font-size: 2rem; animation: burst .9s ease-out forwards; z-index: 40; }
+@keyframes burst { 0% { transform: scale(.3); opacity: 1; } 100% { transform: scale(1.8) translateY(-30px); opacity: 0; } }
+.choice-card { position: absolute; background: #fff; border-radius: 26px; box-shadow: var(--shadow); display: grid; place-items: center; text-align: center; font-family: var(--font-fun); font-weight: 800; color: var(--purple); border: 5px solid #fff; transition: transform .2s; }
+.choice-card:hover { transform: translateY(-4px) scale(1.03); }
+.choice-card .cc-ic { font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1; }
+
+/* sky chime (World 1) */
+.chime-bar { position: absolute; top: 0; border-radius: 0 0 14px 14px; transform-origin: top center; cursor: pointer; box-shadow: inset -6px 0 0 rgba(0,0,0,.12), 0 6px 10px rgba(0,0,0,.15); }
+.chime-bar.ring { animation: sway .6s ease-in-out 2; }
+.cloth { position: absolute; cursor: grab; transition: transform .9s cubic-bezier(.5,-0.3,.6,1.2), opacity .9s; z-index: 6; }
+.cloth.off { transform: translate(60%, -120%) rotate(40deg); opacity: 0; pointer-events: none; }
+.drum { cursor: pointer; }
+.drum.boom { animation: pulse .25s ease-in-out; }
+
+/* bridge (World 2) */
+.plank { position: absolute; width: 8.5%; height: 4.4%; border-radius: 10px; background: linear-gradient(#C98B4E, #9A6233); border: 3px solid #7A4B2A; box-shadow: inset 0 3px 0 rgba(255,255,255,.25), 0 4px 6px rgba(0,0,0,.25); }
+.plank::before, .plank::after { content: ''; position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #5A3518; }
+.plank::before { left: 8px; } .plank::after { right: 8px; }
+.slot { position: absolute; width: 8.5%; height: 4.4%; border-radius: 10px; border: 3px dashed rgba(255,255,255,.9); background: rgba(255,255,255,.15); }
+.slot.filled { border-color: transparent; background: transparent; }
+.slot > .plank { position: absolute; inset: -3px; width: auto; height: auto; transform: none !important; }
+.fall { animation: fallDown 1.2s ease-in forwards; }
+@keyframes fallDown { 0% { transform: rotate(0); } 30% { transform: translateY(-10px) rotate(-8deg); } 100% { transform: translateY(260%) rotate(40deg); opacity: 0; } }
+.wobble { animation: wiggle .25s ease-in-out 4; }

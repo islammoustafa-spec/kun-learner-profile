@@ -1,0 +1,1550 @@
+[
+ {
+  "key": "a ball",
+  "text": "A ball!"
+ },
+ {
+  "key": "a balloon",
+  "text": "A balloon!"
+ },
+ {
+  "key": "a big sunflower",
+  "text": "A big sunflower!"
+ },
+ {
+  "key": "a boat",
+  "text": "A boat!"
+ },
+ {
+  "key": "a box",
+  "text": "A box!"
+ },
+ {
+  "key": "a car",
+  "text": "A car!"
+ },
+ {
+  "key": "a cat",
+  "text": "A cat!"
+ },
+ {
+  "key": "a guitar makes music when you strum its strings",
+  "text": "A guitar makes music when you strum its strings."
+ },
+ {
+  "key": "a little fish splashed and said look up",
+  "text": "A little fish splashed and said, \"Look up!\"!"
+ },
+ {
+  "key": "a little hole",
+  "text": "A little hole."
+ },
+ {
+  "key": "a piano has black and white keys",
+  "text": "A piano has black and white keys."
+ },
+ {
+  "key": "a propeller",
+  "text": "A propeller!"
+ },
+ {
+  "key": "a round pod",
+  "text": "A round pod!"
+ },
+ {
+  "key": "a sail",
+  "text": "A sail!"
+ },
+ {
+  "key": "a spring",
+  "text": "A spring!"
+ },
+ {
+  "key": "a trumpet goes toot toot when you blow it",
+  "text": "A trumpet goes toot toot when you blow it."
+ },
+ {
+  "key": "across the bridge is the friendship clubhouse",
+  "text": "Across the bridge is the friendship clubhouse."
+ },
+ {
+  "key": "adventures you went on",
+  "text": "Adventures you went on:!"
+ },
+ {
+  "key": "airplanes fly high above the clouds",
+  "text": "Airplanes fly high above the clouds."
+ },
+ {
+  "key": "all the lanterns are glowing",
+  "text": "All the lanterns are glowing!"
+ },
+ {
+  "key": "and over here something new is hiding under a cloth",
+  "text": "And over here, something new is hiding under a cloth."
+ },
+ {
+  "key": "animals",
+  "text": "Animals!"
+ },
+ {
+  "key": "anything you like",
+  "text": "Anything you like!"
+ },
+ {
+  "key": "ask kuni for help",
+  "text": "Ask KUNI for help!"
+ },
+ {
+  "key": "ask wiki for a hint",
+  "text": "Ask WIKI for a hint!"
+ },
+ {
+  "key": "ask wiki for help",
+  "text": "Ask WIKI for help!"
+ },
+ {
+  "key": "back",
+  "text": "Back!"
+ },
+ {
+  "key": "badges you found here",
+  "text": "Badges you found here:!"
+ },
+ {
+  "key": "bees visit flowers and make sweet honey",
+  "text": "Bees visit flowers and make sweet honey."
+ },
+ {
+  "key": "betti can't see it",
+  "text": "BETTI can't see it!"
+ },
+ {
+  "key": "betti is cheering for you",
+  "text": "BETTI is cheering for you!"
+ },
+ {
+  "key": "betti is making a party banner",
+  "text": "BETTI is making a party banner."
+ },
+ {
+  "key": "betti loves sharing and playing with friends",
+  "text": "BETTI loves sharing and playing with friends."
+ },
+ {
+  "key": "betti loves telling ideas so friends understand",
+  "text": "BETTI loves telling ideas so friends understand."
+ },
+ {
+  "key": "betti's drawing board",
+  "text": "BETTI's drawing board!"
+ },
+ {
+  "key": "betti's turn",
+  "text": "BETTI's turn!"
+ },
+ {
+  "key": "blue",
+  "text": "Blue!"
+ },
+ {
+  "key": "boing boing boing",
+  "text": "Boing, boing, boing!"
+ },
+ {
+  "key": "boom boom",
+  "text": "Boom, boom!"
+ },
+ {
+  "key": "bricks stack up to make strong walls",
+  "text": "Bricks stack up to make strong walls."
+ },
+ {
+  "key": "bridges help us cross rivers",
+  "text": "Bridges help us cross rivers."
+ },
+ {
+  "key": "build a machine to carry it",
+  "text": "Build a machine to carry it!"
+ },
+ {
+  "key": "build plate",
+  "text": "Build plate!"
+ },
+ {
+  "key": "building",
+  "text": "Building!"
+ },
+ {
+  "key": "but the pattern on the belt is not finished",
+  "text": "But the pattern on the belt is not finished."
+ },
+ {
+  "key": "by a house",
+  "text": "By a house!"
+ },
+ {
+  "key": "can i use the blue paint please",
+  "text": "Can I use the blue paint, please?"
+ },
+ {
+  "key": "can the marble reach the star cup",
+  "text": "Can the marble reach the star cup?"
+ },
+ {
+  "key": "caring",
+  "text": "Caring!"
+ },
+ {
+  "key": "cars go beep beep on the road",
+  "text": "Cars go beep beep on the road!"
+ },
+ {
+  "key": "castles have tall towers and thick walls",
+  "text": "Castles have tall towers and thick walls."
+ },
+ {
+  "key": "choo choo",
+  "text": "Choo choo!"
+ },
+ {
+  "key": "click clack",
+  "text": "Click, clack!"
+ },
+ {
+  "key": "communicator",
+  "text": "Communicator!"
+ },
+ {
+  "key": "compass",
+  "text": "Compass!"
+ },
+ {
+  "key": "continue later",
+  "text": "Continue later!"
+ },
+ {
+  "key": "cooperative",
+  "text": "Cooperative!"
+ },
+ {
+  "key": "cranes lift heavy things up high",
+  "text": "Cranes lift heavy things up high."
+ },
+ {
+  "key": "curious explorer",
+  "text": "Curious explorer!"
+ },
+ {
+  "key": "dig dig",
+  "text": "Dig, dig!"
+ },
+ {
+  "key": "discovery card",
+  "text": "Discovery card!"
+ },
+ {
+  "key": "do you want to listen to the story or look at the pictures",
+  "text": "Do you want to listen to the story, or look at the pictures?"
+ },
+ {
+  "key": "do you want to take a little break",
+  "text": "Do you want to take a little break?"
+ },
+ {
+  "key": "drag a piece from the table to an empty spot",
+  "text": "Drag a piece from the table to an empty spot."
+ },
+ {
+  "key": "drag a plank into an empty space",
+  "text": "Drag a plank into an empty space."
+ },
+ {
+  "key": "drag parts onto the blue plate",
+  "text": "Drag parts onto the blue plate."
+ },
+ {
+  "key": "drag parts onto the blue plate to build a machine",
+  "text": "Drag parts onto the blue plate to build a machine."
+ },
+ {
+  "key": "drag the pieces into the empty spots",
+  "text": "Drag the pieces into the empty spots."
+ },
+ {
+  "key": "drag the tools to the garden to grow your sunflower",
+  "text": "Drag the tools to the garden to grow your sunflower."
+ },
+ {
+  "key": "drag the wooden planks into the empty spaces",
+  "text": "Drag the wooden planks into the empty spaces."
+ },
+ {
+  "key": "drums keep the beat",
+  "text": "Drums keep the beat."
+ },
+ {
+  "key": "elephants use their long trunks like a hand",
+  "text": "Elephants use their long trunks like a hand."
+ },
+ {
+  "key": "empty spot",
+  "text": "Empty spot!"
+ },
+ {
+  "key": "enter",
+  "text": "Enter!"
+ },
+ {
+  "key": "everyone is at the party",
+  "text": "Everyone is at the party!"
+ },
+ {
+  "key": "fire trucks have long ladders and loud sirens",
+  "text": "Fire trucks have long ladders and loud sirens."
+ },
+ {
+  "key": "friends are getting ready for a party",
+  "text": "Friends are getting ready for a party!"
+ },
+ {
+  "key": "friends you met",
+  "text": "Friends you met:!"
+ },
+ {
+  "key": "garden soil",
+  "text": "Garden soil!"
+ },
+ {
+  "key": "giraffes have the longest necks of all animals",
+  "text": "Giraffes have the longest necks of all animals."
+ },
+ {
+  "key": "go",
+  "text": "Go!"
+ },
+ {
+  "key": "go on adventures to find them",
+  "text": "Go on adventures to find them."
+ },
+ {
+  "key": "go to the party",
+  "text": "Go to the party!"
+ },
+ {
+  "key": "good morning",
+  "text": "Good morning!"
+ },
+ {
+  "key": "green",
+  "text": "Green!"
+ },
+ {
+  "key": "hear it again",
+  "text": "Hear it again!"
+ },
+ {
+  "key": "here are the picture steps",
+  "text": "Here are the picture steps."
+ },
+ {
+  "key": "here goes kuni",
+  "text": "Here goes KUNI..."
+ },
+ {
+  "key": "here is a new pattern",
+  "text": "Here is a new pattern."
+ },
+ {
+  "key": "here is kuni's drum",
+  "text": "Here is KUNI's drum."
+ },
+ {
+  "key": "here is lumi's idea all built",
+  "text": "Here is LUMI's idea, all built!"
+ },
+ {
+  "key": "here is wiki's plan",
+  "text": "Here is WIKI's plan."
+ },
+ {
+  "key": "here is your badge shelf",
+  "text": "Here is your badge shelf!"
+ },
+ {
+  "key": "hi",
+  "text": "Hi!"
+ },
+ {
+  "key": "high on the mountain the sun is coming up",
+  "text": "High on the mountain, the sun is coming up."
+ },
+ {
+  "key": "hmm let's look again",
+  "text": "Hmm, let's look again."
+ },
+ {
+  "key": "hooray",
+  "text": "Hooray!"
+ },
+ {
+  "key": "hop hop over the river",
+  "text": "Hop, hop, over the river!"
+ },
+ {
+  "key": "i drew it",
+  "text": "I drew it!"
+ },
+ {
+  "key": "i will paint the next one",
+  "text": "I will paint the next one."
+ },
+ {
+  "key": "i'll use purple",
+  "text": "I'll use purple."
+ },
+ {
+  "key": "in the idea workshop gears turn and light bulbs glow",
+  "text": "In the idea workshop, gears turn and light bulbs glow."
+ },
+ {
+  "key": "independent",
+  "text": "Independent!"
+ },
+ {
+  "key": "initiator",
+  "text": "Initiator!"
+ },
+ {
+  "key": "innovator",
+  "text": "Innovator!"
+ },
+ {
+  "key": "inside the star observatory a big telescope can look at anything you love",
+  "text": "Inside the star observatory, a big telescope can look at anything you love!"
+ },
+ {
+  "key": "into the soft basket",
+  "text": "Into the soft basket."
+ },
+ {
+  "key": "is it just like your picture",
+  "text": "Is it just like your picture?"
+ },
+ {
+  "key": "it is camp time",
+  "text": "It is camp time!"
+ },
+ {
+  "key": "it is free time",
+  "text": "It is free time."
+ },
+ {
+  "key": "it's free time at camp",
+  "text": "It's free time at camp!"
+ },
+ {
+  "key": "keep exploring",
+  "text": "Keep exploring!"
+ },
+ {
+  "key": "kuni and wiki are building and growing things here",
+  "text": "KUNI and WIKI are building and growing things here!"
+ },
+ {
+  "key": "kuni is cheering for you",
+  "text": "KUNI is cheering for you!"
+ },
+ {
+  "key": "kuni is safe",
+  "text": "KUNI is safe."
+ },
+ {
+  "key": "kuni is walking to the party at the clubhouse",
+  "text": "KUNI is walking to the party at the clubhouse."
+ },
+ {
+  "key": "kuni loves helping friends who need it",
+  "text": "KUNI loves helping friends who need it."
+ },
+ {
+  "key": "kuni made it across to the treehouse",
+  "text": "KUNI made it across to the treehouse!"
+ },
+ {
+  "key": "kuni tries first then asks for help",
+  "text": "KUNI tries first, then asks for help."
+ },
+ {
+  "key": "kuni wants to visit the treehouse",
+  "text": "KUNI wants to visit the treehouse."
+ },
+ {
+  "key": "kuni will hold the ropes",
+  "text": "KUNI will hold the ropes."
+ },
+ {
+  "key": "kuni's bridge fell",
+  "text": "KUNI's bridge fell!"
+ },
+ {
+  "key": "kuni's drum",
+  "text": "KUNI's drum!"
+ },
+ {
+  "key": "kuni's friend novi dropped the star cookies",
+  "text": "KUNI's friend NOVI dropped the star cookies."
+ },
+ {
+  "key": "let's build a bridge",
+  "text": "Let's build a bridge!"
+ },
+ {
+  "key": "let's explore another one",
+  "text": "Let's explore another one!"
+ },
+ {
+  "key": "let's explore another world",
+  "text": "Let's explore another world!"
+ },
+ {
+  "key": "let's paint the flags together and take turns",
+  "text": "Let's paint the flags together and take turns."
+ },
+ {
+  "key": "lexi flew up and got it",
+  "text": "LEXI flew up and got it."
+ },
+ {
+  "key": "lexi is cheering for you",
+  "text": "LEXI is cheering for you!"
+ },
+ {
+  "key": "lexi looked by the river",
+  "text": "LEXI looked by the river."
+ },
+ {
+  "key": "lexi looked in the tall grass",
+  "text": "LEXI looked in the tall grass."
+ },
+ {
+  "key": "lexi loves choosing and starting on their own",
+  "text": "LEXI loves choosing and starting on their own."
+ },
+ {
+  "key": "lexi loves exploring favourite things",
+  "text": "LEXI loves exploring favourite things."
+ },
+ {
+  "key": "lexi loves trying new things",
+  "text": "LEXI loves trying new things."
+ },
+ {
+  "key": "lexi was flying over the camp",
+  "text": "LEXI was flying over the camp."
+ },
+ {
+  "key": "lights",
+  "text": "Lights!"
+ },
+ {
+  "key": "lions live in big families",
+  "text": "Lions live in big families."
+ },
+ {
+  "key": "listen",
+  "text": "Listen!"
+ },
+ {
+  "key": "listen to the story",
+  "text": "Listen to the story!"
+ },
+ {
+  "key": "look",
+  "text": "Look!"
+ },
+ {
+  "key": "look again",
+  "text": "Look again!"
+ },
+ {
+  "key": "look at something else",
+  "text": "Look at something else!"
+ },
+ {
+  "key": "look at the pictures",
+  "text": "Look at the pictures!"
+ },
+ {
+  "key": "lumi is cheering for you",
+  "text": "LUMI is cheering for you!"
+ },
+ {
+  "key": "lumi loves making brand new ideas",
+  "text": "LUMI loves making brand-new ideas."
+ },
+ {
+  "key": "lumi wiki and betti have jobs for you",
+  "text": "LUMI, WIKI and BETTI have jobs for you!"
+ },
+ {
+  "key": "lumi's gear machine makes toys",
+  "text": "LUMI's gear machine makes toys."
+ },
+ {
+  "key": "meet betti",
+  "text": "Meet BETTI!"
+ },
+ {
+  "key": "meet kuni",
+  "text": "Meet KUNI!"
+ },
+ {
+  "key": "meet lexi",
+  "text": "Meet LEXI!"
+ },
+ {
+  "key": "meet lumi",
+  "text": "Meet LUMI!"
+ },
+ {
+  "key": "meet novi",
+  "text": "Meet NOVI!"
+ },
+ {
+  "key": "meet wiki",
+  "text": "Meet WIKI!"
+ },
+ {
+  "key": "more adventures are waiting",
+  "text": "More adventures are waiting!"
+ },
+ {
+  "key": "mushrooms grow in shady damp places",
+  "text": "Mushrooms grow in shady, damp places."
+ },
+ {
+  "key": "music",
+  "text": "Music!"
+ },
+ {
+  "key": "new badges for your shelf",
+  "text": "New badges for your shelf!"
+ },
+ {
+  "key": "new badges on your shelf",
+  "text": "New badges on your shelf!"
+ },
+ {
+  "key": "next page",
+  "text": "Next page!"
+ },
+ {
+  "key": "novi is cheering for you",
+  "text": "NOVI is cheering for you!"
+ },
+ {
+  "key": "novi is waiting for this parcel across the river",
+  "text": "NOVI is waiting for this parcel, across the river."
+ },
+ {
+  "key": "novi keeps going even when it is tricky",
+  "text": "NOVI keeps going, even when it is tricky."
+ },
+ {
+  "key": "novi says thank you",
+  "text": "NOVI says thank you!"
+ },
+ {
+  "key": "novi's star cookies jumped back into the basket",
+  "text": "NOVI's star cookies jumped back into the basket!"
+ },
+ {
+  "key": "now you choose",
+  "text": "Now you choose!"
+ },
+ {
+  "key": "oh no",
+  "text": "Oh no!"
+ },
+ {
+  "key": "on a boat",
+  "text": "On a boat!"
+ },
+ {
+  "key": "one two three",
+  "text": "One, two, three."
+ },
+ {
+  "key": "ooh a sky chime",
+  "text": "Ooh, a sky chime!"
+ },
+ {
+  "key": "or you can drag pebbles into the sand to make a picture",
+  "text": "Or you can drag pebbles into the sand to make a picture."
+ },
+ {
+  "key": "organised",
+  "text": "Organised!"
+ },
+ {
+  "key": "pebble",
+  "text": "Pebble!"
+ },
+ {
+  "key": "persistent",
+  "text": "Persistent!"
+ },
+ {
+  "key": "plink",
+  "text": "Plink!"
+ },
+ {
+  "key": "plop",
+  "text": "Plop!"
+ },
+ {
+  "key": "press the green go button",
+  "text": "Press the green Go button!"
+ },
+ {
+  "key": "press the green go button to see where the marble rolls",
+  "text": "Press the green Go button to see where the marble rolls!"
+ },
+ {
+  "key": "previous page",
+  "text": "Previous page!"
+ },
+ {
+  "key": "put each plank into a glowing space",
+  "text": "Put each plank into a glowing space."
+ },
+ {
+  "key": "red",
+  "text": "Red!"
+ },
+ {
+  "key": "reflective",
+  "text": "Reflective!"
+ },
+ {
+  "key": "resourceful",
+  "text": "Resourceful!"
+ },
+ {
+  "key": "rockets zoom up into space",
+  "text": "Rockets zoom up into space."
+ },
+ {
+  "key": "saturn has beautiful rings around it",
+  "text": "Saturn has beautiful rings around it."
+ },
+ {
+  "key": "seed packet",
+  "text": "Seed packet!"
+ },
+ {
+  "key": "send to betti",
+  "text": "Send to BETTI!"
+ },
+ {
+  "key": "shovel",
+  "text": "Shovel!"
+ },
+ {
+  "key": "show me first",
+  "text": "Show me first!"
+ },
+ {
+  "key": "something is growing",
+  "text": "Something is growing!"
+ },
+ {
+  "key": "something new is waiting at the top",
+  "text": "Something new is waiting at the top!"
+ },
+ {
+  "key": "something new under a cloth",
+  "text": "Something new under a cloth!"
+ },
+ {
+  "key": "sound on or off",
+  "text": "Sound on or off!"
+ },
+ {
+  "key": "space",
+  "text": "Space!"
+ },
+ {
+  "key": "splash",
+  "text": "Splash!"
+ },
+ {
+  "key": "splish splash it floats",
+  "text": "Splish, splash, it floats!"
+ },
+ {
+  "key": "star cookie",
+  "text": "Star cookie!"
+ },
+ {
+  "key": "stars are giant balls of light far far away",
+  "text": "Stars are giant balls of light, far, far away."
+ },
+ {
+  "key": "story time by the campfire",
+  "text": "Story time by the campfire!"
+ },
+ {
+  "key": "stretch wiggle and have a drink of water",
+  "text": "Stretch, wiggle, and have a drink of water."
+ },
+ {
+  "key": "sunflowers turn to face the sun",
+  "text": "Sunflowers turn to face the sun."
+ },
+ {
+  "key": "tap a badge to hear it",
+  "text": "Tap a badge to hear it."
+ },
+ {
+  "key": "tap a friend or a badge to hear more",
+  "text": "Tap a friend or a badge to hear more."
+ },
+ {
+  "key": "tap a paint pot first then tap a flag",
+  "text": "Tap a paint pot first, then tap a flag."
+ },
+ {
+  "key": "tap a paint pot then a flag",
+  "text": "Tap a paint pot, then a flag."
+ },
+ {
+  "key": "tap a paint pot then tap a flag",
+  "text": "Tap a paint pot, then tap a flag."
+ },
+ {
+  "key": "tap a planet to choose",
+  "text": "Tap a planet to choose."
+ },
+ {
+  "key": "tap an adventure to start",
+  "text": "Tap an adventure to start!"
+ },
+ {
+  "key": "tap an island",
+  "text": "Tap an island!"
+ },
+ {
+  "key": "tap an island to start an adventure",
+  "text": "Tap an island to start an adventure!"
+ },
+ {
+  "key": "tap anything you see",
+  "text": "Tap anything you see."
+ },
+ {
+  "key": "tap my world discoveries to see what you found",
+  "text": "Tap My world discoveries to see what you found."
+ },
+ {
+  "key": "tap the bars to make music",
+  "text": "Tap the bars to make music."
+ },
+ {
+  "key": "tap the ear to listen or the eyes to look",
+  "text": "Tap the ear to listen, or the eyes to look."
+ },
+ {
+  "key": "tap the pictures to tell betti about your secret picture",
+  "text": "Tap the pictures to tell BETTI about your secret picture."
+ },
+ {
+  "key": "tap the pictures to tell betti what is in your picture",
+  "text": "Tap the pictures to tell BETTI what is in your picture."
+ },
+ {
+  "key": "tap the x to dig",
+  "text": "Tap the X to dig."
+ },
+ {
+  "key": "telescope view",
+  "text": "Telescope view!"
+ },
+ {
+  "key": "tell me more",
+  "text": "Tell me more!"
+ },
+ {
+  "key": "thank you for asking",
+  "text": "Thank you for asking!"
+ },
+ {
+  "key": "thank you for sharing",
+  "text": "Thank you for sharing!"
+ },
+ {
+  "key": "thank you for story time by the campfire",
+  "text": "Thank you for story time by the campfire."
+ },
+ {
+  "key": "thank you for telling me so clearly",
+  "text": "Thank you for telling me so clearly!"
+ },
+ {
+  "key": "that's okay",
+  "text": "That's okay!"
+ },
+ {
+  "key": "the arrows lead to an x",
+  "text": "The arrows lead to an X!"
+ },
+ {
+  "key": "the bridge fell and you built it again",
+  "text": "The bridge fell, and you built it again!"
+ },
+ {
+  "key": "the end",
+  "text": "The end!"
+ },
+ {
+  "key": "the gears are turning",
+  "text": "The gears are turning!"
+ },
+ {
+  "key": "the lily pond is resting for now",
+  "text": "The lily pond is resting for now."
+ },
+ {
+  "key": "the lily pond is still getting ready",
+  "text": "The lily pond is still getting ready."
+ },
+ {
+  "key": "the lion says roar",
+  "text": "The lion says ROAR!"
+ },
+ {
+  "key": "the machine made a teddy bear",
+  "text": "The machine made a teddy bear!"
+ },
+ {
+  "key": "the machine made a toy train",
+  "text": "The machine made a toy train!"
+ },
+ {
+  "key": "the marble landed in the cup",
+  "text": "The marble landed in the cup!"
+ },
+ {
+  "key": "the marble landed in the soft basket",
+  "text": "The marble landed in the soft basket."
+ },
+ {
+  "key": "the moon shines with light from the sun",
+  "text": "The moon shines with light from the sun."
+ },
+ {
+  "key": "the party can start",
+  "text": "The party can start!"
+ },
+ {
+  "key": "the party is starting soon",
+  "text": "The party is starting soon!"
+ },
+ {
+  "key": "the seed is in the garden",
+  "text": "The seed is in the garden."
+ },
+ {
+  "key": "the seven worlds map",
+  "text": "The seven worlds map!"
+ },
+ {
+  "key": "the soil is wet",
+  "text": "The soil is wet."
+ },
+ {
+  "key": "the sun is coming up on the summit",
+  "text": "The sun is coming up on the summit."
+ },
+ {
+  "key": "the tent is up and the lantern is glowing",
+  "text": "The tent is up and the lantern is glowing."
+ },
+ {
+  "key": "the wind blew away a shiny yellow feather",
+  "text": "The wind blew away a shiny yellow feather."
+ },
+ {
+  "key": "then press the big green button to send it",
+  "text": "Then press the big green button to send it!"
+ },
+ {
+  "key": "then press try it",
+  "text": "Then press Try it!"
+ },
+ {
+  "key": "there are lanterns a compass and pebbles",
+  "text": "There are lanterns, a compass, and pebbles."
+ },
+ {
+  "key": "there was the feather high in a tree",
+  "text": "There was the feather, high in a tree!"
+ },
+ {
+  "key": "there were flowers and a little frog but no feather",
+  "text": "There were flowers and a little frog, but no feather."
+ },
+ {
+  "key": "thinker",
+  "text": "Thinker!"
+ },
+ {
+  "key": "this adventure is still being built",
+  "text": "This adventure is still being built!"
+ },
+ {
+  "key": "this big telescope can look at anything",
+  "text": "This big telescope can look at anything."
+ },
+ {
+  "key": "this is your secret picture",
+  "text": "This is your secret picture."
+ },
+ {
+  "key": "this island is still getting ready",
+  "text": "This island is still getting ready."
+ },
+ {
+  "key": "this time kuni ties the ropes tight",
+  "text": "This time KUNI ties the ropes tight!"
+ },
+ {
+  "key": "time for a little break",
+  "text": "Time for a little break?"
+ },
+ {
+  "key": "trains run on long metal tracks",
+  "text": "Trains run on long metal tracks."
+ },
+ {
+  "key": "treasure spot",
+  "text": "Treasure spot!"
+ },
+ {
+  "key": "trees grow from tiny seeds into giants",
+  "text": "Trees grow from tiny seeds into giants."
+ },
+ {
+  "key": "try turning the glowing ramp",
+  "text": "Try turning the glowing ramp."
+ },
+ {
+  "key": "turtles carry their homes on their backs",
+  "text": "Turtles carry their homes on their backs."
+ },
+ {
+  "key": "twinkle twinkle",
+  "text": "Twinkle, twinkle!"
+ },
+ {
+  "key": "under a tree",
+  "text": "Under a tree!"
+ },
+ {
+  "key": "up up and away",
+  "text": "Up, up and away!"
+ },
+ {
+  "key": "vehicles",
+  "text": "Vehicles!"
+ },
+ {
+  "key": "vroom",
+  "text": "Vroom!"
+ },
+ {
+  "key": "watch me",
+  "text": "Watch me!"
+ },
+ {
+  "key": "watering can",
+  "text": "Watering can!"
+ },
+ {
+  "key": "welcome back",
+  "text": "Welcome back!"
+ },
+ {
+  "key": "welcome to the seven worlds",
+  "text": "Welcome to the seven worlds."
+ },
+ {
+  "key": "welcome to the star observatory",
+  "text": "Welcome to the star observatory!"
+ },
+ {
+  "key": "welcome to the treehouse in the big green tree",
+  "text": "Welcome to the treehouse in the big green tree."
+ },
+ {
+  "key": "what a beautiful banner",
+  "text": "What a beautiful banner!"
+ },
+ {
+  "key": "what colour is it",
+  "text": "What colour is it?"
+ },
+ {
+  "key": "what comes next",
+  "text": "What comes next?"
+ },
+ {
+  "key": "what do you want to look at now",
+  "text": "What do you want to look at now?"
+ },
+ {
+  "key": "what is in your picture",
+  "text": "What is in your picture?"
+ },
+ {
+  "key": "what will you do",
+  "text": "What will you do?"
+ },
+ {
+  "key": "what will you do now",
+  "text": "What will you do now?"
+ },
+ {
+  "key": "what would you like to look at",
+  "text": "What would you like to look at?"
+ },
+ {
+  "key": "wheels",
+  "text": "Wheels!"
+ },
+ {
+  "key": "where do you want to go next",
+  "text": "Where do you want to go next?"
+ },
+ {
+  "key": "where is it",
+  "text": "Where is it?"
+ },
+ {
+  "key": "whoosh",
+  "text": "Whoosh!"
+ },
+ {
+  "key": "wiki built a marble run",
+  "text": "WIKI built a marble run."
+ },
+ {
+  "key": "wiki has a plan to grow a sunflower",
+  "text": "WIKI has a plan to grow a sunflower."
+ },
+ {
+  "key": "wiki is cheering for you",
+  "text": "WIKI is cheering for you!"
+ },
+ {
+  "key": "wiki loves following the steps in order",
+  "text": "WIKI loves following the steps in order."
+ },
+ {
+  "key": "wiki notices when something goes wrong and tries a new way",
+  "text": "WIKI notices when something goes wrong and tries a new way."
+ },
+ {
+  "key": "wiki says look at the glowing piece",
+  "text": "WIKI says: look at the glowing piece!"
+ },
+ {
+  "key": "wiki uses what they know to work things out",
+  "text": "WIKI uses what they know to work things out."
+ },
+ {
+  "key": "wiki's plan 1 dig 2 drop the seed 3 water",
+  "text": "WIKI's plan: 1 dig, 2 drop the seed, 3 water!"
+ },
+ {
+  "key": "wings",
+  "text": "Wings!"
+ },
+ {
+  "key": "wooden plank",
+  "text": "Wooden plank!"
+ },
+ {
+  "key": "wow you painted one too",
+  "text": "Wow, you painted one too!"
+ },
+ {
+  "key": "yay",
+  "text": "Yay!"
+ },
+ {
+  "key": "yellow",
+  "text": "Yellow!"
+ },
+ {
+  "key": "you and betti made the banner together",
+  "text": "You and BETTI made the banner together!"
+ },
+ {
+  "key": "you and kuni fixed the bridge together",
+  "text": "You and KUNI fixed the bridge together!"
+ },
+ {
+  "key": "you and wiki got the machine going",
+  "text": "You and WIKI got the machine going!"
+ },
+ {
+  "key": "you and wiki made the marble roll",
+  "text": "You and WIKI made the marble roll!"
+ },
+ {
+  "key": "you built a bridge",
+  "text": "You built a bridge!"
+ },
+ {
+  "key": "you built lumi's machine",
+  "text": "You built LUMI's machine!"
+ },
+ {
+  "key": "you can change any time",
+  "text": "You can change any time."
+ },
+ {
+  "key": "you can change it and try again or tap i'm finished",
+  "text": "You can change it and try again, or tap I'm finished."
+ },
+ {
+  "key": "you can choose what to do",
+  "text": "You can choose what to do."
+ },
+ {
+  "key": "you can do anything you like at camp",
+  "text": "You can do anything you like at camp."
+ },
+ {
+  "key": "you can make your own idea or build lumi's idea",
+  "text": "You can make your own idea, or build LUMI's idea."
+ },
+ {
+  "key": "you can play the drum or peek under the cloth",
+  "text": "You can play the drum, or peek under the cloth."
+ },
+ {
+  "key": "you can play with anything you like",
+  "text": "You can play with anything you like!"
+ },
+ {
+  "key": "you can tap a lantern to light it",
+  "text": "You can tap a lantern to light it."
+ },
+ {
+  "key": "you can tap any planet to look through the telescope",
+  "text": "You can tap any planet to look through the telescope."
+ },
+ {
+  "key": "you can tap the compass to look for treasure",
+  "text": "You can tap the compass to look for treasure."
+ },
+ {
+  "key": "you can tap the ramps and press go",
+  "text": "You can tap the ramps, and press Go."
+ },
+ {
+  "key": "you can use the tools in the garden",
+  "text": "You can use the tools in the garden."
+ },
+ {
+  "key": "you chatted with betti on the radio",
+  "text": "You chatted with BETTI on the radio!"
+ },
+ {
+  "key": "you choose and start on your own",
+  "text": "You choose and start on your own!"
+ },
+ {
+  "key": "you chose what to do and started all by yourself",
+  "text": "You chose what to do and started all by yourself!"
+ },
+ {
+  "key": "you did two adventures",
+  "text": "You did two adventures!"
+ },
+ {
+  "key": "you explored campsite clearing",
+  "text": "You explored Campsite Clearing!"
+ },
+ {
+  "key": "you explored friendship clubhouse",
+  "text": "You explored Friendship Clubhouse!"
+ },
+ {
+  "key": "you explored idea workshop",
+  "text": "You explored Idea Workshop!"
+ },
+ {
+  "key": "you explored lily pond",
+  "text": "You explored Lily Pond!"
+ },
+ {
+  "key": "you explored star observatory",
+  "text": "You explored Star Observatory!"
+ },
+ {
+  "key": "you explored summit sunrise",
+  "text": "You explored Summit Sunrise!"
+ },
+ {
+  "key": "you explored treehouse grove",
+  "text": "You explored Treehouse Grove!"
+ },
+ {
+  "key": "you finished every adventure in campsite clearing",
+  "text": "You finished every adventure in Campsite Clearing!"
+ },
+ {
+  "key": "you finished every adventure in friendship clubhouse",
+  "text": "You finished every adventure in Friendship Clubhouse!"
+ },
+ {
+  "key": "you finished every adventure in idea workshop",
+  "text": "You finished every adventure in Idea Workshop!"
+ },
+ {
+  "key": "you finished every adventure in lily pond",
+  "text": "You finished every adventure in Lily Pond!"
+ },
+ {
+  "key": "you finished every adventure in star observatory",
+  "text": "You finished every adventure in Star Observatory!"
+ },
+ {
+  "key": "you finished every adventure in summit sunrise",
+  "text": "You finished every adventure in Summit Sunrise!"
+ },
+ {
+  "key": "you finished every adventure in treehouse grove",
+  "text": "You finished every adventure in Treehouse Grove!"
+ },
+ {
+  "key": "you follow the steps in order",
+  "text": "You follow the steps in order!"
+ },
+ {
+  "key": "you followed the steps one two three",
+  "text": "You followed the steps, one, two, three!"
+ },
+ {
+  "key": "you found a badge",
+  "text": "You found a badge!"
+ },
+ {
+  "key": "you found a clue",
+  "text": "You found a clue!"
+ },
+ {
+  "key": "you found a new badge",
+  "text": "You found a new badge!"
+ },
+ {
+  "key": "you found badges",
+  "text": "You found badges!"
+ },
+ {
+  "key": "you found the treasure",
+  "text": "You found the treasure!"
+ },
+ {
+  "key": "you found what repeats and fixed the machine",
+  "text": "You found what repeats and fixed the machine!"
+ },
+ {
+  "key": "you go first",
+  "text": "You go first!"
+ },
+ {
+  "key": "you grew a sunflower your own way",
+  "text": "You grew a sunflower your own way!"
+ },
+ {
+  "key": "you grew it",
+  "text": "You grew it!"
+ },
+ {
+  "key": "you help friends who need it",
+  "text": "You help friends who need it!"
+ },
+ {
+  "key": "you keep going even when it is tricky",
+  "text": "You keep going, even when it is tricky!"
+ },
+ {
+  "key": "you listened to a campfire story",
+  "text": "You listened to a campfire story!"
+ },
+ {
+  "key": "you looked at a campfire story",
+  "text": "You looked at a campfire story!"
+ },
+ {
+  "key": "you love exploring the things you like",
+  "text": "You love exploring the things you like!"
+ },
+ {
+  "key": "you love trying new things",
+  "text": "You love trying new things!"
+ },
+ {
+  "key": "you made a pebble flower",
+  "text": "You made a pebble flower!"
+ },
+ {
+  "key": "you made music on the summit drum",
+  "text": "You made music on the summit drum!"
+ },
+ {
+  "key": "you made your very own invention",
+  "text": "You made your very own invention!"
+ },
+ {
+  "key": "you make your own new ideas",
+  "text": "You make your own new ideas!"
+ },
+ {
+  "key": "you notice and try a new way",
+  "text": "You notice and try a new way!"
+ },
+ {
+  "key": "you noticed the marble fall and tried a new way",
+  "text": "You noticed the marble fall and tried a new way!"
+ },
+ {
+  "key": "you painted flags for the party",
+  "text": "You painted flags for the party!"
+ },
+ {
+  "key": "you peeked through the big telescope",
+  "text": "You peeked through the big telescope!"
+ },
+ {
+  "key": "you picked something you love and explored it",
+  "text": "You picked something you love and explored it!"
+ },
+ {
+  "key": "you played with the marble run",
+  "text": "You played with the marble run!"
+ },
+ {
+  "key": "you sat by the campfire",
+  "text": "You sat by the campfire!"
+ },
+ {
+  "key": "you share and play with others",
+  "text": "You share and play with others!"
+ },
+ {
+  "key": "you stopped to help kuni's friend novi",
+  "text": "You stopped to help KUNI's friend NOVI!"
+ },
+ {
+  "key": "you tell your ideas so others understand",
+  "text": "You tell your ideas so others understand!"
+ },
+ {
+  "key": "you told betti more and betti drew it",
+  "text": "You told BETTI more, and BETTI drew it!"
+ },
+ {
+  "key": "you told betti your picture and betti drew it",
+  "text": "You told BETTI your picture, and BETTI drew it!"
+ },
+ {
+  "key": "you tried first then asked kuni for help",
+  "text": "You tried first, then asked KUNI for help!"
+ },
+ {
+  "key": "you try first then ask for help",
+  "text": "You try first, then ask for help!"
+ },
+ {
+  "key": "you uncovered the brand new sky chime and played it",
+  "text": "You uncovered the brand-new sky chime and played it!"
+ },
+ {
+  "key": "you use what you know to work things out",
+  "text": "You use what you know to work things out!"
+ },
+ {
+  "key": "you visited betti's radio",
+  "text": "You visited BETTI's radio!"
+ },
+ {
+  "key": "you visited kuni's bridge",
+  "text": "You visited KUNI's bridge!"
+ },
+ {
+  "key": "you visited lumi's bench",
+  "text": "You visited LUMI's bench!"
+ },
+ {
+  "key": "you visited the campsite",
+  "text": "You visited the campsite!"
+ },
+ {
+  "key": "you visited the clubhouse",
+  "text": "You visited the clubhouse!"
+ },
+ {
+  "key": "you visited the gear machine",
+  "text": "You visited the gear machine!"
+ },
+ {
+  "key": "you visited the marble run",
+  "text": "You visited the marble run!"
+ },
+ {
+  "key": "you visited the sunny summit",
+  "text": "You visited the sunny summit!"
+ },
+ {
+  "key": "you visited wiki's garden",
+  "text": "You visited WIKI's garden!"
+ },
+ {
+  "key": "you walked by the bridge",
+  "text": "You walked by the bridge!"
+ },
+ {
+  "key": "you walked to the party",
+  "text": "You walked to the party!"
+ },
+ {
+  "key": "you watched first then had fun at camp",
+  "text": "You watched first, then had fun at camp!"
+ },
+ {
+  "key": "your invention got the parcel across",
+  "text": "Your invention got the parcel across!"
+ },
+ {
+  "key": "your secret picture",
+  "text": "Your secret picture!"
+ },
+ {
+  "key": "your shelf is ready for badges",
+  "text": "Your shelf is ready for badges!"
+ },
+ {
+  "key": "your turn",
+  "text": "Your turn!"
+ },
+ {
+  "key": "zoom",
+  "text": "Zoom!"
+ }
+]

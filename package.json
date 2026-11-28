@@ -1,0 +1,11 @@
+{
+  "name": "kun-learner-profile",
+  "private": true,
+  "type": "module",
+  "description": "KUN KG1 Learner Profile (static web app, no build step)",
+  "scripts": {
+    "serve": "python3 -m http.server 8765",
+    "voice:script": "node tools/build-voice-script.mjs",
+    "voice:generate": "python3 tools/generate_voice.py"
+  }
+}
