@@ -1,0 +1,2 @@
+CND: scenes = seedream-5-5 2k 16:9, refs nVO36eTYQD + 6ALJwY4iJO. 001-006: upright wooden/white game board with 2x2 badges (round yellow, square blue, diamond pink, triangle green) + two animals at the sides. 007-012 + WE: board with two indigo cards (rule card + situation card with white dashed empty box), yellow 3D down arrow start marker over rule card. WE: result rabbits already in the situation card with gold glow.
+Answers: 2x2 grid on flat #A9A9A9 (no floor/shadow), cut with work/cnd/cut2.py (flood-fill of neutral grey bg) onto #F2F2F2.

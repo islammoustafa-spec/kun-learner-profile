@@ -9,3 +9,7 @@ G2-CND-004 answers grid 50
 G2-CND-001..004 answers grid retry (grey bg) 4x50=200
 G2-CND-005..008 scenes try1 4x60=240
 G2-CND-005..008 answer grids 4x50=200
+G2-CND-009,APP1,WE scenes try1 3x60=180
+G2-CND-007 answer grid retry (lamp light pool) 50 (pending use)
+G2-CND-009,APP1 answer grids 2x50=100; 007 answer grid retry counted above
+G2-CND-009 answer grid retry (blue cloud) 50

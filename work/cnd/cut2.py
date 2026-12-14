@@ -10,12 +10,13 @@ def cut(grid, outdir, q, letters, T=9, D=198):
         s = np.asarray(t.filter(ImageFilter.GaussianBlur(2))).astype(float)
         gy, gx = np.gradient(s, axis=(0,1)); g = np.sqrt((gx**2+gy**2).sum(2))
         sat = np.abs(a[...,0]-a[...,1])+np.abs(a[...,1]-a[...,2]); v = a.mean(2)
-        cand = (g < T) & (sat < 14) & (v < D) & (v > 120)
+        cand = (g < T) & (sat < 14) & (v < D) & (v > 40)
         cand0 = cand; cand = ndi.binary_erosion(cand, iterations=4, border_value=1)
         lab, n = ndi.label(cand)
         border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:,0], lab[:,-1]]))) - {0}
         bgm = np.isin(lab, list(border)); bgm = ndi.binary_dilation(bgm, iterations=5) & cand0
         m = ~bgm
+        if os.environ.get('NEUTRAL'): m &= ~((sat < 48) & (v < 225) & (v > 60))
         m = ndi.binary_opening(m, iterations=2); m = ndi.binary_fill_holes(m)
         lab, n = ndi.label(m); sizes = ndi.sum(m, lab, range(1, n+1)); m = lab == (1+int(np.argmax(sizes)))
         m = ndi.binary_fill_holes(m)
