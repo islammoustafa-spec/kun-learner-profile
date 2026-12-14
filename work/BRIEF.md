@@ -33,3 +33,8 @@ Check each answer set: the correct key makes sense against the scene and no answ
 
 ## Done means
 All scenes, all answers and the WE exist, you looked at each, and you report: files made, credits per generation (sum), imperfect items, items drawn in code, doubts. Do not commit; the lead commits.
+
+## Added lessons (read!)
+- Each family's LAST id is `G2-<FAM>-APP1` (a real reserve item, scene file q10/q11... as in its "Question picture" column). It must be made too; ids come from `work/sheet.json` families[FAM].
+- The reference images may leak a robot/character into your scene. Add to every scene prompt: "NEVER copy any robot or character from the references; no robots, no characters" (unless the sheet's own scene describes robot props).
+- Style the answer objects as in the scene; make sure white/silver objects survive the cut (use a mid-grey or coloured variant if the cut fails); keep sizes distinct.

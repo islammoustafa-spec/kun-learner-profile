@@ -1,0 +1,1 @@
+Prompts: template per BRIEF; robot-leak fix added 'NEVER copy any robot or character from them; no robots, no characters'. Q7 uses plain pennants on a rope (not national flags); Q9 slabs solid=filled charcoal, empty=outline.

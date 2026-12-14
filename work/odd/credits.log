@@ -1,0 +1,7 @@
+G2-ODD-001..004 scenes q21-q24: 60 each
+G2-ODD-005 scene q25 try1 (bad, robot/extra card): 60
+G2-ODD-005 scene q25 try2: 60
+G2-ODD-006..010 scenes q26-q30: 60 each
+G2-ODD-WE: 60
+answers q21-q30 grids: 50 each
+TOTAL: 12 x60 (10 scenes + 1 retry + WE) = 720; 10 x50 answers = 500; sum 1220

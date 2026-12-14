@@ -1,0 +1,21 @@
+G2-SER-003 scene 60
+G2-SER-004 scene 60
+G2-SER-005 scene try1 (robot leaked, discarded) 60
+G2-SER-006 scene try1 (robot leaked, discarded) 60
+G2-SER-005 scene try2 (used) 60
+G2-SER-006 scene try2 (used) 60
+G2-SER-007 scene 60
+G2-SER-008 scene 60
+G2-SER-009 scene try1 (robot, ambiguous shapes, discarded) 60
+G2-SER-009 scene try2 (used; volcano window missing) 60
+G2-SER-WE scene 60
+G2-SER-003 answers grid 50
+G2-SER-004 answers grid try1 (white-on-white cut failed, discarded) 50
+G2-SER-004 answers grid try2 (used) 50
+G2-SER-005 answers grid 50
+G2-SER-006 answers grid 50
+G2-SER-007 answers grid 50
+G2-SER-008 answers grid 50
+G2-SER-009 answers grid 50
+TOTAL 1050
+APP1 (lead): scene tries 60+50+50, grid 50 = 210
