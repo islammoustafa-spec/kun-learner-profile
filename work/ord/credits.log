@@ -1,0 +1,30 @@
+G2-ORD-001 scene try1 (rejected: faces, badges hidden) 60
+G2-ORD-001 scene try2 (kept, id 1lhH8hnr4r) 60
+G2-ORD-002 scene try1 (rejected: crowd of people) 60
+G2-ORD-002 scene try2 (kept xSabhUujfW) 60
+G2-ORD-003 scene 60
+G2-ORD-004 scene 60
+G2-ORD-005 scene try1 (rejected: badge/colour mismatch) 60
+G2-ORD-006 scene 60
+G2-ORD-007 scene try1 (rejected: robot+apples leak) 60
+G2-ORD-005 scene try2 (kept 1lhHmyQr4r) 60
+G2-ORD-007 scene try2 (rejected: badge/colour mismatch) 60
+G2-ORD-008 scene 60
+G2-ORD-009 scene 60
+G2-ORD-007 scene try3 (kept eIZ0ZurdqL) 60
+G2-ORD-APP1 scene (kept SyFxFGZUb8) 60
+G2-ORD-001 answers grid (xSabaTOjfW) 50
+G2-ORD-002 answers grid (u5eheAAQLD) 50
+G2-ORD-002 answers grid try2 (rejected try1: wrong badges) 50
+G2-ORD-003 answers grid try1 (rejected: triangle upside down) 50
+G2-ORD-004 answers grid try1 (rejected: triangle upside down) 50
+G2-ORD-003 answers grid try2 50
+G2-ORD-004 answers grid try2 50
+G2-ORD-005 answers grid 50
+G2-ORD-006 answers grid 50
+G2-ORD-007 answers grid 50
+G2-ORD-008 answers grid 50
+G2-ORD-009 answers grid 50
+G2-ORD-APP1 answers grid 50
+G2-ORD-WE worked example scene 60
+TOTAL computed above
