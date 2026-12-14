@@ -1,0 +1,11 @@
+G2-CND-001 scene q103 try1 60
+G2-CND-002 scene q104 try1 60
+G2-CND-003 scene q105 try1 60
+G2-CND-004 scene q106 try1 60
+G2-CND-001 answers grid 50
+G2-CND-002 answers grid 50
+G2-CND-003 answers grid 50
+G2-CND-004 answers grid 50
+G2-CND-001..004 answers grid retry (grey bg) 4x50=200
+G2-CND-005..008 scenes try1 4x60=240
+G2-CND-005..008 answer grids 4x50=200
