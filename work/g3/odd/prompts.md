@@ -1,0 +1,2 @@
+G3 ODD: scenes = BRIEF template with 4 upright cream cards (indigo border) on a wooden bench, 16:9 seedream-5-5, refs nVO36eTYQD + 6ALJwY4iJO. Answer grids = 2x2 seedream 1:1 referencing the scene. Cut with work/g3/odd/cutcard.py (indigo-border bbox, equalised card size) for q26-q30; tools.py cut for q21,q23,q24,q25; q22 tiles drawn in code (work/g3/odd/q22draw.py).
+q26 3 tries (fork only moderately bigger), q30 2 tries (people in bg), q22 grid 2 tries then code, q27 grid 2 tries.
