@@ -1,8 +1,8 @@
 import sys, random, json
-sys.path.insert(0,'/home/user/kun-learner-profile/work/g3/con')
+sys.path.insert(0,'/home/user/kun-learner-profile/work/g3/fix_contrn')
 from build import *
 G={1:'g3con_ic1.png',2:'g3con_ic2.png',3:'g3con_ic3.png',4:'g3con_ic4.png',5:'g3con_ic5.png',6:'g3con_ic6.png'}
-SPAN=960; P=1.03
+SPAN=910; P=1.03
 sheet=json.load(open(R+'work/sheet3.json'))
 def sym(kind):
     ob=objsize(G[4],2 if kind=='scale' else 3)
@@ -21,18 +21,22 @@ def pile_beads(ic,N,cx=512,cy=520):
     for x,y,ri in sorted(pos,key=lambda p:p[2]): paste(cv,ic,x-w/2,y-h/2)
     return cv
 def pile_spoons(ic,N,seed=3,cx=512,cy=520):
-    random.seed(seed); cv=canvas(); L=ic.height
-    rows=[4,4,3]; angs=[[-75,60,-60,80],[70,-80,55,-65],[-60,75,-70]]
-    sp=[]
+    import pickle
+    sp=pickle.load(open('/tmp/claude-0/s/365946204365/scratchpad/sp2.pkl','rb'))[3]
+    cv=canvas(); random.seed(5); S=0.33
+    rows=[3,3,3,2]; items=[]
     for ri,n in enumerate(rows):
-        for k in range(n):
-            o=trim(spoon_rot(ic,angs[ri][k])); x=cx+(k-(n-1)/2)*L*0.66+random.uniform(-.03,.03)*L; y=cy+(ri-1)*L*0.5
-            sp.append((y,x,o))
-    for y,x,o in sp: shadow(cv,x-o.width/2,y+o.height/2*0.75,o.width*0.9,28,hh=8)
-    for y,x,o in sp: paste(cv,o,x-o.width/2,y-o.height/2)
+        for j in range(n):
+            o=sp.resize((int(sp.width*S),int(sp.height*S)),Image.LANCZOS)
+            if (j+ri)%2: o=o.transpose(Image.FLIP_LEFT_RIGHT)
+            o=o.rotate(random.uniform(-12,12),expand=True,resample=Image.BICUBIC)
+            x=cx+(j-(n-1)/2)*(o.width*1.1)+random.uniform(-10,10)+(ri%2)*24-12; y=cy+(ri-1.5)*(o.height*1.3)
+            items.append((x,y,o))
+    for x,y,o in items: shadow(cv,x-o.width/2,y+o.height*0.35,o.width*0.9,30,hh=10)
+    for x,y,o in items: paste(cv,o,x-o.width/2,y-o.height/2)
     return cv
 def tiles_rows(spec):
-    N=spec['N']; k=spec.get('k',1.0)
+    N=spec['N']; k=min(spec.get('k',1.0),1.28)
     ed=80 if spec.get('rot') is not None else False; top=icon(G[spec['g']],spec['top'],edge=ed); bot=icon(G[spec['g']],spec['bot'],edge=ed)
     if spec.get('rot'): top=trim(spoon_rot(top,spec['rot'])); bot=trim(spoon_rot(bot,spec['rot']))
     lc=SPAN/k; w=lc/(1+P*(N-1))
