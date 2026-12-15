@@ -24,7 +24,7 @@ def badge_bottom(a,box):
 def layout(n,style,w,h,rng):
     """positions in px relative to face box centre origin top-left; returns (pts,r)"""
     if style=='line':
-        r=0.033*w; pitch=2.45*r; xs=[(i-(n-1)/2)*pitch for i in range(n)]
+        r=0.036*w; pitch=2.28*r; xs=[w/2+(i-(n-1)/2)*pitch for i in range(n)]
         return [(x,h/2) for x in xs],r
     if style in('big','spread'):
         r=0.125*w if style=='big' else 0.09*w
