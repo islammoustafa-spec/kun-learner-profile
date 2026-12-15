@@ -2,3 +2,17 @@ G2-PRT-001 scene try1 60
 G2-PRT-002 scene try1 (bad: robot, mixed fruit) 60
 G2-PRT-003 scene try1 60
 G2-PRT-004 scene try1 60
+G2-PRT-002 scene try2 60
+G2-PRT-005 scene try1 (9-10 oranges, bad) 60
+G2-PRT-006 scene try1 (9 oranges, bad) 60
+G2-PRT-007 scene try1 60
+G2-PRT-005 try2 60
+G2-PRT-006 try2 60
+G2-PRT-008 try1 60
+G2-PRT-009 try1 60
+G2-PRT-005 try3 60
+G2-PRT-008 try2 60
+G2-PRT-APP1 try1 60
+WE try1 60
+WE try2 60
+q147 fix (lead): 60+50+50... scene tries 50 (9 oranges) + 50 (7 ok) = 100

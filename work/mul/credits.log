@@ -1,0 +1,14 @@
+G2-MUL-001 q153 try1 60
+G2-MUL-002 q154 try1 60
+G2-MUL-003 q155 try1 60 (wrong: 6 dots lane3 input)
+G2-MUL-004 q156 try1 60
+G2-MUL-003 q155 try2 60
+G2-MUL-005 q157 try1 60
+G2-MUL-006 q158 try1 60
+G2-MUL-007 q159 try1 60
+G2-MUL-008 q160 try1 60
+G2-MUL-009 q161 try1 60 (lane3 input 5 dots instead of 6; replaced if try2 ok)
+G2-MUL-APP1 q162 try1 60
+G2-MUL-WE try1 60
+G2-MUL-009 q161 try2 60
+G2-MUL-009 q161 try3 60 (wrong too; try1 kept + lane3 top card repaired in code to 6 dots)
