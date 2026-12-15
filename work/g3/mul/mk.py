@@ -20,7 +20,7 @@ def cards1(im,th):
     for i,sl in enumerate(ndi.find_objects(lab),1):
         h=sl[0].stop-sl[0].start; w=sl[1].stop-sl[1].start
         area=(lab[sl]==i).sum()
-        if w>180 and h>80 and sl[0].start>120 and sl[1].start>400 and sl[0].stop<1300 and area/(w*h)>0.6 and w<900: out.append((sl[1].start,sl[0].start,sl[1].stop,sl[0].stop))
+        if w>260 and h>80 and sl[0].start>120 and sl[1].start>250 and sl[0].stop<1300 and area/(w*h)>0.6 and w<900: out.append((sl[1].start,sl[0].start,sl[1].stop,sl[0].stop))
     return out
 def draw(k,src,dst,gold=False,dbg=False):
     im=Image.open(src).convert('RGB')
@@ -46,13 +46,13 @@ def draw(k,src,dst,gold=False,dbg=False):
     for g,(a,b) in enumerate(L[k]):
         for (n,rows,bx) in [(a,1,boxes[g][0])]+([(b,b//a,boxes[g][1])] if b else []):
             x0,y0,x1,y1=bx; per=n//rows
-            PITCH[0]=min(PITCH[0],(x1-x0)*0.8/per,(y1-y0)*0.8/rows)
+            PITCH[0]=min(PITCH[0],(x1-x0)*0.9/per,(y1-y0)*0.84/rows)
     PITCH[0]=min(PITCH[0],110)
     def dots(box,n,rows):
         x0,y0,x1,y1=box; cw=x1-x0; ch=y1-y0
         per=n//rows
         pitch=PITCH[0]
-        r=pitch*0.36
+        r=pitch*0.4
         cx=(x0+x1)/2; cy=(y0+y1)/2
         for j in range(rows):
             for i in range(per):

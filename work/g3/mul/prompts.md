@@ -4,3 +4,4 @@ SCENE: A honey house with beehive boxes seen through the window and jars of hone
 START: a small glowing yellow 3D arrow just above the first (left) lane, pointing down.
 Machine centred with margins, nothing cut off.
 STRICT: NO people, NO children, NO characters, NO toys; no text, letters, numbers, digits, symbols or marks on cards, screens or signs anywhere; no hands; no robots; no landmarks, no flags.
+prompts: work/g3/mul/p_<id>.txt (APP1 try2 used plain-bins variant: blue/green/yellow bins, no symbols; WE third lane had blank bottom card)
