@@ -6,20 +6,25 @@ L={'001':[(1,2),(3,6),(4,None)],'002':[(2,4),(5,10),(3,None)],'003':[(4,8),(1,2)
 '004':[(1,3),(4,12),(2,None)],'005':[(2,6),(4,12),(5,None)],'006':[(7,14),(9,18),(8,None)],
 '007':[(1,4),(2,8),(3,None)],'008':[(3,9),(5,15),(4,None)],'009':[(2,8),(3,12),(5,None)],
 'APP1':[(5,10),(2,4),(7,None)],'WE':[(3,6),(4,8),(6,12)]}
-def cards(im):
+def cards(im,want=5):
+    for th in (185,170,155,140,125):
+        r=cards1(im,th)
+        if len(r)>=want: return r
+    return r
+def cards1(im,th):
     a=np.asarray(im).astype(int)
-    m=(a.min(2)>185)&((a.max(2)-a.min(2))<40)
+    m=(a.min(2)>th)&((a.max(2)-a.min(2))<40)
     m=ndi.binary_opening(m,iterations=3)
     lab,n=ndi.label(m)
     out=[]
     for i,sl in enumerate(ndi.find_objects(lab),1):
         h=sl[0].stop-sl[0].start; w=sl[1].stop-sl[1].start
         area=(lab[sl]==i).sum()
-        if w>180 and h>80 and sl[0].start>300 and area/(w*h)>0.6 and w<900: out.append((sl[1].start,sl[0].start,sl[1].stop,sl[0].stop))
+        if w>180 and h>80 and sl[0].start>120 and sl[1].start>400 and sl[0].stop<1300 and area/(w*h)>0.6 and w<900: out.append((sl[1].start,sl[0].start,sl[1].stop,sl[0].stop))
     return out
 def draw(k,src,dst,gold=False,dbg=False):
     im=Image.open(src).convert('RGB')
-    cs=cards(im)
+    cs=cards(im,6 if k=='WE' else 5)
     if dbg: print(k,len(cs),cs)
     W,H=im.size
     lay=Image.new('RGBA',im.size,(0,0,0,0)); sh=Image.new('RGBA',im.size,(0,0,0,0))
@@ -37,11 +42,16 @@ def draw(k,src,dst,gold=False,dbg=False):
     for g in range(3):
         gs=sorted(groups[g],key=lambda c:c[1])
         boxes[g]=gs
+    PITCH=[1e9]
+    for g,(a,b) in enumerate(L[k]):
+        for (n,rows,bx) in [(a,1,boxes[g][0])]+([(b,b//a,boxes[g][1])] if b else []):
+            x0,y0,x1,y1=bx; per=n//rows
+            PITCH[0]=min(PITCH[0],(x1-x0)*0.8/per,(y1-y0)*0.8/rows)
+    PITCH[0]=min(PITCH[0],110)
     def dots(box,n,rows):
         x0,y0,x1,y1=box; cw=x1-x0; ch=y1-y0
         per=n//rows
-        pitch=min(cw*0.82/ per, ch*0.82/rows)
-        pitch=min(pitch, ch*0.82/rows, cw*0.82/per)
+        pitch=PITCH[0]
         r=pitch*0.36
         cx=(x0+x1)/2; cy=(y0+y1)/2
         for j in range(rows):

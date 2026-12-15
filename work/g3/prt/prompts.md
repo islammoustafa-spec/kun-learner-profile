@@ -1,0 +1,1 @@
+PRT prompts: top-down open container, N items in regular grid on LEFT, folded cloth/lid on RIGHT; see tool-call prompts. WE = 9 buttons (5+4), cloth lifted, gold frame added in code (work/g3/prt/we.py).
