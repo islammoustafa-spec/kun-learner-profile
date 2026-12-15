@@ -17,7 +17,7 @@ def obj_of(grid_img, i):
     m2=ndi.binary_opening(m,structure=disk)
     m2=ndi.binary_dilation(m2,iterations=2)&m
     lab,n=ndi.label(m2); sizes=ndi.sum(m2,lab,range(1,n+1))
-    keep=[k+1 for k,s in enumerate(sizes) if s>0.04*sizes.max()]
+    keep=[k+1 for k,s in enumerate(sizes) if s>float(os.environ.get("KEEP",0.04))*sizes.max()]
     m2=np.isin(lab,keep)
     ys,xs=np.where(m2); y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1
     alpha=Image.fromarray((m2*255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.2))
