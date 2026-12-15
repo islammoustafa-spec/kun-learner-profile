@@ -3,8 +3,8 @@ from PIL import Image, ImageFilter
 from scipy import ndimage as ndi
 def cards(a):
     f=a.astype(float); mn=f.min(2); sat=f.max(2)-mn
-    m=(mn>205)&(sat<40)
-    m=ndi.binary_opening(m,iterations=6)
+    m=(mn>190)&(sat<50)
+    m=ndi.binary_opening(m,iterations=6); m=ndi.binary_closing(m,iterations=8); m=ndi.binary_fill_holes(m)
     lab,n=ndi.label(m)
     objs=ndi.find_objects(lab); sz=ndi.sum(m,lab,range(1,n+1))
     idx=np.argsort(sz)[::-1][:3]
@@ -27,7 +27,7 @@ def layout(n,style,w,h,rng):
         r=0.033*w; pitch=2.45*r; xs=[(i-(n-1)/2)*pitch for i in range(n)]
         return [(x,h/2) for x in xs],r
     if style in('big','spread'):
-        r=0.115*w if style=='big' else 0.075*w
+        r=0.125*w if style=='big' else 0.09*w
         dmin=2.25*r if style=='big' else 2.5*r
         for att in range(500):
             pts=[]
@@ -37,7 +37,7 @@ def layout(n,style,w,h,rng):
                 if len(pts)==n: break
             if len(pts)==n: return pts,r
             dmin*=0.97
-    r=0.075*w; pitch=0.215*w
+    r=0.095*w; pitch=0.26*w
     cols=3 if n<=9 else 4
     rows=math.ceil(n/cols); pts=[]; k=n
     for rr in range(rows):
