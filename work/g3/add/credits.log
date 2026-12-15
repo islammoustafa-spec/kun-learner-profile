@@ -1,0 +1,16 @@
+G3-ADD-001 q101 try1 60
+G3-ADD-002 q102 try1 60 (recycle symbols on bins)
+G3-ADD-002 q102 try2 60 (plain bins, used)
+G3-ADD-003 q103 try1 60 (cropped)
+G3-ADD-003 q103 try2 60 (odd extra arrows, rejected)
+G3-ADD-003 q103 try3 60 (used)
+G3-ADD-004 q104 try1 60
+G3-ADD-005 q105 try1 60
+G3-ADD-006 q106 try1 60
+G3-ADD-007 q107 try1 60
+G3-ADD-008 q108 try1 60 (cropped)
+G3-ADD-008 q108 try2 60 (used)
+G3-ADD-009 q109 try1 60
+G3-ADD-APP1 q110 try1 60
+G3-ADD-WE blank scene try1 60 (dots+gold frame in code: work/g3/add/we.py)
+TOTAL 900
