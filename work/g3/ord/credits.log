@@ -12,3 +12,6 @@ G3-ORD-APP1 scene 60 5jtLlqHKxe
 G3-ORD-WE try1 (rejected: robots+arrow leaked) 60 s7uJPJYl8e
 G3-ORD-WE try2 50 lJQAtt4gv9
 G3-ORD-WE try3 (kept, station left) 50 lJQAEUMgv9
+answer grids (70 each, 3 refs): 001 Td6ERHWVNR; 002 rgaiEYrxtc (rejected, diamond=square) then 8aY1TdZIrU; 003 s7u2Ha7l8e (rejected) then s7u2bSHl8e; 004 lJQAqQOgv9; 005 9ZjDSAWNYZ; 006 dtAbWC6XSL; 007 P3rVwZF42C; 008 LwEZk9XswO; 009 N2LpODD6D9; APP1 xSf352IjfW  = 840
+background removal (3 each) x10 = 30
+TOTAL ~ 1690 (scenes 660, WE 160, grids 840, bg 30)
