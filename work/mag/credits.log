@@ -1,0 +1,14 @@
+G2-MAG-001 scene q123 try1 60
+G2-MAG-002 scene q124 try1 60
+G2-MAG-003 scene q125 try1 60 (empty dot slots visible)
+G2-MAG-003 scene q125 try2 60 (used)
+G2-MAG-004 scene q126 try1 60
+G2-MAG-005 scene q127 try1 60
+G2-MAG-006 scene q128 try1 60
+G2-MAG-007 scene q129 try1 60
+G2-MAG-008 scene q130 try1 60
+G2-MAG-009 scene q131 try1 60
+G2-MAG-APP1 scene q132 try1 60
+answers grid try1 (glow/floor, cut failed) 50
+answers grid try2 (used) 50
+WE G2-MAG-WE 60

@@ -1,0 +1,2 @@
+MAG: scenes = seedream-5-5 2k 16:9, refs nVO36eTYQD + 6ALJwY4iJO; two upright white cards (yellow circle badge / teal square badge) on a table, dots in dice patterns, per-sheet setting. 003 needed try 2 (try1 had empty dot slots). WE: two long plates, 5 + 4 apples, orange lines, gold glow frame.
+Answers: ONE shared 2x2 grid (circle card raised / square card raised / balance level) on #A9A9A9, ref scene q123, cut with work/cnd/cut2.py; gold glow added in code (work/mag/post.py); same three tiles reused for all 10 items (sheet descriptions are identical).
