@@ -1,3 +1,7 @@
 CON scenes: 001 try1 60 (text), try2 60 | 002 60 | 003 try1 60(text) try2 60(counts) try3 60 | 004 try1 60 (pile uncountable) try2 60 | 005 60 | 006 try1 60, try2 60 (8 shells; fixed in code +1 shell), try3 60 | APP1 60 | 007 60 | 008 60 | WE try1 60 try2 60
 CON scenes total = 13 + ... see report
 CON answer grids (50 each): 001 50, 002 50, 003 2x50, 004 50, 005 50, 006 3x50 (tiles built in code), APP1 2x50, 007 50, 008 50
+CON arm-fix 004 (q166): 50
+CON arm-fix 006,007,008 (q168-170) + failed tries 001,002: 250
+CON arm-fix 001 (q163): 3 tries 150 ; 002 tries so far 100
+CON arm-fix 002 failed 3 tries (150), kept original q164
