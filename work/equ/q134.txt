@@ -1,0 +1,4 @@
+Use the reference images ONLY for rendering style and lighting; do NOT copy their camera angle, characters or layout. NEVER copy any robot or character from the references; no robots, no characters. Pixar-like 3D animated film still, warm sunny light, bright saturated colours.
+CAMERA: flat, straight-on front view, scale centred, nothing cut off.
+SCENE: A harbour pier with boats resting on calm water, softly blurred behind. On a clean flat table in the centre stands one classic level two-pan balance scale, beam perfectly horizontal, both pans at exactly the same height, perfectly balanced. Left pan: one big heavy brass weight. Right pan: one smaller brass weight and one closed tied cloth bag (sealed, you cannot see inside). Nothing else on the table.
+STRICT: no other scales or copies, no text, letters, numbers or labels anywhere, no people/children/hands, no landmarks/flags.
