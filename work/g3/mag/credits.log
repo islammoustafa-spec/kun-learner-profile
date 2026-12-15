@@ -8,3 +8,5 @@ G3-MAG-007 empty-card scene try1 60 (used)
 G3-MAG-008 empty-card scene try1 60 (used)
 G3-MAG-009 empty-card scene try1 60 (used)
 G3-MAG-APP1 empty-card scene try1 60 (used)
+answers grid (circle/square/triangle/level) 60; WE empty scene 60
+TOTAL: 10 scenes x60 + WE 60 + answers grid 60 = 720 credits (no retries)
