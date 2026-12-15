@@ -84,7 +84,7 @@ def make_scene(i):
     c.convert('RGB').save(f'{OUT}/{q}.webp','WEBP',quality=90); return q,box,u
 def make_we():
     c=base3('WE'); x0,y0,x1,y1=box_of('WE'); cx=float((x0+x1)/2); h=float(y1-y0); y0=float(y0)
-    u=min(0.15*h,110.)
+    u=min(0.20*h,150.)
     bar=lambda:tgt_cells([(0,0),(1,0),(2,0)])
     ty=y0+h*0.07
     put(c,bar(),u,cx-1.5*u,ty,sa=0.25)
