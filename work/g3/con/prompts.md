@@ -1,0 +1,3 @@
+G3 CON: scenes seedream-5-5 2k 16:9, refs nVO36eTYQD + 6ALJwY4iJO. Two stacked panels (top before, bottom after) on one table/bench, same blurred setting, yellow 3D arrow over first item of the top panel, no robot arm. Rows: back row colour A, front row colour B, N each. Liquids: glass cup/bottle (milk), glass pitcher/shallow tray (water), dough ball/pancake.
+Answers: icons from 2x2 grids (refs 6Ase1VHiJO + 6ALJwY4iJO) cut in code (build.py/build_ans.py): rows/piles built in code from single icons, scale/question-mark/glass objects as single tiles on #F2F2F2.
+Kept: 001a 002a 003b(try2) 004b(try2) 005a 006b(try2) 007a 008a 009a APP1 a; WE try2.
