@@ -1,1 +1,3 @@
 scenes q231-q240 try1 10x60=600; WE try1 60
+answer grids S1,C1,C2,L1,L2,B1 6x60=360 (tiles reused per kind)
+TOTAL 1020
