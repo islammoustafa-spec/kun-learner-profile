@@ -1,0 +1,30 @@
+G2-CLS-001 scene try1 (used) 60
+G2-CLS-002 scene try1 (used) 60
+G2-CLS-003 scene try1 (counts wrong 6 pears+6 apples, discarded) 60
+G2-CLS-004 scene try1 (counts wrong, 9 ducks, discarded) 60
+G2-CLS-005 scene try1 (10 fish, discarded) 60
+G2-CLS-006 scene try1 (6 goats, discarded) 60
+G2-CLS-007 scene try1 (12 red apples, discarded) 60
+G2-CLS-008 scene try1 (8 trucks, discarded) 60
+G2-CLS-003 scene try2 (rows layout, used) 60
+G2-CLS-004 scene try2 (used) 60
+G2-CLS-APP1 scene try1 (used) 60
+G2-CLS-WE scene try1 (4 roses, discarded) 60
+G2-CLS-005 scene try2 (used) 60
+G2-CLS-006 scene try2 (used) 60
+G2-CLS-007 scene try2 (used) 60
+G2-CLS-008 scene try2 (used) 60
+G2-CLS-WE scene try2 (used) 60
+G2-CLS-001 answers grid 50
+G2-CLS-002 answers grid 50
+G2-CLS-003 answers grid try1 (10 fruits in gold line, discarded) 50
+G2-CLS-004 answers grid try1 (11 birds, discarded) 50
+G2-CLS-005 answers grid 50
+G2-CLS-006 answers grid 50
+G2-CLS-007 answers grid try1 (3 green apples, discarded) 50
+G2-CLS-008 answers grid 50
+G2-CLS-003 answers grid try2 (used) 50
+G2-CLS-004 answers grid try2 (used) 50
+G2-CLS-APP1 answers grid 50
+G2-CLS-007 answers grid try2 (used) 50
+TOTAL scenes 17x60=1020, answers 12x50=600, sum 1620
