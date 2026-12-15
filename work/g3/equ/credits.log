@@ -1,0 +1,5 @@
+G3-EQU-001..008,APP1(q130) scenes q121-q128,q130: 1 try each, 60 each (9 x 60 = 540)
+G3-EQU-009 q129: 2 tries (1st had recycle symbols on bins), 60 each = 120; kept 2nd
+G3-EQU-002 q122: 2 tries (1st had tiny blurred figures in background), 60 each = 120; kept 2nd
+G3-EQU-WE: 1 try = 60
+TOTAL 14 generations = 840 credits
