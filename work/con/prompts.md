@@ -1,0 +1,1 @@
+CON: scenes 2-panel stacked (upper before, lower after) seedream-5-5 2k 16:9 refs nVO36eTYQD+6ALJwY4iJO; answers grids on #A9A9A9; cut via work/cnd/cut4.py (rows) / work/cnd/flat.py (scales, glass); 006 answers by work/cnd/con006_build.py
