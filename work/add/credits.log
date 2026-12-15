@@ -3,3 +3,11 @@ G2-ADD-002 q114 try1 60
 G2-ADD-003 q115 try1 60
 G2-ADD-004 q116 try1 60
 NOTE: first 2 calls (q113 farm, q114 space) were interrupted by a session end, outcome unknown; possibly 120 extra credits spent
+G2-ADD-005 q117 try1 60
+G2-ADD-006 q118 try1 60
+G2-ADD-007 q119 try1 60
+G2-ADD-008 q120 try1 60
+G2-ADD-009 q121 try1 60
+G2-ADD-APP1 q122 try1 60
+WE try1 60 (bad counts, discarded)
+WE try2 60 (+ gold frame drawn in code)

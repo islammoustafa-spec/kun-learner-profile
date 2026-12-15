@@ -62,6 +62,11 @@ def overview(fam):
         dr.text((545, y+4), f'{i}  key={v["Correct"]}', fill=(60, 50, 106), font=f)
         for j, L in enumerate('ABCD'):
             if not v[f'{L} picture description']: continue
+            if not v[f'{L} picture']:
+                x = 545+j*238; dr.rectangle((x, y+40, x+228, y+268), outline=(180, 180, 180), width=2)
+                dr.text((x+10, y+120), (L+': '+v[f'{L} answer text (English)'])[:24], fill=(60, 60, 60), font=f)
+                if v['Correct'] == L: dr.rectangle((x, y+40, x+228, y+268), outline=(0, 170, 70), width=5)
+                continue
             ap = f'{ROOT}/output/grade 2/{fam}/{v[f"{L} picture"]}'
             x = 545+j*238
             if os.path.exists(ap): ov.paste(Image.open(ap).resize((228, 228)), (x, y+40))
