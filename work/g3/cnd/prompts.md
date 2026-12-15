@@ -1,0 +1,1 @@
+G3 CND: scenes seedream-5-5 2k 16:9, refs nVO36eTYQD + 6ALJwY4iJO. Board with two indigo (#3c326a) rounded cards (rule card left with condition, white arrow, result; situation card right with condition, white arrow, white dashed empty box), yellow 3D down arrow over rule card. Answers: 2x2 grid on flat grey, cut with work/cnd/cut2.py.
