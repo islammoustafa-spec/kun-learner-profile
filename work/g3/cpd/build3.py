@@ -26,8 +26,9 @@ def pc(kind,c):
 def rr(w,h=1): return ('r',w,h)
 SQ=rr(1); 
 TRI1=('t',[(0,1),(1,1),(1,0)])  # half small square
-TREE=dict(polys=[[(0,2.2),(2.8,2.2),(1.4,0)],[(1.0,2.2),(1.8,2.2),(1.8,3.1),(1.0,3.1)]],col=BLUE)
-TRI3=('t',[(0,2.2),(2.8,2.2),(1.4,0)])
+TREE=dict(polys=[[(0,2.0),(3.2,2.0),(1.6,0)],[(1.1,2.0),(2.1,2.0),(2.1,2.9),(1.1,2.9)]],col=BLUE)
+TRI3=('t',[(0,2.0),(3.2,2.0),(1.6,0)])
+WIDE=('p',[(0,0),(3.2,0),(3.2,1),(0,1)])
 TR_A=('t',[(0,2),(4,2),(0,0)]); TR_B=('t',[(4,0),(0,0),(4,2)])
 # fix: two triangles sharing hypotenuse (4,0)-(0,2): T_a=(0,0),(4,0),(0,2); T_b=(4,2),(0,2),(4,0)
 TR_A=('t',[(0,0),(4,0),(0,2)]); TR_B=('t',[(4,2),(0,2),(4,0)])
@@ -35,7 +36,7 @@ TRs=('t',[(0,1),(2,1),(0,0)])  # small triangle legs 2x1
 ITEMS3={
 'G3-CPD-001':('001',cs(R(1,2)),4.2,[[SQ,SQ],[SQ],[TRI1,TRI1],[rr(3)]]),
 'G3-CPD-002':('002',cs([(1,0),(0,1),(1,1),(2,1),(1,2)]),3.6,[[rr(3),SQ],[rr(3),SQ,TRI1],[rr(5)],[rr(3),SQ,SQ]]),
-'G3-CPD-003':('003',TREE,3.6,[[TRI3],[TRI3,rr(3)],[TRI3,('p',[(0,0),(0.8,0),(0.8,0.9),(0,0.9)])],[TRI3,('o',1.2)]]),
+'G3-CPD-003':('003',TREE,3.6,[[TRI3],[TRI3,WIDE],[TRI3,('p',[(0,0),(1.0,0),(1.0,0.9),(0,0.9)])],[TRI3,('o',1.2)]]),
 'G3-CPD-004':('004',cs([(0,0),(0,1),(0,2),(1,2)]),3.6,[[rr(3),SQ,SQ],[rr(3),SQ],[rr(4)],[rr(3),rr(3)]]),
 'G3-CPD-005':('005',cs(R(4,2)),5.8,[[TR_A,TR_B],[TR_A,TR_B,SQ],[TR_A,rr(1,2)],[TRs,TRs]]),
 'G3-CPD-006':('006',cs([(0,0),(1,0),(2,0),(1,1),(1,2)]),3.6,[[rr(3),SQ],[rr(3),rr(3)],[rr(4),SQ],[rr(3),rr(1,2)]]),
@@ -64,7 +65,7 @@ def draw_tile(rows,hs,ws,th,u,gap):
         y+=(h+gap)*u
     return c.convert('RGB')
 def make_answers(i):
-    bg,tg,maxw,opts=ITEMS3[i]; gap=0.7
+    bg,tg,maxw,opts=ITEMS3[i]; gap=0.55
     q=S3['items'][i]['Question picture'].replace('.webp','')
     lays=[]
     for o in opts:
