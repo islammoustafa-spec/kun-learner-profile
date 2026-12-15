@@ -20,7 +20,7 @@ def order(items,r):
     for k in range(0,n,per): res+=sorted(its[k:k+per],key=lambda i:i['x'])
     return res
 def tile(sel_items,gold,k,c):
-    P=pack(sel_items,c); S=(4000,3000)
+    P=pack(sel_items,c); S=(3000,2400)
     for it in P: it['x']+=S[0]/2; it['y']+=S[1]/2
     lay=render_with_shadow(P,S)
     if gold:
@@ -29,8 +29,11 @@ def tile(sel_items,gold,k,c):
     return lay
 def do(q):
     items,size=items_for(q); N=len(items)
+    FIX={241:2,242:3,243:3,244:3,245:3,246:3,247:4,248:3,249:4,250:3}
     best=None
-    for cc in range(2,min(N,6)+1):
+    for cc in ([FIX[q]] if FIX.get(q) else range(2,min(N,6)+1)) if False else [FIX[q]]:
+        pass
+    for cc in [FIX[q]] if q in FIX else range(2,min(N,6)+1):
         rr=math.ceil(N/cc); its=order(items,rr); fl=tile(its,True,1,cc); kk=min(630/fl.width,590/fl.height)
         if best is None or kk>best[0]: best=(kk,cc,its,fl)
     k,c,items,full=best; print(q,N,c,'k',round(k,3),full.size)
@@ -39,7 +42,11 @@ def do(q):
         if v=='same': t=scale_tile()
         else:
             lay=full if v=='all' else tile([i for i in items if i['g']==int(v)],False,1,c)
-            lay=lay.resize((max(1,int(lay.width*k)),max(1,int(lay.height*k))),Image.LANCZOS)
+            kk=k
+            if v!='all':
+                m=max(lay.width,lay.height)*k
+                if m<330: kk=k*min(2.2,330/m)
+            lay=lay.resize((max(1,int(lay.width*kk)),max(1,int(lay.height*kk))),Image.LANCZOS)
             t=Image.new('RGB',(1024,1024),(242,242,242)); t.paste(lay,((1024-lay.width)//2,(1024-lay.height)//2),lay)
         t.save(OUT+f'CLS/q{q}-{L.lower()}.webp','WEBP',quality=92)
     return k
