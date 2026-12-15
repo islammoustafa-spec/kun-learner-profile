@@ -9,7 +9,10 @@ import sys, json, os
 import numpy as np
 from PIL import Image, ImageFilter, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-def load(): return json.load(open(f'{ROOT}/work/sheet.json'))
+GRADE = os.environ.get('GRADE', '2')
+SJ = 'sheet.json' if GRADE == '2' else f'sheet{GRADE}.json'
+SX = 'sheet.xlsx' if GRADE == '2' else f'sheet{GRADE}.xlsx'
+def load(): return json.load(open(f'{ROOT}/work/{SJ}'))
 def item(i):
     d = load()['items'][i]
     print(i, '| family', d['family'], '| difficulty', d['Difficulty'], '| key', d['Correct'], '| scene file', d['Question picture'])
@@ -20,7 +23,7 @@ def item(i):
             print(f'{L} [{d[f"{L} picture"]}] text:', d[f'{L} answer text (English)'], '| desc:', d[f'{L} picture description'][:400], '| reason:', d[f'{L} reason'])
 def we(fam):
     import openpyxl
-    ws = openpyxl.load_workbook(f'{ROOT}/work/sheet.xlsx', data_only=True)[fam]
+    ws = openpyxl.load_workbook(f'{ROOT}/work/{SX}', data_only=True)[fam]
     for r in ws.iter_rows(values_only=True):
         if r[0] and str(r[0]).startswith('Worked example'): print(r[0], '=>', r[1])
 def scene(raw, out):
@@ -57,7 +60,7 @@ def overview(fam):
     RH = 300; ov = Image.new('RGB', (1500, RH*len(ids)), (255, 255, 255)); dr = ImageDraw.Draw(ov)
     for k, i in enumerate(ids):
         v = d['items'][i]; y = k*RH; q = v['Question picture'].replace('.webp', '')
-        p = f'{ROOT}/output/grade 2/{fam}/{v["Question picture"]}'
+        p = f'{ROOT}/output/grade {GRADE}/{fam}/{v["Question picture"]}'
         if os.path.exists(p): ov.paste(Image.open(p).resize((533, 300)), (0, y))
         dr.text((545, y+4), f'{i}  key={v["Correct"]}', fill=(60, 50, 106), font=f)
         for j, L in enumerate('ABCD'):
@@ -67,13 +70,13 @@ def overview(fam):
                 dr.text((x+10, y+120), (L+': '+v[f'{L} answer text (English)'])[:24], fill=(60, 60, 60), font=f)
                 if v['Correct'] == L: dr.rectangle((x, y+40, x+228, y+268), outline=(0, 170, 70), width=5)
                 continue
-            ap = f'{ROOT}/output/grade 2/{fam}/{v[f"{L} picture"]}'
+            ap = f'{ROOT}/output/grade {GRADE}/{fam}/{v[f"{L} picture"]}'
             x = 545+j*238
             if os.path.exists(ap): ov.paste(Image.open(ap).resize((228, 228)), (x, y+40))
             key = v['Correct'] == L
             dr.text((x+4, y+42), L+(' = KEY' if key else ''), fill=(0, 140, 60) if key else (90, 90, 90), font=f)
             if key: dr.rectangle((x, y+40, x+228, y+268), outline=(0, 170, 70), width=5)
-    out = f'{ROOT}/output/_previews/G2-{fam}-overview.jpg'; os.makedirs(os.path.dirname(out), exist_ok=True); ov.save(out, quality=85); print(out)
+    out = f'{ROOT}/output/_previews/G{GRADE}-{fam}-overview.jpg'; os.makedirs(os.path.dirname(out), exist_ok=True); ov.save(out, quality=85); print(out)
 if __name__ == '__main__':
     c = sys.argv[1]; a = sys.argv[2:]
     {'item': lambda: item(*a), 'we': lambda: we(*a), 'scene': lambda: scene(*a),

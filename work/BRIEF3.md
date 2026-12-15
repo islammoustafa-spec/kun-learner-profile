@@ -1,0 +1,49 @@
+# KUN Grade 3 cognitive question pictures – shared brief
+
+Repo root: /home/user/kun-learner-profile. Output: `output/grade 3/<FAM>/` (scenes `q<N>.webp` 1672x941, answers `q<N>-a.webp` 1024x1024) and the worked example `output/grade 3/<FAM>/G3-<FAM>-WE.webp` (put WE in the family folder). Logs: `work/<fam>/credits.log` (one line per generation: id, purpose, credits) and `work/<fam>/prompts.md`. Raw downloads: `work/raw/`.
+Helper: `GRADE=3 python3 -I work/tools.py item G3-SER-003` (scene/answers/key of one item), `... we SER` (worked example text), `... scene raw.png out.webp`, `... cut grid.png "output/grade 3/SER" q3 abc` (cut a 2x2 grid into tiles, TL=a, TR=b, BL=c, BR=d; add `nodens` as 5th arg for thin/odd-shaped objects), `... overview SER`. NEVER print the whole sheet.json; look up one item at a time. Items are in work/sheet3.json (families -> ids).
+
+## Rules that are never broken
+- Pixar-like 3D, warm sunny light, Gulf/Saudi feeling. KUN brand colours indigo #3c326a, yellow #fed561.
+- **No AI-drawn text, letters, digits** anywhere (no labels, signs, chalkboards, plaques, screens with writing). Quantities as objects/dots ("exactly N dots in the dice pattern").
+- No real landmarks, no flags. **No people/children** unless the sheet asks. Robots: ONLY the props the sheet describes (robot cars, robot arm...): draw exactly what the sheet says; do NOT use the KUN/KUNI robot.
+- Start marker: where the sheet says "small glowing star ... so the child knows where to start", draw a small glowing **yellow 3D ARROW pointing down** over the first item instead (never a star). No arrow if the sheet has no start star.
+- Magnific is the only image tool. Load schemas first: ToolSearch `select:mcp__Magnific_MCP__images_generate,mcp__Magnific_MCP__creations_wait,mcp__Magnific_MCP__creations_read`.
+
+## Scene method (one whole 3D picture in ONE generation, never paste items onto a background)
+`images_generate` mode `seedream-5-5`, resolution `2k`, aspectRatio `16:9`, references: style ref `nVO36eTYQD` + approved look `6ALJwY4iJO` (both type `image`). ~60 credits. Prompt template (proven):
+```
+Use the reference images ONLY for rendering style, lighting and the look of items in a neat row; do NOT copy their camera angle, characters or layout. Pixar-like 3D animated film still, warm sunny light, bright saturated colours.
+CAMERA: flat, straight-on FRONT ELEVATION view at item height, facing a long low smooth wooden <bench/shelf/board> head-on; top edge perfectly horizontal, no perspective convergence.
+SCENE: <setting from sheet, softly blurred behind>. On the clean flat <bench> (nothing else on it) exactly N <items> in ONE horizontal row, left to right: <exact order, sizes/colours>... then one empty place. Items of the same size class exactly the same size, same baseline, equal gaps.
+EMPTY PLACE: <where>, same size as <one item>, bold clearly visible white dashed outline on the bench in front of a plain wall.
+START: small glowing yellow 3D arrow just above the FIRST item, pointing down.
+Row centred with margins, nothing cut off.
+STRICT: no other copies of the items anywhere, no text/letters/numbers/labels, no people/children/hands, no landmarks/flags.
+```
+LESSONS already learned: put items on a clean bench/shelf/board (a bare floor or path gives clutter and extra copies); the empty place must sit on the same surface, not in front of a glass case/prop; forbid extra items in the foreground; say "big = about twice the size of small" for size differences. Sheet items that are not rows (frames, boards, 2x2 badges, race tracks...) still follow: ONE whole scene, clean, flat front view, items exactly as the sheet says.
+Save: download the result URL with curl into work/raw/, then `tools.py scene`. Hosts allowed: ak-data.magnific.com, pikaso.cdnpk.net. Run up to 4 generations at a time, `creations_wait`, check at LOW res with `creations_read` (medium to count small things). Max 3 tries per scene; keep the best and report it as imperfect. Hard geometry (polyominoes, paper folds with holes, cut strips): try the AI scene twice, then fallback to an empty AI scene with a blank white card + exact shapes drawn in code (Pillow) with soft shadow; list those items in your report.
+
+## Worked example
+One per family from `tools.py we <FAM>`: same kind of scene with the correct answer already in place, soft gold glow/frame #FFBE1E around it. Save `output/grade 3/<FAM>/G3-<FAM>-WE.webp` 1672x941.
+
+## Answer pictures
+Per question: ONE 2x2 grid with Seedream 5.5 (1:1, 2k, ~50 credits), passing the finished scene creation id as the reference. Prompt: "A 2x2 grid of four equal square panels, flat plain light grey background (#F2F2F2) in each, no clouds/smoke/vignette, each panel ONE single object alone and centred, drawn exactly like <the items in the reference picture>, front view. Top-left: A ... Top-right: B ... Bottom-left: C ... Bottom-right: D (Grade 3 items have FOUR answers A-D; if a sheet item has only some picture answers, leave the rest plain). No text, letters, numbers, people." Use the sheet's A/B/C(/D) picture descriptions in order. Sizes that differ between answers must visibly differ. Then `tools.py cut` (check the result at low res; tiles must be centred, clean grey #F2F2F2, relative sizes kept). Answer pictures with a sentence: the sentence is text for the platform; the picture itself has no text.
+Check each answer set: the correct key makes sense against the scene and no answer is a duplicate of another.
+
+## Done means
+All scenes, all answers and the WE exist, you looked at each, and you report: files made, credits per generation (sum), imperfect items, items drawn in code, doubts. Do not commit; the lead commits.
+
+## Added lessons (read!)
+- Each family's LAST id is `G3-<FAM>-APP1` (a real reserve item, scene file q10/q11... as in its "Question picture" column). It must be made too; ids come from `work/sheet3.json` families[FAM].
+- The reference images may leak a robot/character into your scene. Add to every scene prompt: "NEVER copy any robot or character from the references; no robots, no characters" (unless the sheet's own scene describes robot props).
+- Style the answer objects as in the scene; make sure white/silver objects survive the cut (use a mid-grey or coloured variant if the cut fails); keep sizes distinct.
+
+
+## GRADE 3 specifics (read first!)
+- Sheet: work/sheet3.json (same schema as sheet.json; families -> ids; 10 items per family, the last id is G3-<FAM>-APP1). ALWAYS prefix tools with `GRADE=3`: `GRADE=3 python3 -I work/tools.py item G3-SER-003`, `... we SER`, `... overview SER`, `... cut grid.png "output/grade 3/SER" q3 abcd`. Output: `output/grade 3/<FAM>/` with the q-file names from the sheet's 'Question picture' column (they restart at q1 for SER, q21 ODD... that is fine; they are in the grade 3 folder). Worked example: `output/grade 3/<FAM>/G3-<FAM>-WE.webp`. Logs: work/g3/<fam>/credits.log and prompts.md (NOT the grade 2 work/<fam> folders; grade 2 code in work/<fam>/ may be read and copied for reuse, never overwritten).
+- Every item has FOUR answers A-D, so each answer grid is a full 2x2 (TL=a, TR=b, BL=c, BR=d). Families with TEXT answers (ADD, EQU, PRT, MUL, INF: 'no picture') need ONLY scenes + WE, no answer tiles.
+- Grade 2 solved most hard cases: reuse its approach. Tools/code to copy from: work/cnd/cut2.py,cut4.py,flat.py, work/ord/cut2.py, work/grd/cut2.py, work/mag/post.py, work/cls/cutc.py, work/vpt/cut2.py + work/fixB/cut3.py (equalised tiles, removes shadow streaks), work/fixA/ordcut.py, work/ana/boards.py (grid boards in code), work/cpd/build.py (polyomino pieces in code, bevelled/shadowed), work/fld/draw.py (folded paper in code), work/rar/make.py (cut strips on a table).
+- Decisions from the user on Grade 2 that apply here: (1) NO robot arm anywhere (CON items describe one: do NOT draw it; just show the objects moved/rearranged; where a pour is needed draw a clear glass pitcher). Other sheet robot props (e.g. toy robot cars in ORD) are fine but faceless. (2) Follow the sheet text EXACTLY; if the sheet contradicts itself, follow the text and list the contradiction in your report; never change the question's substance. (3) Items drawn in code must still look 3D (bevel, shadow) and sit on an AI empty scene. (4) No grey/off-colour tint on tiles; objects centred; consistent object sizes inside a tile set; no leftover shadow streaks.
+- Verify counts at medium resolution for every scene (ask yourself: does the picture show exactly what the sheet counts?). Check that the key answer is correct against the scene and the other three are distinct and wrong for the reason in the sheet's 'reason' column.
+- Credits: log every generation. Final report: files, credits, imperfect items, items drawn in code, doubts / sheet contradictions.
