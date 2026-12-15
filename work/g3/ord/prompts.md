@@ -1,1 +1,2 @@
-Scenes: work/g3/ord/gen.py (boat map: star=red/yellow star, square=blue/white square, triangle=orange/white triangle, round=purple/yellow disc, diamond=green/white rhombus). Answers: work/g3/ord/ans.py prompt, refs answer_look_a/b + approved look, then Magnific background removal on the grid and work/g3/ord/cutd.py (alpha cut, common scale, centred by bbox, soft shadow). WE: toy trains (sheet text), 3 tries.
+# ORD v2 prompts
+Boats grids: see credits.log (bxI4n1e5Y2, XmGKwAwBfo); scene prompts: work/g3/ord/gen2.py (final tweaks: 005 no emblems; 006 empty factory, no people; 003/008 no bins). Code fix: recycling symbols inpainted in 003/006/008 (work/g3/ord/fixsym.py).
