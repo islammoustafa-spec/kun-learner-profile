@@ -105,7 +105,7 @@ ITEMS={
 'G2-CPD-005':('build','sq2',[T1(PK),T1(PU),rect(1,1,OR)],[T2(GR),rect(2,1,OR)],[T2(GR),T2b(PK)]),
 'G2-CPD-006':('museum','T4',[rect(2,1,OR),rect(2,1,GR)],[rect(3,1,GR),rect(1,1,OR)],[rect(2,1,GR),rect(1,1,OR)]),
 'G2-CPD-007':('space','r32',[cells(L1,OR),cells(rot180(L1),GR)],[cells(L1,OR),rect(3,1,GR)],[cells(L1,OR),cells(rot180(L1),GR),rect(1,1,PU)]),
-'G2-CPD-008':('rocket','r42',[rect(2,1,PK),rect(2,1,PU),cells(L1,OR),cells(LA,GR)],[rect(2,1,PK),rect(2,1,PU),cells(L1,OR)],[cells(L1,OR),cells(rot180(L1),GR),rect(1,2,PK)]),
+'G2-CPD-008':('rocket','r42',[rect(2,1,PK),rect(2,1,PU),cells(L1,OR),cells(LA,GR)],[rect(2,1,PK),rect(2,1,PU),cells(L1,OR)],[rect(2,1,PK),rect(2,1,PU),cells(L1,OR),cells(rot180(L1),GR)]),
 'G2-CPD-009':('build','step6',[rect(3,1,OR),cells(L1,GR),rect(1,1,PU)],[rect(3,1,OR),rect(2,1,GR),rect(1,1,PU)],[rect(3,1,OR),rect(2,1,GR),rect(2,1,PK)]),
 'G2-CPD-APP1':('museum','sq2',[rect(2,1,OR),rect(2,1,GR)],[T1(PK),T1(PU)],[rect(2,1,OR)]),
 }
