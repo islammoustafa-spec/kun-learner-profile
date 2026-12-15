@@ -1,0 +1,1 @@
+Prompts: template per BRIEF + 'ABSOLUTELY NO robot' (robot leaked from refs); empty place = dashed rounded square ON the shelf. Cut: work/g3/ser/cutg.py (edge mask, uniform scale), q8 warm-colour mask. patch.py: neutral dashed box over kite/pennant-shaped outline hint.

@@ -7,7 +7,7 @@ LEFT LANE: top window: {l1t}. Bottom window: {l1b}.
 RIGHT LANE: top window: {l2t}. Bottom window: {l2b}, shown as a bold clearly visible white DASHED outline square on an otherwise empty cream window.
 START: a small glowing yellow 3D arrow just above the LEFT lane top window, pointing down.
 Machine centred with margins, nothing cut off.
-STRICT: exactly four items in total (two per top/bottom of the left lane, one in the right top), nothing else inside the windows, no text/letters/numbers/labels/symbols on the machine, no people/children/hands, no landmarks/flags."""
+STRICT: exactly three items in total (two in the left lane, one in the top of the right lane), nothing else inside the windows, no text/letters/numbers/labels/symbols on the machine, no people/children/hands, no landmarks/flags."""
 S={
 '001':P("A bright greenhouse with rows of green potted plants under a glass roof","one big green tree","one small green tree (about a third of the big tree's height)","one big house with a red roof"),
 '002':P("A bicycle shop with wheels hanging on the wall and a bike on a repair stand","one empty clear drinking glass","one full clear drinking glass filled with blue water","one empty clear glass jug with handle"),
