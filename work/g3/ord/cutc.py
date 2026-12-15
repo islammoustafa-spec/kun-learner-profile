@@ -23,7 +23,7 @@ def cut(grid,out,q,letters='abcd',target=640):
     for L,t2,(x0,y0,x1,y1) in T:
         s=t2.resize((int(t2.width*k),int(t2.height*k)),Image.LANCZOS)
         cx,cy=(x0+x1)/2*k,(y0+y1)/2*k
-        mk=Image.new('L',s.size,0); mk.paste(255,(40,40,s.width-40,s.height-40)); mk=mk.filter(ImageFilter.GaussianBlur(25))
+        mk=Image.new('L',s.size,0); mk.paste(255,(int(x0*k-60),int(y0*k-60),int(x1*k+60),int(y1*k+100))); mk=mk.filter(ImageFilter.GaussianBlur(30))
         cv=Image.new('RGB',(1024,1024),(242,242,242)); cv.paste(s,(int(512-cx),int(512-cy)),mk)
         cv.save(f'{out}/{q}-{L}.webp','WEBP',quality=92); print(q,L,int((x1-x0)*k),int((y1-y0)*k))
 if __name__=='__main__': cut(sys.argv[1],sys.argv[2],sys.argv[3])
