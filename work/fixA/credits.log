@@ -1,0 +1,11 @@
+EQU-WE try1 (still 3 apples, rejected) 60
+EQU-WE try2 kept (2 apples) 60
+ANA-010 scene try1 (crane bottom not pointing down) 60
+ANA-010 scene try2 kept (crane down; arrows patched in code) 60
+ANA-010 scene try3 (crane bottom still up, rejected) 60
+ANA-010 flag answers grid (rotated in code for a/b/c) 50
+ORD-003 answer grid 50
+ORD-006 answer grid 50
+CLS q182-a card with closed gold line 50
+FLD-WE redrawn in code 0
+TOTAL 500

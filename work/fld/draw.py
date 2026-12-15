@@ -143,18 +143,17 @@ def arrow(cv,x,y,w=120,h=90):
     sh=Image.new('L',cv.size,0); ImageDraw.Draw(sh).polygon([(a+6,b+10) for a,b in pts],fill=140)
     sh=sh.filter(ImageFilter.GaussianBlur(6)); cv.paste((40,30,20),(0,0),sh); cv.paste(d,(0,0),d)
 def we(path):
-    spec=ITEMS[1]; S=400; cv=backdrop('museum'); base=int(941*BG['museum'][1])
+    spec=ITEMS[1]; S=300; cv=backdrop('museum'); base=int(941*BG['museum'][1])
     f=down(folded_img(spec,S)); o=down(opened_img(spec,S,'full'))
-    # gold frame/glow
-    ox=1672//2+130; oy=base-o.height
+    ox=(1672-o.width)//2; oy=base-o.height+20
+    fx=(1672-f.width)//2; fy=oy-70-f.height
     glow=Image.new('RGBA',cv.size,(0,0,0,0)); gd=ImageDraw.Draw(glow)
     gd.rounded_rectangle((ox-26,oy-26,ox+o.width+26,oy+o.height+26),radius=30,fill=(255,190,30,170))
     glow=glow.filter(ImageFilter.GaussianBlur(22)); cv.paste(glow,(0,0),glow)
     fr=Image.new('RGBA',cv.size,(0,0,0,0)); fd=ImageDraw.Draw(fr)
     fd.rounded_rectangle((ox-16,oy-16,ox+o.width+16,oy+o.height+16),radius=22,outline=(255,190,30,255),width=10)
-    put(cv,f,1672//2-130-f.width-60,base-f.height)
-    put(cv,o,ox,oy); cv.paste(fr,(0,0),fr)
-    arrow(cv,1672//2-70,base-o.height//2-45)
+    put(cv,f,fx,fy,shadow=None)
+    put(cv,o,ox,oy,shadow=None); cv.paste(fr,(0,0),fr)
     cv.save(path,'WEBP',quality=90)
 def answers(n):
     spec=ITEMS[n]; fold=spec[0]; S=800; qn=296+n if n<10 else 306
