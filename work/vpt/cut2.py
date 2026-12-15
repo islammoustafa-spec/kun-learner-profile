@@ -4,6 +4,7 @@ import numpy as np
 from PIL import Image, ImageFilter, ImageDraw
 from scipy import ndimage as ndi
 INS = int(os.environ.get('INS', 8))
+CLOSE = int(os.environ.get('CLOSE', 0))
 THR = float(os.environ.get('THR', 6))
 def cut(grid, outdir, q, letters):
     os.makedirs(outdir, exist_ok=True)
@@ -19,9 +20,13 @@ def cut(grid, outdir, q, letters):
         border = np.unique(np.concatenate([lab0[0], lab0[-1], lab0[:, 0], lab0[:, -1]]))
         bgm = np.isin(lab0, border[border > 0])
         m = ~bgm
+        if CLOSE: m = ndi.binary_closing(m, iterations=CLOSE, border_value=0)
         m = ndi.binary_opening(m, iterations=2); m = ndi.binary_fill_holes(m)
         lab, n = ndi.label(m); sizes = ndi.sum(m, lab, range(1, n+1))
         keep = [k+1 for k, s in enumerate(sizes) if s > 0.04*sizes.max()]
+        bl = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])))
+        k2 = [k for k in keep if k not in bl]
+        if k2: keep = k2
         m = np.isin(lab, keep)
         ys, xs = np.where(m); y0, y1, x0, x1 = ys.min(), ys.max()+1, xs.min(), xs.max()+1
         alpha = Image.fromarray((m*255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.5))
