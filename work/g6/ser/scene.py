@@ -80,11 +80,11 @@ def scene(q,we=False,out=None,sp=None):
     base=int(BASE[q]*941)
     kg=sp['a'][ 'abcd'.index(sp['key'])]
     g1=[G(q,p) for p in sp['g']]+[G(q,kg)]
-    N1=len(g1); s=min((1672-120-(30 if q==8 else 48)*(N1-1))/sum(g.width for g in g1), (base-150)/max(g.height for g in g1), 1.7)
+    N1=len(g1); s=min((1672-(56 if q==8 else 120)-(24 if q==8 else 48)*(N1-1))/sum(g.width for g in g1), (base-(108 if q==9 else 150))/max(g.height for g in g1), 1.7)
     items=[G(q,p,s) for p in sp['g']]
     ans=G(q,kg,s)
     allg=items+[ans]
-    N=len(allg); margin=60; cellw=(1672-2*margin)/N
+    N=len(allg); margin=(28 if q==8 else 60); cellw=(1672-2*margin)/N
     # use widths: distribute by max widths
     ws=[g.width for g in allg]; tot=sum(ws); gap=(1672-2*margin-tot)/(N-1) if N>1 else 0
     gap=min(gap,80)
@@ -114,7 +114,7 @@ def scene(q,we=False,out=None,sp=None):
 
 def tiles(q):
     sp=SPEC[q]; gs=[G(q,p,1.0) for p in sp['a']]
-    s=563/max(max(g.width,g.height) for g in gs)
+    s=(800 if q==9 else 563)/max(max(g.width,g.height) for g in gs)
     for L,p in zip('abcd',sp['a']):
         g=G(q,p,s); W=H=1024
         cv=Image.new('RGBA',(W,H),(242,242,242,255))

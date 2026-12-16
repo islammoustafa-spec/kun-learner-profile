@@ -23,3 +23,4 @@ G6-CND-005 grid try1 60 (eI2UvhSdqL; burner in every tile, D wrong) -> try2 60 (
 G6-CND-008 grid 60 (xSfMPmDjfW)+rmbg 3
 G6-CND-009 grid 60 (aFMixUEfSh)+rmbg 3 ; G6-CND-APP1 grid 60 (N2LCTmX6D9)+rmbg 3
 TOTAL: scenes 12 x 60 (10 + 001 retry + 004 retry + 009 retry + APP1 retry = 14 scene gens = 840) + WE 60 + grids 11 x 60 = 660 + remove_bg 10 x 3 = 30 -> 1590
+G6-CND-APP1 answers redo (calculators->door keypad) grid 60 (9ZjxPdjNYZ)+rmbg 3 (4Rxr4Dv9Aa) = 63

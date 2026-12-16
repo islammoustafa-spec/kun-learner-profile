@@ -7,6 +7,7 @@ DATA={211:(2,6,4,12,10),212:(3,15,6,30,8),213:(4,10,8,20,12),214:(5,8,10,16,25),
  0:(3,4,6,8,9)}   # 0 = worked example, answer 12
 ANS={0:12}
 SS=2
+HMAX=760; CWMIN=290; DOT=0.84
 def rr_mask(w,h,r):
     im=Image.new('L',(w,h),0); ImageDraw.Draw(im).rounded_rectangle([0,0,w-1,h-1],radius=r,fill=255); return np.array(im)/255.
 def sphere(d,col):
@@ -36,12 +37,12 @@ def build(q,ans=False):
     cells=[a1,b1,a2,b2,x]+([a3] if a3 else [])
     Rr=max(math.ceil(c/5) for c in cells)
     F,T=26,7; M=F+T
-    Hmax=760-2*M
-    p=min(Hmax/3/(Rr+0.6), 58)
-    pv=0.3*p
+    Hmax=HMAX-2*M
+    p=min(Hmax/3/(Rr+0.35), 70)
+    pv=0.175*p
     rowh=Rr*p+2*pv
     cw=max(5*p+1.5*p,250)
-    cw=max(cw, 290)
+    cw=max(cw, CWMIN)
     Wf=2*cw; Hf=3*rowh
     Wb=Wf+2*M; Hb=Hf+2*M
     return dict(p=p,rowh=rowh,cw=cw,Wb=Wb,Hb=Hb,M=M,F=F,T=T,cells=(a1,b1,a2,b2,x),a3=a3)
@@ -105,7 +106,7 @@ def render_board(q,ans=False):
     # dots
     a1,b1,a2,b2,x=g['cells']; a3=g['a3']
     yel=(255,196,36); indc=(66,54,150)
-    d_=p*0.84
+    d_=p*DOT
     sy=sphere(d_*s,yel); si=sphere(d_*s,indc)
     shl=Image.new('RGBA',img.size,(0,0,0,0)); sd_=ImageDraw.Draw(shl)
     items=[]
@@ -155,11 +156,12 @@ def wood(w,h):
     a=np.zeros((h,w,4)); base=(176,112,58)
     for k in range(3): a[...,k]=np.clip(base[k]*sh,0,255)
     a[...,3]=255; return Image.fromarray(a.astype('uint8'),'RGBA')
+LEGH=70
 def compose(q,ans,bgpath,out,cx=0.70,ground=0.935,tint=None):
     bg=Image.open(bgpath).convert('RGBA').resize((1672,941),Image.LANCZOS)
     g=render_board(q,ans); s=SS
     board=g['img']; Wb,Hb=g['Wb'],g['Hb']
-    gy=int(941*ground); legh=70
+    gy=int(941*ground); legh=LEGH
     bx=int(min(1672*cx-Wb/2,1672-60-Wb)); by=gy-legh-int(Hb)
     sc=Image.new('RGBA',(1672*s,941*s),(0,0,0,0)); 
     sh=Image.new('RGBA',(1672*s,941*s),(0,0,0,0)); sd=ImageDraw.Draw(sh)
