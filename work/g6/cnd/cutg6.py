@@ -1,14 +1,16 @@
 import sys, numpy as np
 from PIL import Image, ImageFilter
 # usage: cutg6.py rgba_grid.png outdir q letters [Mpx]
-def cut(grid,outdir,q,letters,M=580):
+def cut(grid,outdir,q,letters,M=580,post=None):
     im=Image.open(grid).convert('RGBA'); W,H=im.size; h=W//2; objs=[]
     for i in range(4):
         r,c=divmod(i,2); t=im.crop((c*h,r*h,(c+1)*h,(r+1)*h))
         a=np.asarray(t)[:,:,3]; a2=(a>128)
         ys,xs=np.where(a2)
         # drop faint halo: use alpha threshold; bbox
-        o=t.crop((xs.min(),ys.min(),xs.max()+1,ys.max()+1)); objs.append(o)
+        o=t.crop((xs.min(),ys.min(),xs.max()+1,ys.max()+1))
+        if post and i in post: o=post[i](o)
+        objs.append(o)
     s=M/max(max(o.size) for o in objs)
     for L,o in zip(letters,objs):
         o2=o.resize((max(1,int(o.width*s)),max(1,int(o.height*s))),Image.LANCZOS)

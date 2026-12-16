@@ -14,3 +14,12 @@ G6-CND-APP1 scene q100 try1 60 (SyHBw3MUb8; double arrow clutter -> retry)
 G6-CND-APP1 scene q100 try2 60 (LwEpgFpswO OK)
 WE scene 60 (KLmcje9kqp OK)
 G6-CND-001 answers grid 60 (s7uewC7l8e) + remove_bg 3 (fHD3qrlCDY)
+G6-CND-002 grid 60 (p8ZSthTehw) + rmbg 3 (gOFX4m8SXO)
+G6-CND-003 grid 60 (ksh0gBU16B) + rmbg 3 (mE09Fn7hJQ)
+G6-CND-004 grid 60 (ksh0UxW16B) + rmbg 3
+G6-CND-005 grid 60 (eI2UvhSdqL) + rmbg 3
+G6-CND-006 grid 60 (1lvTJRPr4r)+rmbg 3 ; G6-CND-007 grid 60 (vQV6Kyqa47)+rmbg 3
+G6-CND-005 grid try1 60 (eI2UvhSdqL; burner in every tile, D wrong) -> try2 60 (rgaVOrGxtc)+rmbg 3
+G6-CND-008 grid 60 (xSfMPmDjfW)+rmbg 3
+G6-CND-009 grid 60 (aFMixUEfSh)+rmbg 3 ; G6-CND-APP1 grid 60 (N2LCTmX6D9)+rmbg 3
+TOTAL: scenes 12 x 60 (10 + 001 retry + 004 retry + 009 retry + APP1 retry = 14 scene gens = 840) + WE 60 + grids 11 x 60 = 660 + remove_bg 10 x 3 = 30 -> 1590
