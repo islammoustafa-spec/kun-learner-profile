@@ -1,0 +1,1 @@
+G6-GRD: AI empty backgrounds (bgprompt.py: setting + calm centre, no board) with style ref + approved look (retries for bg45/bg50/WE used style ref only plus 'EMPTY landscape'). The tile panel, posts, all 3D-style tiles (glib.py, items.py, compose.py, build.py) and all 40 answer tiles are drawn in code (Pillow/numpy bevel shading). Run: python3 -I work/g6/grd/build.py 41..50 0
