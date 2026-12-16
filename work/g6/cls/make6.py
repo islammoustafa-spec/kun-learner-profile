@@ -12,10 +12,10 @@ def scene_for(q,save=True):
     return out
 # ---------- answers ----------
 F=0.95; TARGET=870; PAD=100
-def compact(items,size):
+def compact(items,size,fx=1.0):
     cx=np.mean([i['x'] for i in items]); cy=np.mean([i['y'] for i in items]); out=[]
     for it in items:
-        d=dict(it); d['x']=size[0]/2+(it['x']-cx)*F; d['y']=size[1]/2+(it['y']-cy)*F; out.append(d)
+        d=dict(it); d['x']=size[0]/2+(it['x']-cx)*F*fx; d['y']=size[1]/2+(it['y']-cy)*F; out.append(d)
     return out
 def balance_tile():
     s=icon('scale'); w=640; s=s.resize((w,int(s.height*w/s.width)),Image.LANCZOS)
@@ -58,7 +58,7 @@ def tile_of(sel,its,size,k,line):
     assert max(lay.size)<=960,lay.size
     c=Image.new('RGB',(1024,1024),(242,242,242)); c.paste(lay,((1024-lay.width)//2,(1024-lay.height)//2),lay); return c
 def answers_for(q):
-    items,size=items_for(q); items=[dict(i,sp=i['sp'].resize((int(i['sp'].width*1.05),int(i['sp'].height*1.05)),Image.LANCZOS)) for i in items]; size=(size[0]+400,size[1]+400); its=compact(items,size)
+    items,size=items_for(q); items=[dict(i,sp=i['sp'].resize((int(i['sp'].width*1.05),int(i['sp'].height*1.05)),Image.LANCZOS)) for i in items]; spec,force=SPEC[q]; c_,r_=grid_(sum(x[1] for x in spec),force); fx=min(1.0,(size[1]/r_)/(size[0]/c_)); size=(size[0]+400,size[1]+400); its=compact(items,size,fx)
     al=np.asarray(render(its,size).split()[3])>20; gl=hull_line(al,44,16); bb=gl.split()[3].getbbox()
     k=min(TARGET/max(bb[2]-bb[0],bb[3]-bb[1]),1.3); print(q,'k',round(k,3),bb)
     for part in KEY[q].split('|'):
