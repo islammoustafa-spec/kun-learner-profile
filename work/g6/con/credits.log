@@ -14,3 +14,13 @@ G6-CON-008 empty safari table scene 60 gOFulQQSXO
 G6-CON-APP1 empty oasis table scene 60 gOFulqqSXO
 icon grid keys/acorn/cork 60 0eN9puyTfW
 icon grid pebbles + 009 beakers 60 1lvhsAdr4r
+remove_background gridE 3 6AsLAfOiJO
+remove_background gridD 3 rgavgMNxtc
+icon grid A (tank,trough,beaker,dish) 60 ovnzvpz829
+icon grid B (soap bar,piece,sack,tube) 60 6AsLAN8iJO
+remove_background gridA 3 dtA2hvzXSL
+remove_background gridB 3 O6kK3n1ynm
+icon grid C (tapes, beakers sheet/lump) 60 Td6NBgEVNR
+G6-CON-WE empty bench scene 60 0eN9BokTfW
+remove_background gridC 3 9ZjxG5JNYZ
+G6-CON-003 / 008 / APP1 scenes built in code (pebbles/keys/acorns icons on AI empty tables) 0

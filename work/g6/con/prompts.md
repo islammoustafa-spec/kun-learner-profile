@@ -1,0 +1,3 @@
+G6 CON: scenes = two stacked panels (upper = situation first, lower = after), AI (seedream-5-5 2k 16:9, refs nVO36eTYQD + 6ALJwY4iJO) for 001,002,004,005,006,007,009. Wording must avoid "BEFORE/AFTER" (AI drew them as text in tries 1 of 002/004).
+003/008/APP1/WE: AI empty two-panel table scene + rows built in code (scenes.py, we.py) from icons (grids D,E; remove_background -> cells), arrow cropped from an AI scene (arrow.png), gold-framed balance inset in WE.
+Answers: grids A,B,C,D,E (2x2, 1:1, refs 6Ase1VHiJO + 6ALJwY4iJO) -> images_remove_background -> cell() crop -> lib.tile on #F2F2F2 (ans1.py, ans2.py, ans3.py). Scale/question-mark tiles copied from output/grade 3/CON q221-a / q221-d.
