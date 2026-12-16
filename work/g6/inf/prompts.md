@@ -1,0 +1,1 @@
+Prompts: scene template in work/g6/inf/p.json (places only, no people); q232 needed 2 retries (people in baskets, then deflated); WE base prompt: 7 trays x 8 cups on narrow shelf, tick+gold frame drawn in code.
