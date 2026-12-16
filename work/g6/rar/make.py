@@ -15,7 +15,7 @@ P = 300  # source px per piece
 # id: (q, pic, cols, rows, bg, tableEdgeY, scene rows layout, nTurnedInScene, kinds ABCD)
 S = {
  'G6-RAR-001': (361, 'canoe', 4, 1, '001', 0.52, [4], 0, 'ABCD', ['ok', 'swap', 'turn', 'miss']),
- 'G6-RAR-002': (362, 'houses', 3, 2, '002', 0.68, [6], 1, 'ABCD', ['swap', 'turn', 'miss', 'ok']),
+ 'G6-RAR-002': (362, 'houses', 3, 2, '002', 0.68, [3, 3], 1, 'ABCD', ['swap', 'turn', 'miss', 'ok']),
  'G6-RAR-003': (363, 'airport', 3, 2, '003', 0.45, [3, 3], 1, 'ABCD', ['turn', 'miss', 'ok', 'swap']),
  'G6-RAR-004': (364, 'wheel', 3, 2, '004', 0.57, [3, 3], 2, 'ABCD', ['miss', 'ok', 'swap', 'turn']),
  'G6-RAR-005': (365, 'road', 3, 3, '005', 0.67, [5, 4], 2, 'ABCD', ['ok', 'swap', 'turn', 'miss']),
@@ -74,30 +74,64 @@ def arrangement(pcs, cols, rows, order, turn=None, hole=None, size=1024, maxdim=
         put(cv, f, cx, cy, 0, thick=4, shadow=0.35)
     return cv.convert('RGB').resize((size, size), Image.LANCZOS)
 
-# ---------- scene ----------
-def bg(name): return Image.open(f'{RAW}/g6rar_bg_{name}.png').convert('RGB').resize((1672 * SS, 941 * SS), Image.LANCZOS).convert('RGBA')
+# ---------- scene (v2: pieces lie flat on a high-angle table, homography onto the tabletop) ----------
+NEWBG = {'001': 'bg3_001', '002': 'bg3_002', '003': 'bg2_003', '004': 'bg2_004', '005': 'bg2_005',
+         '006': 'bg2_006', '007': 'bg2_007', '008': 'bg2_008', '009': 'bg2_009', '010': 'bg2_010'}
+# usable tabletop quad per background in 1280x720 coords: TL, TR, BR, BL (inside the table, above the front lip)
+QUAD = {
+ '001': [(255, 292), (1015, 292), (1200, 610), (70, 610)],
+ '002': [(205, 325), (1065, 325), (1215, 570), (65, 570)],
+ '003': [(200, 270), (1080, 270), (1215, 585), (65, 585)],
+ '004': [(240, 285), (1045, 285), (1215, 600), (55, 600)],
+ '005': [(190, 350), (1095, 350), (1250, 610), (30, 610)],
+ '006': [(210, 255), (1080, 255), (1205, 610), (75, 610)],
+ '007': [(240, 322), (1040, 322), (1210, 600), (70, 600)],
+ '008': [(220, 340), (1065, 340), (1240, 580), (40, 580)],
+ '009': [(275, 205), (990, 205), (1220, 590), (65, 590)],
+ '010': [(235, 325), (1030, 325), (1250, 615), (30, 615)],
+}
+FORE = 0.78  # vertical foreshortening of the table plane
 
-def slots(rowcounts, edge, strips):
-    """piece centre positions (px at 1672x941) + piece size"""
-    ytop = edge + 0.04; ybot = 0.965
-    zh = (ybot - ytop) * 941; zw = 1672 * 0.86
-    rows = len(rowcounts)
+def bg(name, new=True):
+    f = NEWBG[name] if new else name
+    path = f"{RAW}/g6rar_{f}.png" if new else f"{RAW}/g6rar_bg_{name}.png"
+    return Image.open(path).convert('RGB').resize((1672 * SS, 941 * SS), Image.LANCZOS).convert('RGBA')
+
+def homography(src, dst):
+    A = []; B = []
+    for (x, y), (u, v) in zip(src, dst):
+        A.append([x, y, 1, 0, 0, 0, -u * x, -u * y]); B.append(u)
+        A.append([0, 0, 0, x, y, 1, -v * x, -v * y]); B.append(v)
+    return np.linalg.solve(np.array(A, float), np.array(B, float))
+
+def plane_setup(bgn):
+    k = 1672 / 1280
+    q = [(x * k, y * k) for x, y in QUAD[bgn]]
+    cx = sum(p[0] for p in q) / 4; cy = sum(p[1] for p in q) / 4
+    q = [(cx + (x - cx) * 0.94, cy + (y - cy) * 0.94) for x, y in q]  # margin inside the table
+    wb = q[2][0] - q[3][0]; wt = q[1][0] - q[0][0]; hh = (q[3][1] - q[0][1])
+    Wp = (wb + wt) / 2; Hp = hh / FORE
+    return q, Wp, Hp
+
+def layout_grid(rowcounts, Wp, Hp, strips):
+    rows = len(rowcounts); mx = max(rowcounts)
     if strips:
-        size_h = min(zh * 0.97, 360); ps = size_h
-        n = rowcounts[0]; wcell = zw / n
-        return [(1672 * 0.07 + wcell * (i + .5), (ytop + ybot) / 2 * 941) for i in range(n)], None
-    mx = max(rowcounts); ps = min(zh / rows * 0.93, zw / mx * 0.9)
+        n = rowcounts[0]; ph = Hp * 0.94; pw = ph / 3.0
+        pw = min(pw, Wp / n / 1.25); ph = pw * 3
+        pitch = Wp / n
+        return [((i + .5) * pitch, Hp / 2) for i in range(n)], pw, ph
+    pitchx = Wp / mx; pitchy = Hp / rows
+    pw = min(pitchx / 1.24, pitchy / 1.15)
     pts = []
     for r, k in enumerate(rowcounts):
-        wcell = zw / mx
-        off = (mx - k) * wcell / 2
-        for i in range(k):
-            pts.append((1672 * 0.07 + off + wcell * (i + .5), (ytop * 941 + zh / rows * (r + .5))))
-    return pts, ps
+        off = (mx - k) * pitchx / 2
+        for i in range(k): pts.append((off + (i + .5) * pitchx, (r + .5) * pitchy))
+    return pts, pw, pw
 
-def scene_pieces(cv, pcs, cols, rows, edge, layout, nturn, seed, strips):
+def scene_pieces(cv, pcs, cols, rows, bgn, layout, nturn, seed, strips):
     rnd = random.Random(seed); n = len(pcs)
-    pts, ps = slots(layout, edge, strips)
+    q, Wp, Hp = plane_setup(bgn)
+    pts, pw, ph = layout_grid(layout, Wp, Hp, strips)
     perm = list(range(n))
     while True:
         rnd.shuffle(perm)
@@ -105,16 +139,21 @@ def scene_pieces(cv, pcs, cols, rows, edge, layout, nturn, seed, strips):
     m = [mean(p) for p in pcs]
     asym = sorted(range(n), key=lambda i: -np.abs(m[i] - np.asarray(pcs[i].rotate(90).resize((8, 8))).astype(float).reshape(-1, 3)).mean())
     turned = set(rnd.sample(asym[:nturn + 3], nturn)) if nturn else set()
-    pw, ph = pcs[0].size
-    if strips: sc = min(((0.965 - edge - 0.04) * 941 * 0.97), 360) / ph
-    else: sc = ps / pw
+    plane = Image.new('RGBA', (int(Wp * SS), int(Hp * SS)), (0, 0, 0, 0))
+    sc = pw / pcs[0].size[0]
     for slot in range(n):
         k = perm[slot]; s = pcs[k]
         if k in turned: s = s.rotate(rnd.choice([90, 180, 270]), expand=True)
-        f = card(s, scale=sc * SS, radius=7)
+        f = card(s, scale=sc * SS, radius=5)
         x, y = pts[slot]
-        jit = (rnd.uniform(-9, 9), rnd.uniform(-8, 8)) if not strips else (rnd.uniform(-6, 6), rnd.uniform(-10, 10))
-        put(cv, f, (x + jit[0]) * SS, (y + jit[1]) * SS, rnd.uniform(-5, 5), thick=8)
+        rnd.uniform(-9, 9); rnd.uniform(-8, 8); ang = rnd.uniform(-5, 5) * 0.5
+        put(plane, f, x * SS, y * SS, ang, thick=3, shadow=0.8)
+    # homography: plane rect -> table quad (output px at SS)
+    src = [(0, 0), (plane.width, 0), (plane.width, plane.height), (0, plane.height)]
+    dst = [(x * SS, y * SS) for x, y in q]
+    coef = homography(dst, src)  # output -> input for PIL
+    layer = plane.transform(cv.size, Image.PERSPECTIVE, tuple(coef), Image.BICUBIC)
+    cv.alpha_composite(layer)
     return perm, turned
 
 def run(iid):
@@ -122,7 +161,7 @@ def run(iid):
     strips = rows == 1
     pcs = pieces(prep(name, cols, rows), cols, rows)
     cv = bg(bgn)
-    scene_pieces(cv, pcs, cols, rows, edge, layout, nturn, q, strips)
+    scene_pieces(cv, pcs, cols, rows, bgn, layout, nturn, q, strips)
     os.makedirs(OUT, exist_ok=True)
     cv.convert('RGB').resize((1672, 941), Image.LANCZOS).save(f'{OUT}/q{q}.webp', 'WEBP', quality=90)
     swap, turn, hole = choose(pcs)
@@ -137,7 +176,7 @@ def run(iid):
 
 def we():
     pcs = pieces(prep('castle', 4, 1), 4, 1)
-    cv = bg('010')
+    cv = bg('010', new=False)
     ph = pcs[0].size[1]
     sc = 330 / ph
     pos = [(0.08, 0.76, -4), (0.19, 0.72, 3), (0.30, 0.77, -3), (0.41, 0.73, 4)]
