@@ -12,3 +12,15 @@ ic6 60
 b266 60
 ic7 60
 b267 60
+ic8 60
+b268 60
+ic9 60
+b269 60
+b270 60
+bwe 60
+b264 bag scene 60
+ic1,ic2 remove bg 3+3
+ic3,ic4 remove bg 3+3
+ic5,ic6 remove bg 3+3
+ic7,ic8 remove bg 3+3
+ic9 remove bg 3
