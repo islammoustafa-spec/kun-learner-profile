@@ -24,3 +24,9 @@ G6-VPT-005 rembg 3zglJk3REY 3
 G6-VPT-006 rembg xSfaFtMjfW 3
 G6-VPT-007 grid 9ZjxSSBNYZ 60
 G6-VPT-APP1 grid mE0cpXFhJQ 60
+G6-VPT-007 rembg jUCfqfkLD0 3
+G6-VPT-APP1 grid try1 mE0cpXFhJQ 60 (rejected: top handle) ; try2 YMPy3roWeC 60 + rembg EbeptlVuuO 3
+G6-VPT-WE cup back single w4bqxrj7EI 45 + rembg kshmQiw16B 3
+G6-VPT-008 answers grid MB3in0cDCm 60 + rembg IfWYeNJtvE 3
+G6-VPT-009 answers grid LwECKSKswO 60 + rembg CqpDtzIEEy 3
+TOTAL 1648 (scenes 840 incl. rejected retries, screen contents 70, answer grids 660, WE cup 45, background removals 33)

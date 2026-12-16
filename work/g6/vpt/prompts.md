@@ -1,0 +1,5 @@
+# G6 VPT prompts (summary)
+Scenes: seedream-5-5 2k 16:9, refs nVO36eTYQD + 6ALJwY4iJO. High-angle view of a light-wood table, small tripod video camera at the side given by the sheet (TOP=across, LEFT, RIGHT), indigo cushion on stool with yellow 3D arrow at bottom, objects as in the sheet, "EXACTLY ONE camera" (005 retry), strict no people/text.
+008/009: four tripod stands with red cube / green sphere / blue cone / purple cylinder on top; screen content replaced in code (work/g6/vpt/screen.py) with a separate 1k generation (rover pointing left with flag in front; yellow jar in front of tall blue box, ball hidden), perspective-pasted into the monitor.
+Answers: 2x2 grids (refs 6Ase1VHiJO + 6ALJwY4iJO), objects in words, Magnific remove_background on the grid, cut6.py (alpha bbox, one common zoom per question, soft shadow, #F2F2F2). 008/009 answers are tables seen from above with one glowing stand.
+WE: scene s7uEQnil8e + gold framed inset (plain teal cup back, handle right) composed in code.
