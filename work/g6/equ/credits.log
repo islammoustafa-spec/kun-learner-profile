@@ -10,3 +10,8 @@ G6-EQU-006 q126 try1 60 (EbeZ4JFuuO; 6 bags left instead of 5, redo)
 G6-EQU-007 q127 try1 60 (gOFXTd6SXO) OK (right bag sits on top of the weight)
 G6-EQU-006 q126 try2 120 (count 2: XmG7lmvBfo chosen, iGluvGf3uK rejected: beam tilted ~2deg) OK; right weight not larger than left
 G6-EQU-008 q128 try1 120 (count 2: p8ZSsjYehw chosen, s7ueMVcl8e spare) OK
+G6-EQU-009 q129 try1 120 (bxIYBhZ5Y2 people in cabin; 3zgQL7zREY 6 bags) rejected
+G6-EQU-009 q129 try2 120 (BhzOmV8oQR stray bag; 8aYPvDiIrU 6 bags) rejected; try3 120 (kshT7Hy16B chosen: one row of 5 bags; tCc9qXTmZJ spare) OK
+G6-EQU-APP1 q130 try1 60 (BhzOrjqoQR) OK
+G6-EQU-WE try1 60 (iGlQouR3uK) OK + gold frame in code
+G6-EQU-WE try1 60 (iGlQouR3uK beam tilted, rejected); try2 120 (count 2: rgaMYAMxtc chosen, tCc97ShmZJ spare)

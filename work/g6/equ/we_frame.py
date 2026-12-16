@@ -1,0 +1,12 @@
+from PIL import Image, ImageDraw, ImageFilter
+im=Image.open('/tmp/claude-0/s/365946204365/scratchpad/we_base.webp').convert('RGB')
+print(im.size)
+box=(1280,565,1568,825)
+g=Image.new('RGBA',im.size,(0,0,0,0));d=ImageDraw.Draw(g)
+d.rounded_rectangle(box,radius=36,outline=(255,190,30,255),width=22)
+glow=g.filter(ImageFilter.GaussianBlur(22))
+im=Image.alpha_composite(im.convert('RGBA'),glow)
+g2=Image.new('RGBA',im.size,(0,0,0,0));d=ImageDraw.Draw(g2)
+d.rounded_rectangle(box,radius=36,outline=(255,190,30,255),width=8)
+im=Image.alpha_composite(im,g2).convert('RGB')
+im.save('output/grade 6/WE/G6-EQU-WE.webp',quality=92)
