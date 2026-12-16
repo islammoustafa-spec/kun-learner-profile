@@ -1,2 +1,12 @@
 G6-EQU-001 q121 try1 60 (nVykhp8YQD; 3 crates left, beam tilted)
 G6-EQU-005 q125 try1 60 (xSfM3iWjfW; 4 bags left instead of 3)
+G6-EQU-001 q121 try2 60 (Td6LuYvVNR) OK
+G6-EQU-005 q125 try2 60 (xSfMZsOjfW) OK
+G6-EQU-002 q122 try1 60 (xSfM2IAjfW; leaked yellow arrow+dashed outline from refs, redo)
+G6-EQU-003 q123 try1 60 (ksh03hr16B) OK
+G6-EQU-002 q122 try2 60 (UPqoTIRwny) OK
+G6-EQU-004 q124 try1 60 (vQV6w0ra47; 2 rows of 3 jars) OK
+G6-EQU-006 q126 try1 60 (EbeZ4JFuuO; 6 bags left instead of 5, redo)
+G6-EQU-007 q127 try1 60 (gOFXTd6SXO) OK (right bag sits on top of the weight)
+G6-EQU-006 q126 try2 120 (count 2: XmG7lmvBfo chosen, iGluvGf3uK rejected: beam tilted ~2deg) OK; right weight not larger than left
+G6-EQU-008 q128 try1 120 (count 2: p8ZSsjYehw chosen, s7ueMVcl8e spare) OK

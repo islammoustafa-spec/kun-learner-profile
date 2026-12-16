@@ -1,0 +1,1 @@
+PRT g6: close high-angle open container, visible pieces on left half, cover/lid/cloth ON TOP of right half; WE: all pieces visible, cloth folded aside, arrow, gold frame in code (work/g6/prt/we.py). Scene refs nVO36eTYQD + 6ALJwY4iJO, seedream-5-5 2k 16:9.

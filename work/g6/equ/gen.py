@@ -2,7 +2,7 @@ import sys
 HEAD="""Use the reference images ONLY for rendering style, lighting and colour palette; do NOT copy their camera angle, characters or layout. NEVER copy any robot or character from the references; no robots, no characters. Pixar-like 3D animated film still, warm sunny light, bright saturated colours, Gulf feeling.
 CAMERA: flat, straight-on FRONT view, the whole scale centred with wide margins, nothing cut off, no perspective convergence.
 SCENE: {setting}, softly blurred behind. On a clean flat wooden table in the centre stands ONE classic level two-pan balance scale (a central post with a horizontal beam and two hanging round pans), the beam DEAD horizontal (zero tilt, both beam ends at exactly the same height) and both pans at exactly the same height, perfectly balanced. """
-TAIL="\nNothing else on the table. STRICT: NO people, NO children, NO characters, NO toys; no text, letters, numbers, digits, symbols or marks anywhere (plain unmarked weights); no hands; no robots; no landmarks, no flags; no other scales or extra copies of the items."
+TAIL="\nNothing else on the table. STRICT: NO arrows, NO dashed outlines, no glowing marks anywhere; NO people, NO children, NO characters, NO toys; no text, letters, numbers, digits, symbols or marks anywhere (plain unmarked weights); no hands; no robots; no landmarks, no flags; no other scales or extra copies of the items."
 CR="plain wooden crates of identical size"
 S={
 "001":("An old striped lighthouse on a grassy cliff above a calm sea","crate_barrel"),
