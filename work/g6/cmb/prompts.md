@@ -1,0 +1,6 @@
+Use the reference images ONLY for rendering style, lighting and colour palette; do NOT copy their camera angle, characters or layout. NEVER copy any robot or character from the references; no robots, no characters. Pixar-like 3D animated film still, warm sunny light, bright saturated colours.
+CAMERA: flat, straight-on FRONT view at machine height, no perspective convergence.
+SCENE: An archaeology dig site with string grids over the sand, soft brushes and old pottery pieces, softly blurred behind. One friendly chunky toy-like machine stands in the centre, in indigo (#3c326a) and yellow (#fed561), with exactly THREE identical vertical lanes side by side. In each lane a plain BLANK white rounded card (completely empty, no marks) sits in the top tray, a thick downward arrow is below it in the middle of the lane, and a BLANK white card sits in the bottom tray. In the third (right) lane the bottom tray is EMPTY, with a bold clearly visible white dashed outline where the card would go (the first two lanes keep their bottom cards).
+START: a small glowing yellow 3D arrow just above the first (left) lane's top card, pointing down.
+Machine centred with margins, nothing cut off.
+STRICT: NO people, NO children, NO characters, NO toys; no text, letters, numbers, digits, symbols or marks on cards, machine or signs anywhere; no hands; no robots; no landmarks, no flags.
