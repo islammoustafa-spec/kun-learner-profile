@@ -1,0 +1,2 @@
+Use the reference images ONLY for rendering style, lighting and the look of items; do NOT copy their camera angle, characters or layout. Pixar-like 3D animated film still, warm sunny light, bright saturated colours.
+LAYOUT: the picture is split into TWO equal stacked panels, a thin indigo line between them: TOP panel = BEFORE, BOTTOM panel = AFTER. Both panels show the same table/bench in the same softly blurred setting, flat straight-on FRONT view at object height, table edge perfectly horizontal.
