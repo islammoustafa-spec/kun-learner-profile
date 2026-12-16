@@ -64,12 +64,14 @@ def run(qs):
             save(scene(36,[half('tri','R','T'),half('arrow','R','T'),half('tri','L','B')]),OUT+'ANA/q36.webp')
             T=tile([half('arrow','L','T'),half('arrow','R','B'),half('arrow','R','T'),half('arrow','L','B')],'q36'); sheet(T,SP+'a36.png')
         if q==37:
-            save(scene(37,[mix('sq',2,'ci',3),mix('st',4,'mo',1),mix('sq',3,'ci',2)]),OUT+'ANA/q37.webp')
+            save(scene(37,[mix('sq',2,'ci',3),mix('st',4,'mo',1),mix('sq',3,'ci',2)],fill=0.92),OUT+'ANA/q37.webp')
             T=tile([mix('st',1,'mo',1),mix('st',4,'mo',1),mix('st',1,'mo',4),mix('mo',4,'st',1)],'q37'); sheet(T,SP+'a37.png')
         if q==38:
-            save(scene(38,[arrows(1,440,-90,False),fishes(1,440,0,False),arrows(2,230,0,True)]),OUT+'ANA/q38.webp')
-            T=tile([fishes(2,230,90,False),fishes(2,230,90,True),fishes(1,230,90,True),fishes(2,440,90,True)],'q38'); sheet(T,SP+'a38.png')
+            save(scene(38,[arrows(1,360,-90,False),fishes(1,360,0,False),arrows(2,230,0,True)]),OUT+'ANA/q38.webp')
+            T=tile([fishes(2,230,90,False),fishes(2,230,90,True),fishes(1,230,90,True),fishes(2,360,90,True)],'q38'); sheet(T,SP+'a38.png')
         if q==39:
-            save(scene(39,[rowsG(3,1,'ci'),rowsG(4,1,'st'),rowsG(6,2,'ci')]),OUT+'ANA/q39.webp')
-            T=tile([rowsG(8,2,'st'),rowsG(8,1,'st'),rowsG(4,2,'st'),rowsG(6,2,'st')],'q39',fill=0.75); sheet(T,SP+'a39.png')
+            save(scene(39,[rowsG(3,1,'ci'),rowsG(4,1,'st'),rowsG(6,2,'ci')],fill=0.92),OUT+'ANA/q39.webp')
+            T=tile([rowsG(8,2,'st'),rowsG(8,1,'st'),rowsG(4,2,'st'),rowsG(6,2,'st')],'q39',fill=0.93); sheet(T,SP+'a39.png')
 if __name__=='__main__': run([int(a) for a in sys.argv[1:]])
+def q34a():
+    T=tile([keyG(225),keyG(135),keyG(0),arrowG(135)],'q34',fill=0.72); sheet(T,SP+'a34.png')

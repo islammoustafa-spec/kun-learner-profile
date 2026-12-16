@@ -63,15 +63,15 @@ def mk37(kind,sz):
     if kind=='ci': return f_disc(N_(sz+40),sz/2,'#1FA67A')
     if kind=='st': return f_star(N_(sz+60),sz/2*1.0)
     if kind=='mo': return f_moon(N_(sz+60),sz/2*1.0)
-BG_=230; SG_=115
+BG_=230; SG_=150
 def mix(bk,nb,sk,ns):
-    rows={1:[1],2:[2],3:[2,1],4:[2,2]}[nb]; items=[]; gap=30
+    rows={1:[1],2:[2],3:[2,1],4:[2,2]}[nb]; items=[]; gap=14
     y=0
     for r in rows:
         for j in range(r):
             items.append((mk37(bk,BG_),(j-(r-1)/2)*(BG_+gap),y,BG_))
         y+=BG_+gap
-    y+=10
+    y+=6
     for j in range(ns):
         items.append((mk37(sk,SG_),(j-(ns-1)/2)*(SG_+gap),y+(SG_-BG_)/2+ 0,SG_))
     return grp(items)
@@ -83,7 +83,7 @@ def fishes(n,L,rot,stripes):
     W=L*0.62
     return grp([(f_fish(N_(int(L*1.3)),L,rot=rot,stripes='#0B4F8A' if stripes else None),(j-(n-1)/2)*(W+L*0.12),0,L) for j in range(n)])
 # ----- q39
-U=90;GP=14
+U=100;GP=8
 def rowsG(n,rows,kind):
     per=n//rows; items=[]
     for r in range(rows):

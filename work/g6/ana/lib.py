@@ -69,10 +69,10 @@ def star_pts(R,r=None,rot=-math.pi/2):
     return [((R if i%2==0 else r)*math.cos(rot+math.pi*i/5),(R if i%2==0 else r)*math.sin(rot+math.pi*i/5)) for i in range(10)]
 def f_star(N,R,col='#FFC21A'):
     f=Flat(N); f.poly(star_pts(R),col); return icon(f,0.09)
-def f_moon(N,R,col='#C9CDD6'):
+def f_moon(N,R,col='#8E9AB8'):
     f=Flat(N); f.ell(0,0,R,R,col)
     # cut crescent: erase with offset circle
-    f.d.ellipse([f.c+(R*0.35-R*0.85)*SS,f.c+(-R*0.15-R*0.85)*SS,f.c+(R*0.35+R*0.85)*SS,f.c+(-R*0.15+R*0.85)*SS],fill=(0,0,0,0))
+    f.d.ellipse([f.c+(R*0.42-R*0.8)*SS,f.c+(-R*0.1-R*0.8)*SS,f.c+(R*0.42+R*0.8)*SS,f.c+(-R*0.1+R*0.8)*SS],fill=(0,0,0,0))
     f.rot(-25); return icon(f,0.10)
 def f_disc(N,R,col,dots=None,dotcol='#FFFFFF',dotr=None):
     f=Flat(N); f.ell(0,0,R,R,col)
@@ -108,11 +108,11 @@ def f_key(N,L,rot=0,col='#E8A91C'):
     f=Flat(N); b=L*0.17
     cy=L/2-b-L*0.0
     f.ell(0,L/2-b,b,b,col)           # bow at bottom
-    f.d.ellipse([f.c-b*0.4*SS,f.c+(L/2-b-b*0.4)*SS,f.c+b*0.4*SS,f.c+(L/2-b+b*0.4)*SS],fill=(0,0,0,0))
-    f.rrect(0,-L*0.02,L*0.11,L*0.75,L*0.03,col)
+    f.rrect(0,-L*0.06,L*0.11,L*0.68,L*0.03,col)
     # teeth
     f.rrect(L*0.07,-L/2+L*0.08,L*0.13,L*0.06,L*0.01,col)
     f.rrect(L*0.06,-L/2+L*0.2,L*0.11,L*0.06,L*0.01,col)
+    f.d.ellipse([f.c-b*0.4*SS,f.c+(L/2-b-b*0.4)*SS,f.c+b*0.4*SS,f.c+(L/2-b+b*0.4)*SS],fill=(0,0,0,0))
     f.rot(rot); return icon(f,0.06)
 def f_fish(N,L,rot=0,col='#2B9BE0',stripes=None,tail='#1B6FB0'):
     """fish pointing LEFT; length L"""

@@ -15,3 +15,12 @@ q37 empty-machine try2 EbeR7pRuuO 60
 q38 empty-machine try2 p8Zg5t4ehw 60 (try1 floating arrow)
 q39 empty-machine try1 had perspective; try2 launched
 q39 empty-machine try2 jUCMM4GLD0 60
+q31 answer grid iGlExbj3uK 60
+q32 answer grid xSfVmmWjfW 60
+q31 remove bg JNKIbZ3Oq4 3
+q40 answer grid XmGwZVNBfo 60
+q32 remove bg lJQeErXgv9 3
+q40 answer grid try2 1lv0hiVr4r 60 (try1 watermelon had 5 pieces)
+q40 remove bg LwEDEV9swO 3
+WE scene try1 dtAUAA7XSL 60
+TOTAL 1212 credits (scenes 4x60 AI full, 2 discarded AI tries 120, 9 empty machines 540, answer grids 4x60, remove-bg 4x3, WE 60)
