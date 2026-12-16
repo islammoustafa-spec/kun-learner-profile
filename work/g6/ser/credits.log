@@ -1,0 +1,9 @@
+bg1 Td6k6DRVNR 60; bg2 yi1oL5jPW9 60
+bg3 rgaYHTwxtc 60; bg4 u5d6h4XQLD 60
+bg5 rga0aCextc 60; bg6 9ZjvllANYZ 60
+bg7 YMPKivJWeC 60; bg8 Ebe384WuuO 60
+bg9 huT4d8UvqL 60; bg10 YMPKR0HWeC 60
+iconsA jUCV5XALD0 60 (stone,marble,jar,crate); iconsB LwEMKhDswO 60 (card,dial,tile,brick)
+iconsC 795ogz4JAL 60 (front crate,brick,tile,card); iconsD 0eNrnxNTfW 60 (circle,square,triangle,arrow)
+remove_bg A MB3L0cwDCm 3; C jUCV1jFLD0 3; D u5dRCD5QLD 3
+TOTAL: 10 empty backgrounds 600 + icon grids 240 (A,B unused-crate_3q kept, C, D; B=60 partly unused) + remove_bg 9 = 849 credits. Scenes/tiles/WE composed in code (work/g6/ser/lib.py, scene.py). No retries.
