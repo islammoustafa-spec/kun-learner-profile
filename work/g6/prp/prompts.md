@@ -1,0 +1,1 @@
+Prompt template + settings in work/g6/prp/scenes.py; card/dots drawn in code by work/g6/prp/make.py (perspective-warped onto the blank AI board). WE scene: open-air amphitheatre. q220 retry because first version showed small silhouettes in balloon baskets.
