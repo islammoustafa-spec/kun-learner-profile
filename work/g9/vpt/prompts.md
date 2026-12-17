@@ -1,0 +1,6 @@
+scenes used: 371_3 372_3 373_1 374_1 375_3 376_1 377_5+screen 378_3+screen 379_1+screen 380_1
+# G9 VPT prompts (summary)
+Scenes: seedream-5-5 2k 16:9, refs nVO36eTYQD (+6ALJwY4iJO), high-angle (55-60deg) whole table + whole indigo stool with yellow down arrow, ONE small tripod camera (side per sheet) or four stands (red cube near, green sphere far, blue cone left, purple cylinder right) + monitor; "pulled back, entire table and stool visible, margin 6%". 375/APP1/WE add "NO shelf, NO jars, NO robot" (refs leaked robot+shelf once).
+377/378/379: monitor screen content = separate 1k generation (tractor pointing left flag behind / orange in front of tall cereal box, dice hidden / shoe+pot front, jug+football back) perspective-pasted in code (work/g9/vpt/screen.py).
+Answers: single-object 2x2 icon grids (refs 6Ase1VHiJO+6ALJwY4iJO, except teapot grid and table tile without refs) + images_remove_background; answer sets composed in code (work/g9/vpt/build.py, answers.py): rows/depth layouts from single icons, one common zoom per question, soft shadow, #F2F2F2. 377-379 tiles = one AI top-down table with 4 stands + cushion, yellow glow added in code per answer (table.py).
+WE: AI scene (coffee pot square badge facing, handle left, camera across) + gold-framed inset with the back of the pot (handle right), composed in code.

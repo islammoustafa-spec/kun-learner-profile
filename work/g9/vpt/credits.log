@@ -15,3 +15,29 @@ G9-VPT-005 scene try3 huVb0g3vqL 50
 G9-VPT-007 scene try2 ovYuzyf829 50 (try1 p82v3Nsehw 60 rejected: tractor/table rotated)
 G9-VPT-007 scene try3 gOHNFYGSXO 50
 G9-VPT-008 scene try1 ovYunsX829 50
+G9-VPT-007 scene try4 rgfJfXAxtc 50
+G9-VPT-009 scene try1 MBRmRPtDCm 50
+G9-VPT-007 scene try5 (edit of try4, flag to near side) jUEyuYgLD0 50
+G9-VPT-008 scene try2 vQM5D4Ka47 50
+G9-VPT-008 scene try3 O612x0vynm 50
+G9-VPT-APP1 scene try1 rgfJEGCxtc 50
+G9-VPT-007 screen content p82vzX3ehw 35
+G9-VPT-008 screen content 4RjzlRg9Aa 35
+G9-VPT-009 screen content rgfJQgWxtc 35
+VPT icon grid A (drone/radio/firstaid/trophy) 3zS0OFdREY 60
+VPT icon grid B (pot/duck/pineapple/robot) ksvwupK16B 60
+grid A rembg KLhUuBUkqp 3; grid B rembg ovYuMzF829 3
+VPT icon grid C (chess/clock/wardrobe/basketball) ksvwQyD16B 60
+VPT icon grid D (apple/calculator/stapler/speaker) 9ZLnwDWNYZ 60
+grid C rembg rgfJH1Bxtc 3; grid D rembg xSCObL4jfW 3
+VPT teapot grid bxtgElw5Y2 60
+VPT jug/coffeepot grid yirASYOPW9 60
+teapot grid try1 bxtgElw5Y2 60 (rejected: refs leaked camel/robot, wasted)
+teapot grid try2 yirASlEPW9 40; jug grid rembg UPbijjfwny 3
+teapot grid rembg 79KRldSJAL 3
+table top-down tile with 4 stands cpNoG110eP 40
+table rembg huVbomfvqL 3
+G9-VPT-WE scene IfcFowAtvE 50
+G9-VPT-WE scene try2 5jmSbf1Kxe 60 (try1 rejected: table cropped)
+G9-VPT-WE scene try3 xSCyLngjfW 60
+G9-VPT-WE scene try4 JNk2PNeOq4 60
