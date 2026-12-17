@@ -1,0 +1,10 @@
+from PIL import Image, ImageDraw, ImageFilter
+im=Image.open('work/raw/g9prt_we.png').convert('RGB').resize((1672,941),Image.LANCZOS).convert('RGBA')
+box=(800,370,1640,820)
+g=Image.new('RGBA',im.size,(0,0,0,0)); d=ImageDraw.Draw(g)
+d.rounded_rectangle(box,30,outline=(255,190,30,255),width=22)
+glow=g.filter(ImageFilter.GaussianBlur(18))
+im=Image.alpha_composite(im,glow)
+g2=Image.new('RGBA',im.size,(0,0,0,0)); ImageDraw.Draw(g2).rounded_rectangle(box,30,outline=(255,190,30,255),width=10)
+im=Image.alpha_composite(im,g2).convert('RGB')
+im.save('output/grade 9/WE/G9-PRT-WE.webp','WEBP',quality=90)
