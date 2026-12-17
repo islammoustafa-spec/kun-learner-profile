@@ -34,3 +34,21 @@ def scene(q):
     return PRE+cam+f"SCENE: {s}, softly blurred behind (no people). {on} {lay}: six {obj}: {items}. Six different colours and patterns, all otherwise identical, same length.\n"+POST
 if __name__=='__main__':
     import sys; print(scene(int(sys.argv[1])))
+
+# ---- answer grids (3x2, six colours) ----
+OBJ={
+'building':"a tall slim rectangular toy tower building with a flat roof and a few small plain windows, front view",
+'road':"a long narrow straight toy road strip with low rounded kerbs, shown from above, standing vertical (long side up the picture)",
+'fence':"a straight horizontal garden fence panel with about eight upright rounded pickets joined by two rails, front view, long side horizontal",
+'river':"a long narrow straight glossy resin toy river channel with rounded ends and small stones along both edges, shown from above, vertical (long side up the picture)",
+'track':"a long straight wooden toy train track with two rails and about ten sleepers, shown from above, vertical (long side up the picture)",
+'mast':"a tall slim cylindrical pole standing upright on a small round base, with a small round ball on top",
+'wall':"a straight long thick toy brick wall segment with a flat top and rounded corners, front view, long side horizontal",
+'ladder':"a tall straight ladder with two rails and six rungs, front view (the pattern is on the rails)",
+'trail':"a long narrow straight flat toy hiking path strip with small rope edges, shown from above, vertical (long side up the picture)",
+'stone':"a big smooth rounded glossy boulder"}
+POS=['Top-left','Top-middle','Top-right','Bottom-left','Bottom-middle','Bottom-right']
+def grid(kind):
+    o=OBJ[kind]; parts="; ".join(f"{p}: {o}, {PAT[c]}" for p,c in zip(POS,ORDER))
+    return ("A 3x2 grid (3 columns, 2 rows) of six separate squares on a flat plain light grey background (#F2F2F2). Each square has ONE object alone and centred, with a wide empty margin all around; the object fills only about 55% of its square and nothing touches the lines between squares. NO cards, plates, tiles, panels or frames behind the objects, no clouds, smoke or vignette, no text. All six objects are exactly the same shape and size, only colour and pattern differ. Glossy Pixar-like 3D look. "+parts+". NO people, NO children, NO characters, NO toys.")
+KINDS=['building','road','fence','river','track','mast','wall','ladder','trail','stone']
