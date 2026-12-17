@@ -55,12 +55,13 @@ def cut(grid, outdir, q, letters, dens=True):
         ImageDraw.Draw(shadow).ellipse((0, 0, obj.width, 28), fill=70); sh.paste(shadow, (ox, oy+obj.height-14)); sh = sh.filter(ImageFilter.GaussianBlur(10))
         canvas.paste((150, 150, 150), (0, 0), sh); canvas.paste(obj, (ox, oy), obj)
         canvas.save(f'{outdir}/{q}-{L}.webp', 'WEBP', quality=92); print(f'{q}-{L}', obj.size)
+def FD(f): return 'CON_' if f=='CON' else f
 def overview(fam):
     d = load(); ids = d['families'][fam]; f = ImageFont.load_default(size=26)
     RH = 300; ov = Image.new('RGB', (1500, RH*len(ids)), (255, 255, 255)); dr = ImageDraw.Draw(ov)
     for k, i in enumerate(ids):
         v = d['items'][i]; y = k*RH; q = v['Question picture'].replace('.webp', '')
-        p = f'{ROOT}/output/grade {GRADE}/{fam}/{v["Question picture"]}'
+        p = f'{ROOT}/output/grade {GRADE}/{FD(fam)}/{v["Question picture"]}'
         if os.path.exists(p): ov.paste(Image.open(p).resize((533, 300)), (0, y))
         dr.text((545, y+4), f'{i}  key={v["Correct"]}', fill=(60, 50, 106), font=f)
         for j, L in enumerate('ABCD'):
@@ -70,7 +71,7 @@ def overview(fam):
                 dr.text((x+10, y+120), (L+': '+v[f'{L} answer text (English)'])[:24], fill=(60, 60, 60), font=f)
                 if v['Correct'] == L: dr.rectangle((x, y+40, x+228, y+268), outline=(0, 170, 70), width=5)
                 continue
-            ap = f'{ROOT}/output/grade {GRADE}/{fam}/{v[f"{L} picture"]}'
+            ap = f'{ROOT}/output/grade {GRADE}/{FD(fam)}/{v[f"{L} picture"]}'
             x = 545+j*238
             if os.path.exists(ap): ov.paste(Image.open(ap).resize((228, 228)), (x, y+40))
             key = v['Correct'] == L

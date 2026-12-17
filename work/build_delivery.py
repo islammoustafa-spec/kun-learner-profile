@@ -25,15 +25,15 @@ for iid,it in items.items():
     m=re.match(r"q(\d+)\.webp",qf)
     if not m: miss.append((iid,'no q')); continue
     q=m.group(1)
-    qp=f"{src}/{fam}/{qf}"
+    qp=f"{src}/{fam if fam!='CON' else 'CON_'}/{qf}"
     if not os.path.exists(qp): miss.append((iid,'missing scene',qp)); continue
-    folder=f"{dst}/WE + APP1" if iid.endswith('APP1') else f"{dst}/{fam}"
+    folder=f"{dst}/WE + APP1" if iid.endswith('APP1') else f"{dst}/{fam.replace('CON','CON_')}"
     os.makedirs(folder,exist_ok=True)
     shutil.copy(qp,f"{folder}/G{g}-Q{q}.webp")
     cnt=0; key=str(it['Correct']).strip().upper()[:1]; opts=[]
     for L in 'ABCD':
         ap=it.get(f'{L} picture'); t=str(it.get(f'{L} answer text (English)') or '').strip()
-        if ap and os.path.exists(f"{src}/{fam}/{ap}"): opts.append((L,('f',f"{src}/{fam}/{ap}")))
+        if ap and os.path.exists(f"{src}/{fam if fam!='CON' else 'CON_'}/{ap}"): opts.append((L,('f',f"{src}/{fam if fam!='CON' else 'CON_'}/{ap}")))
         elif ap: miss.append((iid,'missing answer',ap))
         elif t: opts.append((L,('t',t)))
     for j,(L,(k,v)) in enumerate(opts,1):
@@ -44,7 +44,7 @@ for iid,it in items.items():
     rows.append((fam,f"G{g}-Q{q}",f"opt{kk}" if opts else '?'))
     if not any(L==key for L,_ in opts): miss.append((iid,'key not in opts',key))
 for fam in {i.split('-')[1] for i in items}:
-    for we in (f"{src}/WE/G{g}-{fam}-WE.webp",f"{src}/{fam}/G{g}-{fam}-WE.webp"):
+    for we in (f"{src}/WE/G{g}-{fam}-WE.webp",f"{src}/{fam if fam!='CON' else 'CON_'}/G{g}-{fam}-WE.webp"):
         if os.path.exists(we):
             os.makedirs(f"{dst}/WE + APP1",exist_ok=True); shutil.copy(we,f"{dst}/WE + APP1/G{g}-{fam}-WE.webp"); break
     else: miss.append((fam,'no WE'))
