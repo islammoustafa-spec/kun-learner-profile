@@ -22,7 +22,8 @@ def front_chain(im,bg,box):
         sl=ndi.find_objects(lab); good=[]
         for i,s in enumerate(sl):
             ext=max(s[0].stop-s[0].start,s[1].stop-s[1].start)
-            if ext>=90 and (lab[s]==i+1).sum()>=60: good.append(i+1)
+            hh=s[0].stop-s[0].start; ww=s[1].stop-s[1].start
+            if hh>=170 and hh>=1.3*ww and (lab[s]==i+1).sum()>=120: good.append(i+1)
         keep=np.isin(lab,good)
     else: keep=m
     keep=ndi.binary_dilation(keep,iterations=1)

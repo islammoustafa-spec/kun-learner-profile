@@ -3,7 +3,7 @@ import scenes as sc, chain
 from comp import *
 S=2.56
 OUT='/home/user/kun-learner-profile/output/grade 9/EQU/'
-DWQ={124:76,125:76,126:76,127:76,128:66,129:76,130:80}
+DWQ={124:76,125:76,126:76,127:76,128:62,129:76,130:80}
 for q,c in list(sc.CFG.items()):
     c=list(c); c[4]=DWQ[q]; sc.CFG[q]=tuple(c)
 def chains(im,bgname,cxs,by,dw):
@@ -32,7 +32,7 @@ def put(ic,w,x,y):
 by=488; k=1.3
 put(camel,150*k,257-72*k,by); put(falcon,95*k,257+110*k,by+6)
 put(oryx,130*k,745-75*k,by); put(sc.chest,120*k,745+92*k,by+4)
-chains(im,'g9equ_bal121',(257,745),by,95); res[121]=im
+res[121]=im
 for q,im in res.items():
     im.resize((1672,941),Image.LANCZOS).save(OUT+'q%d.webp'%q,'WEBP',quality=90)
     im.resize((1672,941),Image.LANCZOS).save('/tmp/claude-0/s/365946204365/scratchpad/n%d.png'%q)

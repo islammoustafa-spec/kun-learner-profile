@@ -25,25 +25,25 @@ def arrow_up(im,cx,y0,h,w):
 def put(im,ic,w,x,y,op=120):
     ic=sized(ic,w); shadow(im,x,y,w,op); im.paste(ic,(int(x-ic.width/2),int(y-ic.height)),ic)
 bg=Image.open(R+'g9equ_balWE.png').convert('RGB')
-k=1.15
-bg=bg.resize((int(2560*k),int(1440*k)),Image.LANCZOS).crop((0,int(20*S),2560,int(20*S)+1440))
+k=1.24; OX=30; OY=20+(k-1.15)*450
+bg=bg.resize((int(2560*k),int(1440*k)),Image.LANCZOS).crop((int(OX*S),int(OY*S),int(OX*S)+2560,int(OY*S)+1440))
 im=bg
-bw=75*S
-L=(170*k*S,(450*k-20)*S); Rr=(552*k*S,(445*k-20)*S)
+bw=84*S
+L=((170*k-OX)*S,(450*k-OY)*S); Rr=((552*k-OX)*S,(445*k-OY)*S)
 cx,cy=L; 
 # left pan: 2 sacks on pan + small weight; right: weight
-put(im,sack,bw,cx-80*S,cy+8*S); put(im,sack,bw,cx+25*S,cy+8*S)
-put(im,weight,bw*0.85,cx+110*S,cy+8*S)
+put(im,sack,bw,cx-85*S,cy+8*S); put(im,sack,bw,cx+22*S,cy+8*S)
+put(im,weight,bw*0.85,cx+118*S,cy+8*S)
 rx,ry=Rr
 put(im,weight,bw*1.35,rx,ry+8*S)
 # 3 lifted sacks per side hovering
 for (px,py) in (L,Rr):
-    top=py-232*S
-    for dx in (-88,0,88):
+    top=py-250*S
+    for dx in (-96,0,96):
         put(im,sack,bw,px+dx*S,top,op=0)
-    arrow_up(im,px,py-150*S,72*S,58*S)
+    arrow_up(im,px,py-160*S,80*S,64*S)
 # gold frame with open sack
-fx0,fy0,fx1,fy1=[v*S*1.0 for v in (795,215,985,425)]
+fx0,fy0,fx1,fy1=[v*S*1.0 for v in (812,215,985,425)]
 fx0*=1672/1672
 panel=Image.new('RGBA',im.size,(0,0,0,0)); pd=ImageDraw.Draw(panel)
 glow=Image.new('L',im.size,0); ImageDraw.Draw(glow).rounded_rectangle((fx0,fy0,fx1,fy1),40,fill=255)
