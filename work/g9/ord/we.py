@@ -3,15 +3,15 @@ from PIL import Image, ImageFilter, ImageDraw
 from scipy import ndimage as ndi
 import sys; sys.path.insert(0,'work/g9/ord'); import compose
 bg=Image.open('work/raw/g9ordbg_WE2.png').convert('RGB').resize((1672,941),Image.LANCZOS).convert('RGBA')
-compose.lines(bg)
+compose.lines(bg,ylast=540,hwlast=560)
 def ship(n,w):
     o=Image.open(f'work/g9/ord/ships/{n}_cut.png').convert('RGBA'); return o.resize((w,int(o.height*w/o.width)),Image.LANCZOS)
 def shadow(x,base,w):
     sh=Image.new('L',bg.size,0); ImageDraw.Draw(sh).ellipse((x-w*.45,base-w*.05,x+w*.45,base+w*.06),fill=90)
     sh=sh.filter(ImageFilter.GaussianBlur(w*.04)); bg.paste((10,40,70,255),(0,0),sh)
-W=360
-for n,x in [('round',476),('square',836),('triangle',1196)]:
-    o=ship(n,W); base=905; pos=(x-W//2,base-o.height); shadow(x,base-8,W)
+W=420
+for n,x in [('round',376),('square',836),('triangle',1296)]:
+    o=ship(n,W); base=915; pos=(x-W//2,base-o.height); shadow(x,base-8,W)
     if n=='triangle':
         pad=44; a=np.pad(np.asarray(o)[...,3]>40,pad); big=ndi.binary_dilation(a,iterations=24)
         gl=Image.fromarray((big*255).astype('uint8')); gl=gl.filter(ImageFilter.GaussianBlur(14))

@@ -26,29 +26,31 @@ def reflect(bg,o,x,y):
     r=o.transpose(Image.FLIP_TOP_BOTTOM); a=np.asarray(r).copy(); h=a.shape[0]
     fade=np.linspace(0.30,0,h)[:,None]; a[...,3]=(a[...,3]*fade).astype('uint8')
     r=Image.fromarray(a).filter(ImageFilter.GaussianBlur(3)); bg.alpha_composite(r,(x,y))
-def lines(bg,cx=836,y0=250,y1=800,ylast=None):
-    ts=[0.04,0.09,0.15,0.23,0.33,0.46,0.62,0.80,1.0]
-    pts=[]
-    for t in ts:
-        y=y0+(y1-y0)*t; hw=30+(y-y0)*1.3; pts.append((y,hw,t))
-    for y,hw,t in pts:  # far to near
-        h=int(14+t*88)
+def lines(bg,cx=836,y0=250,ylast=700,hwlast=800):
+    ts=[0.03,0.07,0.12,0.19,0.28,0.40,0.55,0.75,1.0]
+    k=(hwlast-30)/(ylast-y0)
+    for t in ts:  # far to near
+        y=y0+(ylast-y0)*t; hw=30+(y-y0)*k; h=int(14+t*76)
         for col,x in (('r',cx-hw),('g',cx+hw)):
             b=buoy(col,h); bx=int(x-b.width/2); by=int(y-h*.88)
             sh=Image.new('L',bg.size,0); ImageDraw.Draw(sh).ellipse((x-b.width*.6,y-h*.04,x+b.width*.6,y+h*.09),fill=90)
             sh=sh.filter(ImageFilter.GaussianBlur(max(1,h*.03))); bg.paste((8,35,65,255),(0,0),sh)
             reflect(bg,b.crop((0,0,b.width,int(h*.9))),bx,int(y-h*.04)) if h>30 else None
             bg.alpha_composite(b,(bx,by))
-def ships(bg,names,base=890,w=None,gap=None):
-    n=len(names); w=w or {4:270,5:240,6:205}[n]; gap=gap or {4:60,5:40,6:18}[n]
+CFG={4:(380,20),5:(310,15),6:(256,12)}
+BASE=928
+def ships(bg,names,base=BASE):
+    n=len(names); w,gap=CFG[n]
     tot=n*w+(n-1)*gap; x0=(W-tot)//2; xs=[]
     for i,nm in enumerate(names):
         o=ship(nm,w); x=x0+i*(w+gap); y=base-o.height
-        put_shadow(bg,x+w//2,base-6,w); reflect(bg,o.crop((0,int(o.height*.55),o.width,o.height)),x,base-8); bg.alpha_composite(o,(x,y)); xs.append((x,x+w))
+        put_shadow(bg,x+w//2,base-6,w); reflect(bg,o.crop((0,int(o.height*.55),o.width,o.height)),x,base-8); bg.alpha_composite(o,(x,y)); xs.append((x,x+w,y,base))
     return xs
+def top_of(n):
+    w,_=CFG[n]; o=ship('square',w); return BASE-o.height
 if __name__=='__main__':
     k=sys.argv[1]; src=sys.argv[2]
     bg=Image.open(src).convert('RGB').resize((W,H),Image.LANCZOS).convert('RGBA')
-    lines(bg); xs=ships(bg,gen.SET[k][1])
+    n=len(gen.SET[k][1]); lines(bg,ylast=top_of(n)-6); xs=ships(bg,gen.SET[k][1])
     q=81+list(gen.SET).index(k)
-    bg.convert('RGB').save(f'output/grade 9/ORD/q{q}.webp','WEBP',quality=90); print(k,q,xs[0][0],xs[-1][1])
+    bg.convert('RGB').save(f'output/grade 9/ORD/q{q}.webp','WEBP',quality=90); print(k,q,xs[0][0],xs[-1][1],xs[0][2])
