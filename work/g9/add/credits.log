@@ -1,0 +1,17 @@
+G9-ADD-001 q101 try1 60 (9ZjJ2RaNYZ)
+G9-ADD-002 q102 try1 60 (P3rwRMc42C)
+G9-ADD-003 q103 try1 60 (YMP2piFWeC)
+G9-ADD-004 q104 try1 60 (N2LOze16D9)
+G9-ADD-005 q105 try1 60 (nVyZe5DYQD)
+G9-ADD-006 q106 try1 60 (p8Z0h76ehw)
+G9-ADD-007 q107 try1 60 (gOFxYO3SXO)
+G9-ADD-008 q108 try1 60 (cp9GuIx0eP)
+G9-ADD-006 q106 try2 60 (robot-like body in try1 p8Z0h76ehw; see next id)
+G9-ADD-006 q106 try2 60 (xSf5AomjfW; TV-shaped, no robot body)
+G9-ADD-009 q109 try1 60 (bxIu6ts5Y2)
+G9-ADD-008 q108 try2 60 (robot-like head/body in try1 cp9GuIx0eP; see next)
+G9-ADD-APP1 q110 try1 60 (see next)
+G9-ADD-008 q108 try2 id p8Z01qfehw; G9-ADD-APP1 q110 try1 id Td6nbKDVNR
+G9-ADD-009 q109 try2 60 (board too small in try1 bxIu6ts5Y2; wide panel)
+G9-ADD-WE WE try1 60
+(ids: 009 try2 SyHjM2BUb8, WE 4Rx78Eh9Aa)
