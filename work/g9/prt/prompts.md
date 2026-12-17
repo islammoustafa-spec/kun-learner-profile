@@ -1,1 +1,7 @@
 PRT G9 prompt template: scene = bright room (type from sheet) with huge back window showing the location; left: big OPEN containers with the items (visible piles/rows), right: big CLOSED containers. No text/people. Refs nVO36eTYQD + 6ALJwY4iJO.
+
+## Edge-crop fix (q132-q137, v2+) -- generator: work/g9/prt/gen2.py (python3 -I work/g9/prt/gen2.py <id> prints the prompt; gen.py = first wide variant)
+Problem: v1 scenes were cropped at the edges. v1 files kept in work/g9/prt/old_v1/.
+Final prompt structure: style-ref disclaimer + "CAMERA: medium-wide straight-on view ... two groups fill ~72% of width (>=14% empty each side) and ~45% of height; whole window with complete frame visible; ceiling edge and some floor visible" + SCENE (left open containers, right exactly three closed containers, window location) + COMPOSITION (centred, all objects whole, 5-8% margin, nothing cropped) + STRICT (no text/people/characters/robots/toys).
+Lessons: "very wide / zoomed out" (v2) gave complete but tiny objects (~40px); "85% width, no ceiling" (v3) still cropped sides; 72% width + 14% side margin worked. Spread-out many-container layouts get cropped, so simplified: q135 one table with two trays (short / long pencils), q136 two open bins (small / big caps), q137 one three-shelf unit (small/medium/large envelopes).
+Final generations used: q132 Ebevw6cuuO (v3 medium-wide), q133 JNKSD8zOq4, q134 u5daO98QLD, q135 dtAM3VfXSL, q136 SyHL1dWUb8, q137 6As4nYriJO.
