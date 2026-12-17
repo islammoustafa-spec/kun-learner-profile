@@ -77,7 +77,7 @@ def question(raw,out,bx):
     im.convert('RGB').save(out,quality=90)
 def we(raw,out,bx):
     im=Image.open(raw).convert('RGBA').resize((W,H),Image.LANCZOS)
-    x0,y0,x1,y1=bx;cw,ch=130,115;sw=115;aw=62
+    x0,y0,x1,y1=bx;cw,ch=150,115;sw=130;aw=72
     rowW=cw*2+sw*2+aw*3
     sx=x0+(x1-x0-rowW)//2
     gy=(y1-y0-3*ch)//4
@@ -85,12 +85,12 @@ def we(raw,out,bx):
         y=y0+gy+r*(ch+gy);x=sx
         card(im,(x,y,x+cw,y+ch));x+=cw
         arrow(im,x+aw//2,y+ch//2,aw-10,40);x+=aw
-        step_box(im,(x,y,x+sw,y+ch),(255,150,60));x+=sw
-        arrow(im,x+aw//2,y+ch//2,aw-10,40);x+=aw
         step_box(im,(x,y,x+sw,y+ch),(70,190,120));x+=sw
         arrow(im,x+aw//2,y+ch//2,aw-10,40);x+=aw
-        card(im,(x,y,x+cw,y+ch))
+        step_box(im,(x,y,x+sw,y+ch),(255,200,60));x+=sw
+        arrow(im,x+aw//2,y+ch//2,aw-10,40);x+=aw
         if r==2: glow_frame(im,(x,y,x+cw,y+ch))
+        card(im,(x,y,x+cw,y+ch))
     im.convert('RGB').save(out,quality=90)
 if __name__=="__main__":
     m,raw,out=sys.argv[1:4];bx=tuple(map(int,sys.argv[4:8]))

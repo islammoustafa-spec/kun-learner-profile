@@ -1,13 +1,14 @@
-q221 try1 1lvbNf1r4r 60
-q222 try1 3zg9BDXREY 60
-q223 try1 yi1wVDoPW9 60
-q224 try1 huT8gk2vqL 60
-q225 try1 gOFjYcXSXO 60
-q226 try1 kshqRm916B 60
-q227 try1 dtAM1clXSL 60
-(q224 try1 rejected: lock pedestal cropped at bottom edge; retry)
-q228 try1 dtAMx7mXSL 60
+q221 1lvbNf1r4r 60
+q222 3zg9BDXREY 60
+q223 yi1wVDoPW9 60
+q224 try1 huT8gk2vqL 60 (rejected: lock base cropped by bottom edge)
 q224 try2 WD4GFHxcXe 60
-q229 try1 rga5F0Xxtc 60
-q230 queued
-q229 try1 rga5F0Xxtc ok / q230 try1 VXiWGRSMMU 60 (board too short) ; WE bg fHDh5YbCDY 60; q230 try2 queued 60
+q225 gOFjYcXSXO 60
+q226 kshqRm916B 60
+q227 dtAM1clXSL 60
+q228 dtAMx7mXSL 60
+q229 rga5F0Xxtc 60
+q230 try1 VXiWGRSMMU 60 (rejected: board too short for 4 rows)
+q230 try2 795S3O4JAL 60
+WE fHDh5YbCDY 60
+TOTAL 780
