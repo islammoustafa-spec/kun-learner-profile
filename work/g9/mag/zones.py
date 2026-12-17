@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageChops
 import math
 SS=3
 COL={'circle':(232,84,70),'square':(46,128,214),'triangle':(254,209,97)}
-G=8; M=14; HH=124
+G=7; M=12; HH=100
 def dims(rows,cols,cw,ch):
     w=cols*(cw+G)+G+2*M; h=HH+rows*(ch+G)+G+M
     return w,h
@@ -90,9 +90,9 @@ SPECS={ # id: [(shape,rows,cols,cwmul,chmul)] in order circle,square,triangle
  'q120':[('circle',4,8),('square',4,10),('triangle',4,9)],
  'WE':[('circle',5,9,1.25,1),('square',5,10,0.8,1)],
 }
-def spec_zone(sp,scale):
+def spec_zone(sp,scale,ch0=56):
     s,r,c=sp[:3]; cm=sp[3] if len(sp)>3 else 1; hm=sp[4] if len(sp)>4 else 1
-    return zone(s,r,c,int(44*cm),int(56*hm),scale),(r,c,cm,hm)
-def zsize(sp):
+    return zone(s,r,c,int(44*cm),int(ch0*hm),scale),(r,c,cm,hm)
+def zsize(sp,ch0=56):
     s,r,c=sp[:3]; cm=sp[3] if len(sp)>3 else 1; hm=sp[4] if len(sp)>4 else 1
-    w,h=dims(r,c,int(44*cm),int(56*hm)); return w,h+10
+    w,h=dims(r,c,int(44*cm),int(ch0*hm)); return w,h+10

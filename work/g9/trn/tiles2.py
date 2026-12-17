@@ -20,10 +20,12 @@ def extract(kind):
         core=mm.copy()
         holes=ndi.binary_fill_holes(core)&~core
         lab2,n2=ndi.label(holes); sz2=ndi.sum(holes,lab2,range(1,n2+1)) if n2 else []
+        dofill=(kind=='fence' or c=='white')
         for j,sz_ in enumerate(sz2,1):
+            if not dofill: break
             if sz_<(900 if kind=='fence' else 2500): core|=(lab2==j)
         interior=ndi.binary_erosion(core,iterations=3)
-        repl=interior&~solid
+        repl=interior&~solid if dofill else np.zeros_like(interior)
         FILLC={'red':(255,255,255),'blue':(255,255,255),'black':(255,255,255),'white':(255,255,255),'yellow':(252,226,110)}
         if c in FILLC and kind in ('fence','road','river','track','trail','wall','ladder','mast','building','stone') and c!='green':
             sub[repl,:3]=FILLC[c]

@@ -21,3 +21,4 @@ G9-CON-WE empty 45deg table bg (polar base) 60 gOFLBEWSXO
 G9-CON-WE built in code (tiles, dots, gold-framed scale inset) on AI bg gOFLBEWSXO 0
 answer tiles built in code from grids A,B,C,S (remove_background nobg) + code tiles/strips/card/star 0
 TOTAL credits: 5 AI scenes 300 + 6 empty-table bgs (003,004,007,008,APP1,WE) 360 + icon grids S,A,B,C 240 + 4 remove_background 12 = 912
+v2 enlarge pass: q243/q248/q250 scenes + answer tiles re-laid out in code (v2.py), 0 credits
