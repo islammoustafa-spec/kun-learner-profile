@@ -17,17 +17,17 @@ def q371():
 def q372():
     S={'trophy':440,'pot':400,'duck':380}
     r=lambda *n: row([(k,S[k]) for k in n],gap=70)
-    col=lambda f,m,b,sx=0: [put(b,S[b]*0.82,-sx,-400),put(m,S[m]*0.92,sx,-200),put(f,S[f],0,0)]
+    col=lambda f,m,b,sx=0: [put(b,S[b]*0.84,330,-250),put(m,S[m]*0.92,0,-125),put(f,S[f],-330,0)]
     # B: trophy front, pot behind, duck back ; D: duck front, pot behind, trophy back
     # C: duck front, pot & trophy side by side behind
-    C=[put('pot',S['pot']*0.85,-190,-150),put('trophy',S['trophy']*0.85,190,-150),put('duck',S['duck'],0,0)]
+    C=[put('pot',S['pot']*0.85,-260,-230),put('trophy',S['trophy']*0.85,260,-230),put('duck',S['duck'],0,0)]
     finish({'a':r('trophy','pot','duck'),'b':col('trophy','pot','duck',120),'c':C,'d':col('duck','pot','trophy',0)},'q372',fill=0.92)
 def q373():
     S=600
     t=lambda n: [put(n,S*(0.77 if n in('tp_starL','tp_starR') else 1),0,0)]
     finish({'a':t('tp_starL'),'b':t('tp_back'),'c':t('tp_starR'),'d':t('tp_front')},'q373')
-def quad4(fl,fr,bl,br,S,dx=255,up=250,back=0.86):
-    return [put(bl,S[bl]*back,-dx*1.0,-up),put(br,S[br]*back,dx*1.0,-up),put(fl,S[fl],-dx*1.05,0),put(fr,S[fr],dx*1.05,0)]
+def quad4(fl,fr,bl,br,S,dx=300,up=345,back=0.82,bdx=170):
+    return [put(bl,S[bl]*back,-bdx,-up),put(br,S[br]*back,bdx,-up),put(fl,S[fl],-dx,0),put(fr,S[fr],dx,0)]
 def q374():
     S={'pine':400,'robot':380,'chess':400,'clock':340}
     q=lambda *a: quad4(*a,S)
