@@ -74,19 +74,19 @@ def rows_of_five(n,per=5):
 def dot_block(n,dd,pitch,col=CORAL):
     """n dots in neat rows of five, filled left-to-right, top row first; last partial row left-aligned (centred if single row)"""
     rows=rows_of_five(n); nr=len(rows); cols=min(5,n)
-    W=int((cols-1)*pitch+dd+8); H=int((nr-1)*pitch+dd+8); c=canvas(W,H); b=ball(dd,col)
+    m=int(dd*0.12); W=int((cols-1)*pitch+dd+8)+2*m; H=int((nr-1)*pitch+dd+8)+2*m; c=canvas(W,H); b=ball(dd,col)
     for i,cnt in enumerate(rows):
         x0=(W-((cnt-1)*pitch))/2 if nr==1 else (W-((cols-1)*pitch))/2
-        for j in range(cnt): _dot(c,b,x0+j*pitch,dd/2+4+i*pitch,dd)
+        for j in range(cnt): _dot(c,b,x0+j*pitch,dd/2+4+m+i*pitch,dd)
     return c
 
 def tri_dots(n,dd,pitch,col=CORAL):
     k=1
     while k*(k+1)//2<n: k+=1
-    W=int((k-1)*pitch+dd+8); H=int((k-1)*pitch*0.93+dd+8); c=canvas(W,H); b=ball(dd,col)
+    m=int(dd*0.12); W=int((k-1)*pitch+dd+8)+2*m; H=int((k-1)*pitch*0.93+dd+8)+2*m; c=canvas(W,H); b=ball(dd,col)
     for i in range(k):
         for j in range(i+1):
-            _dot(c,b,W/2+(j-i/2)*pitch,dd/2+4+i*pitch*0.93,dd)
+            _dot(c,b,W/2+(j-i/2)*pitch,dd/2+4+m+i*pitch*0.93,dd)
     return c
 
 def beam_dial(angle,D,fill=1.0):
@@ -156,7 +156,7 @@ def pennant_card(angle,shade,n,W):
     kr=0.032*Wd*S; d.ellipse((bx-kr,by-kr,bx+kr,by+kr),fill=GOLD+(255,),outline=(150,110,20,255),width=int(0.004*Wd*S))
     c.alpha_composite(B.resize((Wd,Hd),Image.LANCZOS))
     # dots in rows of five under the flag
-    dd=0.095*W; p=0.125*W
+    dd=0.115*W; p=0.15*W
     rows=rows_of_five(n); b=ball(dd,CORAL); y0=0.745*Hd if len(rows)==1 else 0.70*Hd
     for i,cnt in enumerate(rows):
         x0=Wd/2-(((cnt-1)*p)/2 if len(rows)==1 else (4*p)/2)

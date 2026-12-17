@@ -13,7 +13,7 @@ def G(q,p,s=1.0):
     if q==2: return grid_group('solar',p,5,44*s,48*s,2*s,2*s)
     if q==3: return beam_dial(p,200*s)
     if q==4: return grid_group('stone',p,5,46*s,41*s,3*s,2*s)
-    if q==5: return tri_dots(p,44*s,50*s,TEAL) if tri(p) else dot_block(p,44*s,50*s,TEAL)
+    if q==5: return tri_dots(p,47*s,50*s,TEAL) if tri(p) else dot_block(p,47*s,50*s,TEAL)
     if q==6: return grid_group('cup',p,5,46*s,30*s,3*s,2*s)
     if q==7: return pennant_card(p[0],p[1],p[2],235*s)
     if q==9: return card_pair(p[0],p[1],200*s)

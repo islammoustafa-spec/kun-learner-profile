@@ -12,3 +12,14 @@ q26 scene 795L5hSJAL 60
 q27 scene u5dmdVcQLD 60
 q30 scene EbetB83uuO 60
 WE scene 8aYDTb4IrU 60
+q21 grid s7uKbkql8e 60 + nobg 6AsJyTPiJO 3
+q22 grid SyHrkS5Ub8 60 + nobg LwE5kfhswO 3
+q24 grid xSfqKd0jfW 60 + nobg rgaHKd5xtc 3
+q25 grid LwE51h8swO 60 + nobg LwE5xwLswO 3
+q24 grid retry 9Zjw4WrNYZ 60 + nobg 8aYD8R0IrU 3 (try1 purple wrong)
+q26 grid JNKs70eOq4 60 + nobg LwE5LfqswO 3
+q24 final = composite: purple from retry grid, orange/blue/green from try1 grid (no extra credits)
+q27 grid s7ukgvVl8e 60
+q30 grid MB3YpR3DCm 60
+q27 nobg xSfbsqNjfW 3
+q30 nobg WD42VTKcXe 3
