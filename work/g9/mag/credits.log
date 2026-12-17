@@ -1,0 +1,13 @@
+G9-MAG-001 bg q111 try1 60
+G9-MAG-002 bg q112 try1 60
+G9-MAG-003 bg q113 try1 60
+G9-MAG-004 bg q114 try1 60
+G9-MAG-005 bg q115 try1 60
+G9-MAG-006 bg q116 try1 60
+G9-MAG-007 bg q117 try1 60
+G9-MAG-008 bg q118 try1 60
+G9-MAG-009 bg q119 try1 60
+G9-MAG-APP1 bg q120 try1 60
+G9-MAG-007 bg q117 try2 (used) 60
+WE G9-MAG-WE reuses q114 bg (no new generation) 0
+TOTAL 660
