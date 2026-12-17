@@ -46,12 +46,13 @@ def sprite(t,k,size,rng,rot=None):
 FG={10:(5,2),14:(5,3),12:(4,3),8:(4,2),6:(3,2),9:(3,3)}
 def grid_(N,force=None):
     return force or FG.get(N) or grid_for(N)
+JIT=.06
 def make(spec,cw,ch,seed,S,force=None):
     """spec: list of (types,count,scale,group)"""
     rng=random.Random(seed); N=sum(s[1] for s in spec); c,r=grid_(N,force)
     cells=[(i,j) for i in range(c) for j in range(r)]; rng.shuffle(cells); cells=cells[:N]
     cwc,chc=cw/c,ch/r
-    pos=[((i+.5)*cwc+rng.uniform(-.06,.06)*cwc,(j+.5)*chc+rng.uniform(-.06,.06)*chc) for i,j in cells]
+    pos=[((i+.5)*cwc+rng.uniform(-JIT,JIT)*cwc,(j+.5)*chc+rng.uniform(-JIT,JIT)*chc) for i,j in cells]
     seq=[]
     for gi,(types,cnt,sc,g) in enumerate(spec):
         for q in range(cnt): seq.append((g,types[q%len(types)],sc,q))
@@ -73,18 +74,29 @@ SPEC={
 KEY={261:'A all:gold|B 0|C 1|D same',262:'A 0|B 1|C same|D all:gold',263:'A same|B q|C 0:gold|D all:gold',
 264:'A same|B all:gold|C 0|D 0,1:thin',265:'A 0:gold|B all:gold|C same|D q',266:'A all:gold|B 0,1:thin|C same|D 0:gold',
 267:'A 1|B same|C all:gold|D 0',268:'A same|B all:gold|C 0|D 0,1:thin',269:'A 0:gold|B all:gold|C same|D q',270:'A 0|B 1|C same|D all:gold'}
+def zoom_bg(path,q,hfrac=0.90,top=0.045,maxw=0.84):
+    raw=Image.open(path).convert('RGB'); bg=raw.resize((1672,941),Image.LANCZOS)
+    quad,m=detect_quad(bg,q); xs=[p[0] for p in quad]; ys=[p[1] for p in quad]
+    cw,chh=max(xs)-min(xs),max(ys)-min(ys)
+    z=min(hfrac*941/chh,maxw*1672/cw); ww,wh=1672/z,941/z
+    cx=(min(xs)+max(xs))/2; x0=cx-ww/2; y0=min(ys)-top*wh
+    x0=min(max(x0,0),1672-ww); y0=min(max(y0,0),941-wh)
+    k=raw.size[0]/1672
+    out=raw.resize((1672,941),Image.LANCZOS,box=(x0*k,y0*k,(x0+ww)*k,(y0+wh)*k))
+    quad=[((x-x0)*z,(y-y0)*z) for x,y in quad]
+    print(q,'zoom',round(z,2),'card',[tuple(int(v) for v in p) for p in (quad[0],quad[2])],'upscale vs raw',round(z/k,2)); return out,quad
 def scene_geom(q):
-    bg=Image.open(RAW+f'b{q}.png').convert('RGB').resize((1672,941),Image.LANCZOS)
-    quad,m=detect_quad(bg,q); inner=inset_quad(quad,0.04)
+    bg,quad=zoom_bg(RAW+f'b{q}.png',q); inner=inset_quad(quad,0.04)
     p=[np.array(x) for x in inner]; w_=(np.linalg.norm(p[1]-p[0])+np.linalg.norm(p[2]-p[3]))/2; h_=(np.linalg.norm(p[3]-p[0])+np.linalg.norm(p[2]-p[1]))/2
-    W_=1200; H_=int(1200*h_/w_); return bg,quad,inner,(W_,H_)
+    W_=int(w_); H_=int(h_); return bg,quad,inner,(W_,H_)
 def S_for(q,size,N,force):
-    c,r=grid_(N,force); return min(0.9*min(size[0]/c,size[1]/r),270)
+    c,r=grid_(N,force); return min(0.9*min(size[0]/c,size[1]/r),215)
 def items_for(q):
     spec,force=SPEC[q]; bg,quad,inner,size=scene_geom(q); N=sum(s[1] for s in spec)
     S=S_for(q,size,N,force)
     def ok(its,sh=0.8):
         bs=[(i['x']-i['sp'].width*sh/2,i['y']-i['sp'].height*sh/2,i['x']+i['sp'].width*sh/2,i['y']+i['sp'].height*sh/2) for i in its]
+        if any(b[0]<4 or b[1]<4 or b[2]>size[0]-4 or b[3]>size[1]-4 for b in [(i['x']-i['sp'].width/2,i['y']-i['sp'].height/2,i['x']+i['sp'].width/2,i['y']+i['sp'].height/2) for i in its]): return False
         for a in range(len(bs)):
             for b in range(a+1,len(bs)):
                 A,B=bs[a],bs[b]
@@ -92,7 +104,8 @@ def items_for(q):
         # mixed: no row/column of 4+ items of one group
         return True
     best=None
-    for sd in range(q,q+200):
+    for sd in range(q,q+1200):
+        if sd>q and (sd-q)%200==0 and best is None: S*=0.94; print(q,'shrink S',S)
         its=make(spec,size[0],size[1],sd,S,force)
         if not ok(its): continue
         # mixing: count adjacent same-group neighbours (distance<1.3 cell)

@@ -86,7 +86,7 @@ def hull_line(mask,margin,width,col=GOLD):
         for k in range(3): out[...,k]=out[...,k]*(1-al_)+c[k]*al_
         out[...,3]=1-(1-out[...,3])*(1-al_)
     img=Image.fromarray(np.clip(out*np.array([1,1,1,255]),0,255).astype('uint8'),'RGBA'); return img
-MANUAL={266:(477,195,1168,711)}
+MANUAL={266:(477,195,1168,711),261:(499,225,1167,695)}
 def detect_quad(scene,q=None):
     if q in MANUAL:
         x0,y0,x1,y1=MANUAL[q]; return [(x0,y0),(x1,y0),(x1,y1),(x0,y1)],None

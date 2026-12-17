@@ -9,7 +9,7 @@ def scene_for(q,save=True):
     if save: out.save(OD+f'q{q}.webp','WEBP',quality=90)
     return out
 # ---------- answers ----------
-F=1.0; TARGET=870; PAD=100
+F=1.0; TARGET=900; PAD=100; ASF=1.0
 def compact(items,size,fx=1.0):
     cx=np.mean([i['x'] for i in items]); cy=np.mean([i['y'] for i in items]); out=[]
     for it in items:
@@ -57,9 +57,10 @@ def tile_of(sel,its,size,k,line):
     c=Image.new('RGB',(1024,1024),(242,242,242)); c.paste(lay,((1024-lay.width)//2,(1024-lay.height)//2),lay); return c
 ANSG={261:(3,3),262:(4,3),263:(3,3),264:(3,3),265:(4,3),266:(4,3),267:(4,4),268:(3,3),269:(4,3),270:(3,2)}
 def ans_items(q,cell=250):
+    import lib9; lib9.JIT=.035
     spec,_=SPEC[q]; N=sum(s[1] for s in spec); c,r=ANSG[q]; W,H=c*cell,r*cell; best=None
     for sd in range(q*7,q*7+300):
-        its=make(spec,W,H,sd,cell*0.85,(c,r))
+        its=make(spec,W,H,sd,cell*ASF,(c,r))
         bs=[(i['x']-i['sp'].width*.4,i['y']-i['sp'].height*.4,i['x']+i['sp'].width*.4,i['y']+i['sp'].height*.4) for i in its]
         if any(A[0]<B[2] and B[0]<A[2] and A[1]<B[3] and B[1]<A[3] for x,A in enumerate(bs) for B in bs[x+1:]): continue
         rows={}
@@ -72,7 +73,7 @@ def ans_items(q,cell=250):
 def answers_for(q):
     items,size=ans_items(q); size=(size[0]+400,size[1]+400); its=compact(items,size,1.0)
     al=np.asarray(render(its,size).split()[3])>20; gl=hull_line(al,44,16); bb=gl.split()[3].getbbox()
-    k=min(TARGET/max(bb[2]-bb[0],bb[3]-bb[1]),1.3); print(q,'k',round(k,3),bb)
+    k=min(TARGET/max(bb[2]-bb[0],bb[3]-bb[1]),1.6); print(q,'k',round(k,3),bb)
     for part in KEY[q].split('|'):
         L,v=part.split()
         if v=='same': t=balance_tile()
