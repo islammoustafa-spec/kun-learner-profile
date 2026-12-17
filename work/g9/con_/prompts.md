@@ -1,0 +1,6 @@
+# G9 CON (folder CON_) prompts / method
+Refs for all generations: style nVO36eTYQD + approved look 6ALJwY4iJO (scenes/backgrounds); answer grids: 6Ase1VHiJO + 6ALJwY4iJO. seedream-5-5, 2k.
+Scenes q241,q242,q245,q246,q249: AI, two stacked panels (top = first situation with yellow down-arrow, bottom = after), same table/setting in both. Wording avoids the words BEFORE/AFTER (AI draws them as text). No robot arm drawn; scale left out of the after panel in q242/q249.
+Scenes q243,q244,q247,q248,q250 and WE: AI empty table seen ~45 degrees from above (backgrounds g9con_*bg.png, one gen each, cropped to a 1672x470 band used for both panels); objects drawn in code (lib.py plane() oblique shapes with bevel/shadow; spoons/packets = AI icon grid gridS + remove_background, spoons tinted gold). Scripts: s003.py s004.py s007.py s008.py (q248+q250) we.py.
+Answer grids (2x2, 1:1): gridA flask/cup/dish/beaker; gridB four tilted gold scales (dough ball vs rope, fizzing vs calm bottle; extra bubbles added in code); gridC level scale / gold ? / soap beaker whole / soap beaker 3 slices; gridS spoons + seed packets. All run through images_remove_background, cut by alpha bbox, composed on flat #F2F2F2 with ellipse shadow in ans.py.
+Shared tiles: level gold scale = "the same", gold glossy ? = "cannot tell" (same picture reused in every question).
