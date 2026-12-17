@@ -1,1 +1,4 @@
 G9 CND prompts: easel board scenes (see work/g6/cnd style), cards indigo, HUGE icons, yellow down arrow, dashed empty box. Answers: 2x2 grid + remove_bg + cutg9.py
+Scenes: seedream-5-5 2k 16:9, refs nVO36eTYQD+6ALJwY4iJO; easel board, 2-4 tall indigo cards, HUGE glossy icons (~70-80% card width), crossed-out (red X) = negation, UP arrow when the fact is a result, dashed empty box, yellow down arrow above first card. No robots/people.
+Answers: 2x2 grid (refs 6Ase1VHiJO + 6ALJwY4iJO) -> images_remove_background -> work/g9/cnd/cutg9.py (bbox centre, common zoom, longest side 600-700px, soft shadow). "?" = gold glossy question mark tile (as Grade 6). q96: rmbg removed the cyan wave arcs, restored in code with fix96.py.
+WE: key card at reader -> open locker; situation card (gold frame): open locker crossed out, up arrow, key card at reader crossed out.
