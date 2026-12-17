@@ -1,0 +1,1 @@
+Method: AI empty bench backgrounds (seedream-5-5, refs nVO36eTYQD + 6ALJwY4iJO; prompt in work/g9/ser/bg.py, bg7 rewritten w/ no people/flags/shelves) + AI icon grid (solar cell, cup, tray, pennant; solar+cup used) + reused G6 icons (crate recoloured blue, stone). Dials/pennant cards/dot triangles/dot cards drawn in code (lib.py). Composed in scene.py (scenes, tiles, WE).
