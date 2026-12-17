@@ -1,6 +1,6 @@
-import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g6/cls')
+import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g9/cls')
 from PIL import ImageFont
-from lib6 import *
+from lib9 import *
 OD=OUT+'CLS/'; os.makedirs(OD,exist_ok=True); os.makedirs(OUT+'WE',exist_ok=True)
 def scene_for(q,save=True):
     bg,quad,inner,size=scene_geom(q); items,size=items_for(q)

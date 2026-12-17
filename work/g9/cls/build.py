@@ -2,8 +2,8 @@ import numpy as np, random, os, sys
 from PIL import Image, ImageFilter, ImageDraw
 from scipy import ndimage as ndi
 ROOT='/home/user/kun-learner-profile/'
-IC=ROOT+'work/g6/cls/icons/'; RAW=ROOT+'work/raw/g6cls_'
-OUT=ROOT+'output/grade 6/'
+IC=ROOT+'work/g9/cls/icons/'; RAW=ROOT+'work/raw/g9cls_'
+OUT=ROOT+'output/grade 9/'
 GOLD=(255,190,30)
 _cache={}
 def icon(n):

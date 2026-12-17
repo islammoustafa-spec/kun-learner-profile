@@ -4,3 +4,4 @@ Scenes: 231 delta camp (3 tents, reeds, channel, pipeline + tank); 232 mountain 
 WE: AI scene of 4 yellow racks full of plain boxes (fHDh7I5CDY); gold frame/glow and green tick badge drawn in code (work/g9/inf/we.py).
 No start arrow / dashed slot: the sheet has none for INF.
 q236 v2 (2026-12-17): refs ONLY nVO36eTYQD; trees left/right in water, boardwalk between; old version in old_v1/q236.webp. Used try4 aFMmzrtfSh.
+q236 v3 (2026-12-17): refs ONLY nVO36eTYQD; ordinary round-crown trees on grassy islets, pier between; v2 saved in old_v2/q236.webp. Used v3-try4 KLhUiQFkqp.

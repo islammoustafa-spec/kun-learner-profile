@@ -1,6 +1,6 @@
-import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g6/cls')
-from lib6 import *
-from make6 import thin_line
+import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g9/cls')
+from lib9 import *
+from make9 import thin_line
 bg=Image.open(RAW+'bwe.png').convert('RGB').resize((1672,941),Image.LANCZOS)
 quad,m=detect_quad(bg,None); inner=inset_quad(quad,0.06)
 p=[np.array(x) for x in inner]; w_=(np.linalg.norm(p[1]-p[0])+np.linalg.norm(p[2]-p[3]))/2; h_=(np.linalg.norm(p[3]-p[0])+np.linalg.norm(p[2]-p[1]))/2

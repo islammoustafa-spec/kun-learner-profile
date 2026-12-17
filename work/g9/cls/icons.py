@@ -1,8 +1,8 @@
 import numpy as np, os
 from PIL import Image, ImageFilter
-R='/home/user/kun-learner-profile/work/raw/g6cls_'
-OUT='/home/user/kun-learner-profile/work/g6/cls/icons/'
-names={1:['car','moto','eagle','owl'],2:['socks','scarf','book','tulip'],3:['daisy','whale','dolphin','seal'],4:['crab','octopus','starfish','hammer'],5:['wrench','trowel','mallet','rake'],6:['lion','tiger','leopard','elephant'],7:['bear','trout','perch','clown'],8:['tang','violin','guitar','bee'],9:['ant','spatula','wtrowel','paddle']}
+R='/home/user/kun-learner-profile/work/raw/g9cls_'
+OUT='/home/user/kun-learner-profile/work/g9/cls/icons/'
+names={1:['ant','beetle','hexnut','sqnut'],2:['croc','snake','seagull','pelican'],3:['camel','horse','goat','cow'],4:['lizard','frog','owl','solar'],5:['turbw','pen','pencil','nail'],6:['coil','cube','triprism','hexprism'],7:['sphere','cone','cuboid','turbine']}
 for g,ns in names.items():
     im=Image.open(R+f'ic{g}_nb.png').convert('RGBA'); h=im.size[0]//2
     for i,n in enumerate(ns):

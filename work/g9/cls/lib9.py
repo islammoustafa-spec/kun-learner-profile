@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g6/cls')
+import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g9/cls')
 from build import *
 import colorsys
 FONT='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
