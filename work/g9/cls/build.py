@@ -86,8 +86,11 @@ def hull_line(mask,margin,width,col=GOLD):
         for k in range(3): out[...,k]=out[...,k]*(1-al_)+c[k]*al_
         out[...,3]=1-(1-out[...,3])*(1-al_)
     img=Image.fromarray(np.clip(out*np.array([1,1,1,255]),0,255).astype('uint8'),'RGBA'); return img
-MANUAL={261:(436,212,1234,714),268:(538,187,1378,781)}
+MANUAL={266:(477,195,1168,711)}
 def detect_quad(scene,q=None):
+    if q in MANUAL:
+        x0,y0,x1,y1=MANUAL[q]; return [(x0,y0),(x1,y0),(x1,y1),(x0,y1)],None
+    if q is not None and q>=261: return detect_rect(scene,q)
     if q in MANUAL:
         x0,y0,x1,y1=MANUAL[q]; return [(x0,y0),(x1,y0),(x1,y1),(x0,y1)],None
     a=np.asarray(scene.convert('RGB')).astype(int); r,g,b=a[...,0],a[...,1],a[...,2]
@@ -130,3 +133,13 @@ def inset_quad(quad,f=0.06):
     # build quad of inner area: bilinear interpolation
     def P(u,v): return tuple((1-v)*((1-u)*tl+u*tr)+v*((1-u)*bl+u*br))
     return [P(f,f*1.4),P(1-f,f*1.4),P(1-f,1-f*1.4),P(f,1-f*1.4)]
+
+def detect_rect(scene,q=None):
+    a=np.asarray(scene.convert('RGB')).astype(int); r,g,b=a[...,0],a[...,1],a[...,2]
+    m=(r>215)&(g>205)&(b>180)&((r-b)<50)&(r-b>=-3); m=ndi.binary_opening(m,iterations=14)
+    lab,n=ndi.label(m); s=ndi.sum(m,lab,range(1,n+1)); m=lab==(1+int(np.argmax(s))); m=ndi.binary_fill_holes(m)
+    ys,xs=np.where(m); x0,x1,y0,y1=xs.min(),xs.max(),ys.min(),ys.max()
+    cols=range(int(x0+.25*(x1-x0)),int(x0+.75*(x1-x0)),6); rows=range(int(y0+.25*(y1-y0)),int(y0+.75*(y1-y0)),6)
+    top=np.median([np.where(m[:,x])[0].min() for x in cols]); bot=np.median([np.where(m[:,x])[0].max() for x in cols])
+    lef=np.median([np.where(m[y])[0].min() for y in rows]); rig=np.median([np.where(m[y])[0].max() for y in rows])
+    return [(lef,top),(rig,top),(rig,bot),(lef,bot)],m

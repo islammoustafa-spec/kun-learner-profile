@@ -22,38 +22,28 @@ def tri_sprite(pts,col,S=3):
     sh=0.55+0.6*dif
     rgb=np.clip(c[None,None,:]*sh[...,None]+spec[...,None],0,1)
     out=np.dstack([rgb*255,a*255]).astype('uint8'); return Image.fromarray(out,'RGBA')
-def make_tris():
-    rng=random.Random(5)
-    cols=PAL[:]; rng.shuffle(cols)
-    for i in range(7):
-        a,b=[(300,200),(280,230),(320,190),(260,260),(300,240),(340,210),(270,200)][i]
-        pts=[(0,0),(a,0),(0,b)]
-        k=[0,1,2,3,0,2,1][i]
-        for _ in range(k): pts=[(-y,x) for x,y in pts]   # rotate 90
-        if i in(4,5): pts=[(-x,y) for x,y in pts]
-        tri_sprite(pts,cols[i]).save(IC+f'triR{i}.png')
-    O=[[(0,294),(340,294),(170,0)],[(0,330),(200,330),(150,0)],[(0,130),(360,130),(170,0)]]  # equilateral, tall acute scalene, flat obtuse
-    oc=[PAL[5],PAL[0],PAL[3]]
-    for i,p in enumerate(O):
-        tri_sprite(p,oc[i]).save(IC+f'triO{i}.png')
-# ---------- sprite catalogue ----------
-T={'car':[('car',0),('car',200),('car',100)],'moto':[('moto',0),('moto',140),('moto',-100)],
- 'shirt':[('shirt',0),('shirt',120),('shirt',-120),('shirt',40)],'book':[('book',0),('book',150)],
- 'tulip':[('tulip',0),('tulip',35),('tulip',-30),('tulip',0),('tulip',20)],
- 'triR':[(f'triR{i}',0) for i in range(7)],'triO':[(f'triO{i}',0) for i in range(3)]}
+def make_shapes():
+    cols={'sq':(245,140,30),'rh':(30,160,160),'pg':(140,80,190)}
+    tri_sprite([(0,0),(230,0),(230,230),(0,230)],cols['sq']).save(IC+'sq.png')
+    R=[[(160,0),(320,110),(160,220),(0,110)],[(130,0),(300,150),(170,300),(0,150)],[(180,0),(360,100),(180,200),(0,100)]]
+    for k,p in enumerate(R): tri_sprite(p,cols['rh']).save(IC+f'rh{k}.png')
+    P=[[(100,0),(420,0),(320,210),(0,210)],[(0,0),(300,0),(400,220),(100,220)]]
+    for k,p in enumerate(P): tri_sprite(p,cols['pg']).save(IC+f'pg{k}.png')
+T={'sq':[('sq',0)],'rh':[('rh0',0),('rh1',0),('rh2',0)],'pg':[('pg0',0),('pg1',0)],
+ 'cube':[('cube',0),('cube',-14),('cube',12),('cube',0)],'solids3':[('triprism',0),('hexprism',0),('cuboid',0)],'solids2':[('sphere',0),('cone',0)]}
 def variants(t): return T.get(t,[(t,0)])
-ROT={'triR':12,'triO':12,'car':10,'moto':10,'shirt':12,'book':14,'tulip':35,'daisy':35,'hammer':40,'wrench':40,'trowel':40,'mallet':40,'rake':40,'spatula':40,'wtrowel':40,'socks':10,'scarf':10,'hat':10}
+ROT={'sq':8,'rh':8,'pg':8,'cube':10,'solids3':14,'solids2':14,'pen':25,'pencil':25,'nail':25,'ant':35,'beetle':30,'croc':12,'snake':10,'camel':6,'horse':6,'goat':6,'cow':6,'lizard':30,'frog':8,'owl':6,'seagull':8,'pelican':8,'solar':8,'turbine':6,'hexnut':30,'sqnut':12,'coil':8}
 def sprite(t,k,size,rng,rot=None):
     n,dg=variants(t)[k%len(variants(t))]; im=icon(n)
     if dg: im=hue(im,dg)
     w,h=im.size; s=size/np.sqrt(w*h)
     if max(w,h)*s>1.2*size: s=1.2*size/max(w,h)
     im=im.resize((max(1,int(w*s)),max(1,int(h*s))),Image.LANCZOS)
-    if rng.random()<0.5 and not t.startswith('tri'): im=im.transpose(Image.FLIP_LEFT_RIGHT)
+    if rng.random()<0.5 and t not in ('sq','rh','pg','owl'): im=im.transpose(Image.FLIP_LEFT_RIGHT)
     a=rot if rot is not None else rng.uniform(-ROT.get(t,8),ROT.get(t,8))
     if a: im=im.rotate(a,expand=True,resample=Image.BICUBIC)
     return im
-FG={10:(4,3),14:(5,3),12:(4,3),8:(4,2),6:(3,2),9:(3,3)}
+FG={10:(5,2),14:(5,3),12:(4,3),8:(4,2),6:(3,2),9:(3,3)}
 def grid_(N,force=None):
     return force or FG.get(N) or grid_for(N)
 def make(spec,cw,ch,seed,S,force=None):
@@ -70,29 +60,48 @@ def make(spec,cw,ch,seed,S,force=None):
         items.append(dict(g=g,t=t,sp=sprite(t,q,S*sc,rng),x=x,y=y))
     return items
 SPEC={
-261:([(['car'],6,1,0),(['moto'],3,1,1)],None),
-262:([(['triR'],7,1,0),(['triO'],3,1,1)],None),
-263:([(['eagle'],6,1,0),(['owl'],2,1,1)],None),
-264:([(['shirt'],4,1,0),(['socks','scarf','hat'],3,1,1),(['book'],2,1,2)],(5,2)),
-265:([(['tulip'],8,1,0),(['daisy'],2,1,1)],None),
-266:([(['whale'],5,1,0),(['dolphin','seal'],2,1,1),(['crab','octopus','starfish'],3,1,2)],None),
-267:([(['hammer','wrench','trowel'],7,1,0),(['mallet','rake','spatula','wtrowel'],7,1,1)],None),
-268:([(['lion'],5,1,0),(['tiger','leopard'],2,1,1),(['elephant','bear'],2,1,2)],None),
-269:([(['trout','perch'],6,1,0),(['clown','tang'],6,1,1)],None),
-270:([(['violin'],4,1,0),(['guitar'],2,1,1)],None)}
-# answers: letter -> (groups shown, line)  line: None/'gold'/'thin' ; 'same' / 'q'
+261:([(['ant'],6,1,0),(['beetle'],3,1,1)],None),
+262:([(['hexnut'],7,1,0),(['sqnut'],3,1,1)],None),
+263:([(['croc'],6,1,0),(['snake'],2,1,1)],None),
+264:([(['sq'],4,1,0),(['rh'],3,1,1),(['pg'],2,1,2)],None),
+265:([(['seagull'],8,1,0),(['pelican'],2,1,1)],None),
+266:([(['camel'],5,1,0),(['horse','goat'],2,1,1),(['lizard','frog','owl'],3,1,2)],None),
+267:([(['solar'],7,1,0),(['turbine'],7,1,1)],None),
+268:([(['cube'],4,1,0),(['solids3'],3,1,1),(['solids2'],2,1,2)],None),
+269:([(['goat'],6,1,0),(['cow'],6,1,1)],None),
+270:([(['pen'],4,1,0),(['pencil'],2,1,1)],None)}
 KEY={261:'A all:gold|B 0|C 1|D same',262:'A 0|B 1|C same|D all:gold',263:'A same|B q|C 0:gold|D all:gold',
 264:'A same|B all:gold|C 0|D 0,1:thin',265:'A 0:gold|B all:gold|C same|D q',266:'A all:gold|B 0,1:thin|C same|D 0:gold',
 267:'A 1|B same|C all:gold|D 0',268:'A same|B all:gold|C 0|D 0,1:thin',269:'A 0:gold|B all:gold|C same|D q',270:'A 0|B 1|C same|D all:gold'}
 def scene_geom(q):
     bg=Image.open(RAW+f'b{q}.png').convert('RGB').resize((1672,941),Image.LANCZOS)
-    if q==264: return bg,None,None,(1000,400)
-    quad,m=detect_quad(bg,q); inner=inset_quad(quad,0.06)
+    quad,m=detect_quad(bg,q); inner=inset_quad(quad,0.04)
     p=[np.array(x) for x in inner]; w_=(np.linalg.norm(p[1]-p[0])+np.linalg.norm(p[2]-p[3]))/2; h_=(np.linalg.norm(p[3]-p[0])+np.linalg.norm(p[2]-p[1]))/2
     W_=1200; H_=int(1200*h_/w_); return bg,quad,inner,(W_,H_)
 def S_for(q,size,N,force):
-    c,r=grid_(N,force); return min(0.8*min(size[0]/c,size[1]/r),240)
+    c,r=grid_(N,force); return min(0.9*min(size[0]/c,size[1]/r),270)
 def items_for(q):
     spec,force=SPEC[q]; bg,quad,inner,size=scene_geom(q); N=sum(s[1] for s in spec)
-    S=S_for(q,size,N,force)*(0.95 if q in(262,) else 1.0)
-    return make(spec,size[0],size[1],q,S,force),size
+    S=S_for(q,size,N,force)
+    def ok(its,sh=0.8):
+        bs=[(i['x']-i['sp'].width*sh/2,i['y']-i['sp'].height*sh/2,i['x']+i['sp'].width*sh/2,i['y']+i['sp'].height*sh/2) for i in its]
+        for a in range(len(bs)):
+            for b in range(a+1,len(bs)):
+                A,B=bs[a],bs[b]
+                if A[0]<B[2] and B[0]<A[2] and A[1]<B[3] and B[1]<A[3]: return False
+        # mixed: no row/column of 4+ items of one group
+        return True
+    best=None
+    for sd in range(q,q+200):
+        its=make(spec,size[0],size[1],sd,S,force)
+        if not ok(its): continue
+        # mixing: count adjacent same-group neighbours (distance<1.3 cell)
+        c_,r_=grid_(N,force); cw=size[0]/c_
+        same=sum(1 for a in range(N) for b in range(a+1,N) if its[a]['g']==its[b]['g'] and ((its[a]['x']-its[b]['x'])**2+(its[a]['y']-its[b]['y'])**2)**.5<1.3*cw)
+        rows={}
+        for it in its: rows.setdefault(int(it['y']/(size[1]/r_)),[]).append(it['g'])
+        mono=sum(1 for v in rows.values() if len(v)>=3 and len(set(v))==1)
+        same+=6*mono
+        if best is None or same<best[0]: best=(same,its,sd)
+        if same<=N//3 and sd>q+20: break
+    print(q,'seed',best[2],'same-adj',best[0]); return best[1],size
