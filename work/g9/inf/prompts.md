@@ -3,3 +3,4 @@ Common prompt: "Pixar-like glossy 3D toy-diorama animated film still ... CAMERA 
 Scenes: 231 delta camp (3 tents, reeds, channel, pipeline + tank); 232 mountain pass (road, snowy peaks, tank + pipe); 233 coral island; 234 polar base (3 red huts, radio mast, ice blocks); 235 canyon rim + one red car; 236 mangrove boardwalk (2 trees, 3 crates); 237 4 wind turbines + boat; 238 ruins (columns, arch); 239 4 dish telescopes at dusk; 240 limestone cave with stalactites and 4 lamps.
 WE: AI scene of 4 yellow racks full of plain boxes (fHDh7I5CDY); gold frame/glow and green tick badge drawn in code (work/g9/inf/we.py).
 No start arrow / dashed slot: the sheet has none for INF.
+q236 v2 (2026-12-17): refs ONLY nVO36eTYQD; trees left/right in water, boardwalk between; old version in old_v1/q236.webp. Used try4 aFMmzrtfSh.
