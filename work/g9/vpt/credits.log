@@ -41,3 +41,12 @@ G9-VPT-WE scene IfcFowAtvE 50
 G9-VPT-WE scene try2 5jmSbf1Kxe 60 (try1 rejected: table cropped)
 G9-VPT-WE scene try3 xSCyLngjfW 60
 G9-VPT-WE scene try4 JNk2PNeOq4 60
+G9-VPT-001 expand(bottom+sides) bxtSjoV5Y2 30
+G9-VPT-006 expand ksv7laC16B 30
+G9-VPT-001 expand2 6AlczFoiJO 30
+G9-VPT-006 expand2 mETbQ9BhJQ 30
+G9-VPT-002 expand O61ARQCynm 30
+G9-VPT-008 expand jUEPJh5LD0 30
+G9-VPT-010(q380) expand O61AZMcynm 30
+G9-VPT-WE expand aFDk5JefSh 30
+G9-VPT-005 (q375) regen try4 ovYQQtF829 60
