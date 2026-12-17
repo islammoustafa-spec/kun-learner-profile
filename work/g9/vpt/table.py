@@ -20,7 +20,7 @@ def halo(size,pos,r,power=1.2):
 def tile(which,name):
     base=Image.new('RGB',im.size,(242,242,242)); arr=np.array(base).astype(float)
     if which:
-        h=halo(im.size,P[which],380,1.0)[...,None]; col=np.array([255,205,50.])
+        h=halo(im.size,P[which],300,1.0)[...,None]; col=np.array([255,205,50.])
         arr=arr*(1-h)+col*h
     base=Image.fromarray(arr.astype('uint8'))
     sh=Image.new('L',im.size,0); d=ImageDraw.Draw(sh)
@@ -31,7 +31,7 @@ def tile(which,name):
         arr=np.array(base).astype(float)/255; g=halo(im.size,P[which],230,1.3)[...,None]
         gl=np.concatenate([g*1.0,g*0.85,g*0.3],-1)
         arr=1-(1-arr)*(1-gl*1.0); base=Image.fromarray((np.clip(arr,0,1)*255).astype('uint8'))
-    cx,cy=(bb[0]+bb[2])/2,(bb[1]+bb[3])/2; side=max(bb[2]-bb[0],bb[3]-bb[1])/0.84
+    cx,cy=(bb[0]+bb[2])/2,(bb[1]+bb[3])/2; side=max(bb[2]-bb[0],bb[3]-bb[1])/0.86
     box=(int(cx-side/2),int(cy-side/2),int(cx+side/2),int(cy+side/2))
     base.crop(box).resize((1024,1024),Image.LANCZOS).save(name,'WEBP',quality=92)
 import sys

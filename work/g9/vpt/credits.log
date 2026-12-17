@@ -59,3 +59,19 @@ G9-VPT-004 (q374) regen v2b N2sWoUV6D9 60
 G9-VPT-006 (q376) regen v2b MBRhKCIDCm 60
 G9-VPT-004 (q374) regen v2c lJFN035gv9 60
 G9-VPT-005 (q375) regen v2a xSCynD9jfW 60
+G9-VPT-005 (q375) regen v2b VX3mkENMMU 60
+G9-VPT-003 (q373) regen v2a s7Q90zsl8e 60
+G9-VPT-005 (q375) regen v2c dtGCsrvXSL 60
+G9-VPT-003 (q373) regen v2b gOH6MV0SXO 60
+G9-VPT-005 (q375) regen v2d 8aWFwSgIrU 60
+G9-VPT-010/APP1 (q380) regen v2a P3xzIfX42C 60
+G9-VPT-005 (q375) regen v2e rgfOcz0xtc 60
+G9-VPT-007 (q377) regen v2a 1laJWYdr4r 60
+G9-VPT-004 (q374) expand bottom of v2c dtGCUzSXSL 130
+G9-VPT-005 (q375) regen v2f gOH6diVSXO 60
+G9-VPT-005 (q375) expand bottom of v2f Lwu4piJswO 130
+G9-VPT-WE regen v2a 8aWFy7lIrU 60
+G9-VPT-WE inset back of pot 1laJVl9r4r 50
+G9-VPT-005 (q375) expand sides of v2fx mETbN36hJQ 130
+G9-VPT-009 (q379) expand bottom O61Aa3uynm 130
+# v2 enlarge pass total: 1530 credits (14 scene gens x60=840 incl. discarded tries, WE scene 60, WE inset 50, 4 expands x130=520, plus 60 for 375 v2f counted above)
