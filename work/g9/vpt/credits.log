@@ -1,2 +1,17 @@
 G9-VPT-001 scene try1 LwuPIwHswO 60
 G9-VPT-002 scene try1 aFDKzgxfSh 60
+G9-VPT-001 scene try2 TdiIJMwVNR 60
+G9-VPT-002 scene try2 s7Q4m71l8e 60
+G9-VPT-001 scene try3 huVbz16vqL 60
+G9-VPT-002 scene try3 XmzCibZBfo 60
+G9-VPT-003 scene try1 8aWQAHdIrU 60
+G9-VPT-004 scene try1 xSCOm68jfW 60
+G9-VPT-005 scene try1 XmzCZRmBfo 60
+G9-VPT-006 scene try1 1la7tavr4r 60
+G9-VPT-005 scene try2 cpNoPjy0eP 60
+G9-VPT-007 scene try1 p82v3Nsehw 60
+G9-VPT-005 scene try2 cpNoPjy0eP 60 (rejected: robot+shelf leaked)
+G9-VPT-005 scene try3 huVb0g3vqL 50
+G9-VPT-007 scene try2 ovYuzyf829 50 (try1 p82v3Nsehw 60 rejected: tractor/table rotated)
+G9-VPT-007 scene try3 gOHNFYGSXO 50
+G9-VPT-008 scene try1 ovYunsX829 50
