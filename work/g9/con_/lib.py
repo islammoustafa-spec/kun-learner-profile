@@ -104,3 +104,20 @@ def centered(objs_rel,cy=512,cx=512):
     return [(o,x+ox,y+oy) for o,x,y in objs_rel]
 def save_tile(cv,name):
     cv.save(OUT+name+'.webp','WEBP',quality=92); print(name)
+
+def cell(grid,pos,thr=40):
+    im=Image.open(RAW+grid).convert('RGBA'); h=im.size[0]//2; r,c=divmod(pos,2)
+    t=im.crop((c*h,r*h,(c+1)*h,(r+1)*h))
+    a=np.asarray(t)[...,3]; ys,xs=np.where(a>thr)
+    return t.crop((xs.min(),ys.min(),xs.max()+1,ys.max()+1))
+def sc(o,k): return o.resize((max(1,round(o.width*k)),max(1,round(o.height*k))),Image.LANCZOS)
+def toh(o,h): return sc(o,h/o.height)
+def tow(o,w): return sc(o,w/o.width)
+def tint(o,r=1.0,g=1.0,b=1.0):
+    a=np.asarray(o).astype(float); a[...,0]*=r; a[...,1]*=g; a[...,2]*=b
+    return Image.fromarray(np.clip(a,0,255).astype('uint8'),'RGBA')
+def goldspoon(o):
+    a=np.asarray(o).astype(float); l=a[...,:3].mean(axis=2,keepdims=True)
+    gold=np.concatenate([l*1.25,l*1.0,l*0.45],axis=2)
+    a[...,:3]=np.clip(gold*0.85+a[...,:3]*0.15,0,255)
+    return Image.fromarray(a.astype('uint8'),'RGBA')

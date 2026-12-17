@@ -26,3 +26,7 @@ q135 v3 dtAM3VfXSL 60 (one table, two trays)
 q136 v3 SyHL1dWUb8 60 (two open bins small/big)
 q137 v2 6As4nYriJO 60 (shelf unit with 3 envelope sizes)
 TOTAL edge-fix run: 10 generations = 600 credits (q132 x3, q133 x3, q134 x1, q135 x2, q136 x1, q137 x1)
+q131 v3 9ZjytS4NYZ 60 (edge fix, bigger objects)
+q138 v3 Td6W1h3VNR 60 (edge fix, bigger objects)
+WE v2 VXicxUiMMU 60 (edge fix; gold frame in code via we.py)
+TOTAL this fix: 3 generations = 180 credits. Old versions in work/g9/prt/old_v2/

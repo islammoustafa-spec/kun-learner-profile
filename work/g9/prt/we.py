@@ -1,6 +1,6 @@
 from PIL import Image, ImageDraw, ImageFilter
-im=Image.open('work/raw/g9prt_we.png').convert('RGB').resize((1672,941),Image.LANCZOS).convert('RGBA')
-box=(800,370,1640,820)
+im=Image.open('work/raw/g9prt_we_v2.png').convert('RGB').resize((1672,941),Image.LANCZOS).convert('RGBA')
+box=(660,505,1580,845)
 g=Image.new('RGBA',im.size,(0,0,0,0)); d=ImageDraw.Draw(g)
 d.rounded_rectangle(box,30,outline=(255,190,30,255),width=22)
 glow=g.filter(ImageFilter.GaussianBlur(18))

@@ -9,5 +9,11 @@ P={
 "137":"SCENE: a bright post depot with a big back window (complete frame visible) showing a row of large white dish telescopes on a flat desert plain at dusk. LEFT: ONE open wooden shelf unit, completely visible and well inside the frame, with three shelves; each shelf holds one neat pile of blank envelopes: top shelf small envelopes, middle shelf medium envelopes, bottom shelf large envelopes (three clearly different sizes, all plain blank). RIGHT: exactly three closed, tied cloth sacks standing together on the floor, fully visible.",
 }
 def prompt(k): return COMMON_HEAD+P[k]+COMMON_TAIL
+P.update({
+"131":"SCENE: a bright archive room with a big back window (complete frame visible on all four sides, wall around it) showing a small coral island with white sand and turquoise water. LEFT: ONE low wooden table, fully visible, with exactly two big open cardboard boxes on it, each full of loose blank white pages. RIGHT: exactly three tall closed grey metal filing cabinets standing side by side, fully visible, drawers shut. Fewer, bigger objects.",
+"138":"SCENE: a bright office supply store with a big back window (complete frame visible) showing a large limestone cave with stalactites lit by soft lamps along a path. LEFT: ONE wooden table, completely visible with all legs and its bottom edge well inside the frame, with exactly three open metal trays on it side by side: a small tray of small silver paper clips, a medium tray of medium blue paper clips, a large tray of large red paper clips (three clearly different sizes and colours), each tray whole, clips visible. RIGHT: exactly three closed round metal tins with lids on, standing together on the floor, fully visible.",
+"WE":"SCENE: a bright central warehouse with a big back window (complete frame visible) showing a calm sky. LEFT: ONE open wooden shelf unit, completely visible, with two shelves: the top shelf holds a neat row of round blue parts (balls), the bottom shelf a neat row of square orange parts (cubes). RIGHT: exactly three wooden crates standing together on the floor, each completely visible with the lid taken off and lying beside it, each crate holding a few parts. Fewer, bigger objects.",
+})
+
 if __name__=="__main__":
     import sys;print(prompt(sys.argv[1]))

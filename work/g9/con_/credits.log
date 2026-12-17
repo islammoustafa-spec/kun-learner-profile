@@ -7,3 +7,9 @@ G9-CON-003 empty 45deg boardwalk table bg 60 3zgNXlJREY
 G9-CON-003 scene built in code (tiles) on AI bg 0
 G9-CON-004 empty 45deg table bg (wind turbines) 60 LwErGLXswO
 G9-CON-007 empty 45deg table bg (cave) 60 VXicqB5MMU
+icon grid spoon x2 + seed packets green/blue 60 nVyAuJeYQD
+G9-CON-008 empty 45deg table bg (tea terraces) 60 xSfkzb1jfW
+remove_background gridS 3 O6kwo3mynm
+G9-CON-APP1 empty 45deg table bg (mountain pass) 60 mE08OsHhJQ
+answer grid1 flask/cup/dish/beaker 60 lJQjDCbgv9
+answer grid2 tilted scales (dough, bottles) 60 9ZjyhlJNYZ
