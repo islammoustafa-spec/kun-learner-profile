@@ -1,1 +1,2 @@
 G9 ANA: machine template as G6 (work/g6/ana/mk.py) with larger windows; q31,q32 full AI scenes; others empty AI machine + code icons.
+Empty-machine prompt: mk.py (EMPTY template, 55% width machine). q31/q32 full AI scenes (saw/plank/scissors, acorn/oak/coconut) generated with the same machine text + items. Answer grids q31,q32: 2x2 Seedream, refs 6Ase1VHiJO+6ALJwY4iJO, then remove_background + cutn.py. q33-q40 + WE: code icons (items.py/run.py) on empty AI machines. q38 empty machine re-rolled (first cut off), WE re-rolled (first machine too big).

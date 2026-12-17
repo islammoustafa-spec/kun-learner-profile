@@ -24,8 +24,8 @@ def mix(bk,nb,sk,ns):
     for r in rows:
         for j in range(r): items.append((mk35(bk,BIG),(j-(r-1)/2)*(BIG+gap),y,BIG))
         y+=BIG+gap
-    y+=(SM-BIG)/2+BIG/2-BIG/2+10
-    for j in range(ns): items.append((mk35(sk,SM),(j-(ns-1)/2)*(SM+gap),y+SM/2-BIG/2+BIG/2-BIG/2,SM))
+    ys=y-BIG/2+SM/2+gap
+    for j in range(ns): items.append((mk35(sk,SM),(j-(ns-1)/2)*(SM+gap),ys,SM))
     return grp(items)
 def q35():
     save(scene(35,[mix('tri',3,'ci',2),mix('st',4,'mo',4),mix('tri',6,'ci',1)],fill=0.92),OUT+'ANA/q35.webp')
@@ -45,9 +45,9 @@ def q37():
     sheet(tile([d(5,5),d(3,3,3),d(5,5,5),d(5,3,3)],'q37',fill=0.64),SP+'a37.png')
 def poly(kind,big,filled,n):
     S=300 if big else 195
-    r=17 if big else 17
-    sp=30
-    dots={2:[(-sp,0),(sp,0)],3:[(-sp,0),(0,0),(sp,0)],4:[(-sp/2*1.2,-sp/2*1.2),(sp/2*1.2,-sp/2*1.2),(-sp/2*1.2,sp/2*1.2),(sp/2*1.2,sp/2*1.2)]}[n]
+    r=13
+    sp=36
+    dots={2:[(-sp,0),(sp,0)],3:[(-sp,0),(0,0),(sp,0)],4:[(-sp/2,-sp/2),(sp/2,-sp/2),(-sp/2,sp/2),(sp/2,sp/2)]}[n]
     col='#E0702A' if kind=='pen' else '#D6456B'
     return one(shp(kind,S,col,hollow=not filled,dots=dots,dotcol='#FFFFFF' if filled else col,dotr=r),S)
 def q38():
@@ -59,7 +59,7 @@ def q39():
     def Pq(k,p): 
         ic=pattern(k,p,R39); bb=bbox_crop(ic).size; return one(ic,max(bb))
     save(scene(39,[Pq('snow','TL'),Pq('win','TL'),Pq('snow','full')],fill=0.86,indep=True),OUT+'ANA/q39.webp')
-    sheet(tile([Pq('win','full'),Pq('win','T'),Pq('snow','full'),Pq('win','TL')],'q39',fill=0.64),SP+'a39.png')
+    sheet(tile([Pq('win','full'),Pq('win','T'),Pq('snow','full'),Pq('win','TL')],'q39',fill=0.74),SP+'a39.png')
 def q41(): qWE()
 def q40():
     save(scene(40,[one(disc1(420,WOOD,True),420),one(tri1(520,WOOD,True),520),one(disc4(420,WOOD,gap=16,wood=True),420)],fill=0.94),OUT+'ANA/q40.webp')
