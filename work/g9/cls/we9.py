@@ -1,10 +1,9 @@
 import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g9/cls')
 from lib9 import *
 from make9 import thin_line
-bg=Image.open(RAW+'bwe.png').convert('RGB').resize((1672,941),Image.LANCZOS)
-quad,m=detect_quad(bg,261); inner=inset_quad(quad,0.04)
+bg,quad=zoom_bg(RAW+'bwe.png',999); inner=inset_quad(quad,0.04)
 p=[np.array(x) for x in inner]; w_=(np.linalg.norm(p[1]-p[0])+np.linalg.norm(p[2]-p[3]))/2; h_=(np.linalg.norm(p[3]-p[0])+np.linalg.norm(p[2]-p[1]))/2
-W_=1200; H_=int(1200*h_/w_); rng=random.Random(11); S=205
+W_=int(w_); H_=int(h_); rng=random.Random(11); S=190
 items=[]
 for k,(x,y,r) in enumerate([(.17,.28,-20),(.37,.30,15),(.20,.70,10),(.40,.72,-25),(.58,.50,5)]):
     items.append(dict(g=0,t='nail',sp=sprite('nail',0,S*0.95,rng,rot=r),x=x*W_,y=y*H_))

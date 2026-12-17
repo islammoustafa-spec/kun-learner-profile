@@ -1,1 +1,2 @@
 Prompts: see gen.py (python3 gen.py icN / 261..270 / we). All final pictures built in code: AI icon grids (7 x 60 + 7 x 3 bg-removal) and empty easel-card scenes (11 x 60). Gold hull ring = 'one gold line'; indigo thin hull = 'one line'; 'same' = gold balance scale; 'cannot tell' = gold glossy ? tile (code). Shapes in 264 (square/rhombus/parallelogram) drawn in code with bevel.
+v2 (enlarge): lib9.zoom_bg crops/zooms raw scene so card height ~90% of frame; sprites re-laid out larger; answers ASF/TARGET raised. Old files in old_v1/.

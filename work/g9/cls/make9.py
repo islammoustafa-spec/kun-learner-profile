@@ -9,18 +9,18 @@ def scene_for(q,save=True):
     if save: out.save(OD+f'q{q}.webp','WEBP',quality=90)
     return out
 # ---------- answers ----------
-F=1.0; TARGET=900; PAD=100; ASF=1.0
+F=1.0; TARGET=900; PAD=100; ASF=0.9
 def compact(items,size,fx=1.0):
     cx=np.mean([i['x'] for i in items]); cy=np.mean([i['y'] for i in items]); out=[]
     for it in items:
         d=dict(it); d['x']=size[0]/2+(it['x']-cx)*F*fx; d['y']=size[1]/2+(it['y']-cy)*F; out.append(d)
     return out
 def balance_tile():
-    s=icon('scale'); w=640; s=s.resize((w,int(s.height*w/s.width)),Image.LANCZOS)
+    s=icon('scale'); w=800; s=s.resize((w,int(s.height*w/s.width)),Image.LANCZOS)
     big=Image.new('RGBA',(w+100,s.height+100),(0,0,0,0)); big.alpha_composite(s,(50,50)); l=shadow(big); l.alpha_composite(big)
     bb=l.split()[3].point(lambda x:255 if x>3 else 0).getbbox(); l=l.crop(bb); c=Image.new('RGB',(1024,1024),(242,242,242)); c.paste(l,((1024-l.width)//2,(1024-l.height)//2),l); return c
 def qmark_tile():
-    S=3; W=560; card=Image.new('RGBA',(W*S,W*S),(0,0,0,0)); d=ImageDraw.Draw(card)
+    S=3; W=700; card=Image.new('RGBA',(W*S,W*S),(0,0,0,0)); d=ImageDraw.Draw(card)
     d.rounded_rectangle((0,0,W*S-1,W*S-1),radius=70*S,fill=(250,190,40,255))
     # bevel: lighter top-left rim, inner panel
     m=Image.new('L',card.size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,W*S-1,W*S-1),radius=70*S,fill=255)
@@ -61,7 +61,7 @@ def ans_items(q,cell=250):
     spec,_=SPEC[q]; N=sum(s[1] for s in spec); c,r=ANSG[q]; W,H=c*cell,r*cell; best=None
     for sd in range(q*7,q*7+300):
         its=make(spec,W,H,sd,cell*ASF,(c,r))
-        bs=[(i['x']-i['sp'].width*.4,i['y']-i['sp'].height*.4,i['x']+i['sp'].width*.4,i['y']+i['sp'].height*.4) for i in its]
+        bs=[(i['x']-i['sp'].width*.43,i['y']-i['sp'].height*.43,i['x']+i['sp'].width*.43,i['y']+i['sp'].height*.43) for i in its]
         if any(A[0]<B[2] and B[0]<A[2] and A[1]<B[3] and B[1]<A[3] for x,A in enumerate(bs) for B in bs[x+1:]): continue
         rows={}
         for it in its: rows.setdefault(int(it['y']/cell),[]).append(it['g'])
