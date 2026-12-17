@@ -1,0 +1,1 @@
+PRT G9 prompt template: scene = bright room (type from sheet) with huge back window showing the location; left: big OPEN containers with the items (visible piles/rows), right: big CLOSED containers. No text/people. Refs nVO36eTYQD + 6ALJwY4iJO.

@@ -8,3 +8,13 @@ icons2 remove bg 3
 G9-EQU-006 bg 60
 G9-EQU-007 bg 60
 G9-EQU-008 bg 60
+G9-EQU-005 bg retry 60 (6AsyrljiJO)
+G9-EQU-009 bg 60 (KLmF8STkqp)
+G9-EQU-130 APP1 bg 60
+G9-EQU-002 bg 60
+G9-EQU-003 bg 60
+G9-EQU-001 bg 60
+WE bg 60 (kshHu6z16B)
+WE open sack grid 60 (gOFxkTUSXO)
+WE open sack remove bg 3 (UPqLxMlwny)
+TOTAL: 16 generations x 60 = 960 + 3 remove-bg x 3 = 9 -> 969 credits (discarded: balance test 004a, 005 first bg)
