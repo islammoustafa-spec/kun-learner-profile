@@ -2,11 +2,11 @@ import numpy as np, sys
 from PIL import Image, ImageFilter, ImageDraw
 from scipy import ndimage as ndi
 sys.path.insert(0,'work/g10/ord'); import compose
-bg=compose.load('work/raw/g10ordbg_WE.png')
+bg=compose.load('work/raw/g10ordbg2_WE.png')
 plane=compose.plane
 W=360
 for n,x in [('round',400),('square',836),('triangle',1272)]:
-    o=plane(n,W); base=900; pos=(x-W//2,base-o.height); compose.shadow(bg,x,base-o.height*.1,W)
+    o=plane(n,W); base=840; pos=(x-W//2,base-o.height); compose.shadow(bg,x,base-o.height*.1,W)
     if n=='triangle':
         pad=44; a=np.pad(np.asarray(o)[...,3]>40,pad); big=ndi.binary_dilation(a,iterations=24)
         gl=Image.fromarray((big*255).astype('uint8')).filter(ImageFilter.GaussianBlur(14))
