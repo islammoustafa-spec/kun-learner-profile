@@ -57,7 +57,7 @@ def tile_of(sel,its,size,k,line):
     c=Image.new('RGB',(1024,1024),(242,242,242)); c.paste(lay,((1024-lay.width)//2,(1024-lay.height)//2),lay); return c
 ANSG={261:(3,3),262:(4,3),263:(3,3),264:(3,3),265:(4,3),266:(4,3),267:(4,4),268:(3,3),269:(4,3),270:(3,2)}
 def ans_items(q,cell=250):
-    import lib9; lib9.JIT=.035
+    import lib10; lib10.JIT=.035
     spec,_=SPEC[q]; N=sum(s[1] for s in spec); c,r=ANSG[q]; W,H=c*cell,r*cell; best=None
     for sd in range(q*7,q*7+300):
         its=make(spec,W,H,sd,cell*ASF,(c,r))

@@ -1,11 +1,5 @@
-Traceback (most recent call last):
-  File "/home/user/kun-learner-profile/work/g10/cls/make10.py", line 89, in <module>
-    else: answers_for(q)
-          ~~~~~~~~~~~^^^
-  File "/home/user/kun-learner-profile/work/g10/cls/make10.py", line 74, in answers_for
-    items,size=ans_items(q); size=(size[0]+400,size[1]+400); its=compact(items,size,1.0)
-               ~~~~~~~~~^^^
-  File "/home/user/kun-learner-profile/work/g10/cls/make10.py", line 60, in ans_items
-    import lib9; lib9.JIT=.035
-    ^^^^^^^^^^^
-ModuleNotFoundError: No module named 'lib9'
+261 k 1.023 (129, 162, 1009, 982)
+262 k 0.835 (168, 111, 1246, 988)
+263 k 1.04 (189, 141, 1012, 1006)
+264 k 1.059 (153, 168, 1003, 988)
+265 k 0.874 (162, 126, 1192, 1015)
