@@ -1,0 +1,5 @@
+Use the reference images ONLY for rendering style, lighting and colour palette; do NOT copy their camera angle, characters or layout. NEVER copy any robot or character from the references; no robots, no characters. Pixar-like 3D animated film still, warm sunny light, bright saturated colours.
+CAMERA: flat, straight-on FRONT view, no perspective convergence.
+SCENE: A rocky canyon rim with layered red cliffs and a river far below, softly blurred behind. In the centre foreground, on the left, stands a row of four big chunky glossy toy batteries side by side, indigo with yellow caps, with one plain unlabelled glowing charge meter bar on top of them. To the right of them stands a very large wide upright panel on an indigo frame (about 55% of the picture width and 40% of the picture height), perfectly flat, completely EMPTY, uniformly plain pale mint-green with a thin yellow bezel; absolutely nothing drawn on it. 
+Everything centred with wide margins, nothing cut off.
+STRICT: NO people, NO children, NO characters, NO toys; no text, letters, numbers, digits, symbols or marks anywhere; no hands; no robots; no landmarks, no flags.

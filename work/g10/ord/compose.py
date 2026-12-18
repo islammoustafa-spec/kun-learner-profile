@@ -17,7 +17,7 @@ def plane(n,w):
 def shadow(bg,x,base,w):
     sh=Image.new('L',bg.size,0); ImageDraw.Draw(sh).ellipse((x-w*.40,base-w*.05,x+w*.40,base+w*.05),fill=110)
     sh=sh.filter(ImageFilter.GaussianBlur(w*.03)); bg.paste((40,40,50,255),(0,0),sh)
-def row(bg,names,base=870):
+def row(bg,names,base=858):
     n=len(names); w,gap=CFG[n]; tot=n*w+(n-1)*gap; x0=(W-tot)//2
     for i,nm in enumerate(names):
         o=plane(nm,w); x=x0+i*(w+gap)

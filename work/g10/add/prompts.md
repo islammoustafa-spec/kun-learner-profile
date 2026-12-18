@@ -1,0 +1,1 @@
+Grade 10 ADD: AI backgrounds (gen.py prompts p*.txt; refs nVO36eTYQD+6ALJwY4iJO; seedream-5-5 2k 16:9) = dam gate wall with round dial + empty mint panel (009: batteries + panel). Cards/arrows/dashed/start arrow/gold WE frame in code (draw.py, make.py). 008/009 try1 panels too narrow -> try2 wider panel.
