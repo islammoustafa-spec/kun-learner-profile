@@ -29,7 +29,7 @@ def run(png,outdir,q,fill=0.55,order='abcd',mult=None):
         cv.save(f'{outdir}/{q}-{L}.webp','WEBP',quality=92)
     s_=Image.new('RGB',(1600,400))
     for i,(L,_) in enumerate(objs): s_.paste(Image.open(f'{outdir}/{q}-{L}.webp').resize((400,400)),(i*400,0))
-    s_.save(f'/tmp/claude-0/s/365946204365/scratchpad/g9n{q}.png')
+    s_.save(f'/tmp/claude-0/s/365946204365/scratchpad/g10n{q}.png')
 if __name__=='__main__':
     import json
     run(sys.argv[1],sys.argv[2],sys.argv[3],order=sys.argv[4] if len(sys.argv)>4 else 'abcd',mult=json.loads(sys.argv[5]) if len(sys.argv)>5 else None)

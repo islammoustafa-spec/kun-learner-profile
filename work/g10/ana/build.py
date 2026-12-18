@@ -1,8 +1,8 @@
 import sys, os
 from items import *
-OUT='/home/user/kun-learner-profile/output/grade 9/'
+OUT='/home/user/kun-learner-profile/output/grade 10/'
 RAW='/home/user/kun-learner-profile/work/raw/'
-SP='/tmp/claude-0/s/365946204365/scratchpad/'
+
 os.makedirs(OUT+'ANA',exist_ok=True); os.makedirs(OUT+'WE',exist_ok=True)
 K=1672/800
 def W4(tl,tr,bl,br,w,h): return [(tl[0],tl[1],w,h),(tr[0],tr[1],w,h),(bl[0],bl[1],w,h),(br[0],br[1],w,h)]
@@ -17,7 +17,7 @@ WIN={
 37:W4((308,130),(491,130),(308,307),(491,307),130,120),
 38:W4((337,164),(461,164),(337,312),(461,312),100,97),
 }
-RAWF={q:f'g9ana_e{q}.png' for q in (33,34,35,36,37,38,39,40,41)}
+RAWF={}
 def base(q): return Image.open(RAW+RAWF[q]).convert('RGB').resize((1672,941),Image.LANCZOS)
 def glow(bg,cx,cy,w,h):
     lay=Image.new('RGBA',bg.size,(0,0,0,0)); d=ImageDraw.Draw(lay)

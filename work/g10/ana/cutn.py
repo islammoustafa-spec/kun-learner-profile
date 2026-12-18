@@ -1,12 +1,13 @@
 import sys, numpy as np
 from PIL import Image, ImageFilter
-OUT='/home/user/kun-learner-profile/output/grade 9/ANA/'
-def cut(png,q,letters='abcd',frac=0.58):
+OUT='/home/user/kun-learner-profile/output/grade 10/ANA/'
+def cut(png,q,letters='abcd',frac=0.58,over=None):
     im=Image.open(png).convert('RGBA'); W=im.size[0]; h=W//2
     objs=[]
     for i in range(4):
         r,c=divmod(i,2)
         t=im.crop((c*h,r*h,(c+1)*h,(r+1)*h))
+        if over and i in over: t=over[i]
         al=np.asarray(t.getchannel('A')); al2=(al>40)
         # drop stray specks: keep bbox of significant
         bb=Image.fromarray((al2*255).astype('uint8')).filter(ImageFilter.MinFilter(5)).getbbox()
