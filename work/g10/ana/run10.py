@@ -3,7 +3,7 @@ from build import *
 from items10 import *
 SP='/tmp/claude-0/s/365946204365/scratchpad/'
 build.SP=SP
-RAWD={33:'g10ana_e33.png',34:'g10ana_e34.png',35:'g9ana_e33.png',36:'g9ana_e34.png',37:'g9ana_e35.png',38:'g9ana_e36.png',39:'g9ana_e37.png',40:'g9ana_e38.png',41:'g9ana_e41.png'}
+RAWD={33:'g10ana_e33.png',34:'g10ana_e34.png',35:'g10ana_e35.png',36:'g9ana_e34.png',37:'g9ana_e35.png',38:'g9ana_e36.png',39:'g9ana_e37.png',40:'g9ana_e38.png',41:'g9ana_e41.png'}
 build.RAWF.update(RAWD)
 W9=dict(build.WIN)
 build.WIN[35]=W9[33];build.WIN[36]=W9[34];build.WIN[37]=W9[35];build.WIN[38]=W9[36];build.WIN[39]=W9[37];build.WIN[40]=W9[38];build.WIN[41]=W9[41]
@@ -17,14 +17,14 @@ def q33():
     R=lambda: one(grid_cut(1,1,440,300,0,TEAL,0),440)
     rect=lambda n,m,g: one(grid_cut(n,m,440,300,0,TEAL,g),440)
     para=lambda n,m,g: one(grid_cut(n,m,400,300,130,TEAL,g),530)
-    save(scene(33,[rect(1,1,0),rect(3,3,14),para(1,1,0)],fill=0.92),OUT+'ANA/q33.webp')
+    save(scene(33,[rect(1,1,0),para(1,1,0),rect(3,3,14)],fill=1.0),OUT+'ANA/q33.webp')
     # lane: rect whole -> rect 3x3 ; para whole -> ?
     sheet(tile([rect(3,3,14),para(2,2,14),para(3,3,14),para(1,1,0)],'q33',fill=0.80),SP+'a33.png')
 def q33_():
     pass
 def q34():
     A=lambda r:one(f_arrow(N_(520),400,260,'#2FB54A',r),400); K=lambda r:one(f_key(N_(520),400,r),400)
-    save(scene(34,[A(0),A(45),K(-90)],fill=0.90),OUT+'ANA/q34.webp')
+    save(scene(34,[A(0),K(-90),A(45)],fill=0.90),OUT+'ANA/q34.webp')
     sheet(tile([K(-135),K(-45),K(-90),A(45)],'q34',fill=0.80),SP+'a34.png')
 SM=88; BG=200
 def mk(k,S):
@@ -46,11 +46,11 @@ def mix(bk,nb,sk,rows):
         y+=SM+gap
     return grp(items)
 def q35():
-    save(scene(35,[mix('sq',2,'dot',[5]),mix('sq',4,'dot',[3]),mix('st',2,'mo',[5,2])],fill=0.92),OUT+'ANA/q35.webp')
+    save(scene(35,[mix('sq',2,'dot',[5]),mix('st',2,'mo',[5,2]),mix('sq',4,'dot',[3])],fill=0.92),OUT+'ANA/q35.webp')
     sheet(tile([mix('st',4,'mo',[5]),mix('st',4,'mo',[5,2]),mix('st',2,'mo',[5]),mix('sq',4,'dot',[3])],'q35',fill=0.80),SP+'a35.png')
 def q36():
     N=nest6
-    save(scene(36,[N('ci','tri',0,1),N('tri','ci',0,1),N('hex','star',0,1)],fill=0.92),OUT+'ANA/q36.webp')
+    save(scene(36,[N('ci','tri',0,1),N('hex','star',0,1),N('tri','ci',0,1)],fill=0.92),OUT+'ANA/q36.webp')
     sheet(tile([N('star','hex',1,0),N('hex','star',1,0),N('hex','star',0,1),N('star','hex',0,1)],'q36',fill=0.80),SP+'a36.png')
 def q37():
     d=lambda *r:dotsrows(list(r),100,16)

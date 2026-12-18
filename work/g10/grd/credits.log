@@ -1,0 +1,1 @@
+G10-GRD: 0 credits. Backgrounds reused from work/g9/grd/bg (same settings in G10 sheet); panels/tiles/answers all drawn in code (work/g10/grd/*.py; run python3 -I work/g10/grd/build.py 0 41..50 from repo root).

@@ -1,0 +1,2 @@
+G10 ANA: reuse of G9 pipeline. q31,q32 full AI scenes (machine+objects, prompts pr.py), answer grids Seedream 2x2 (refs 6Ase1VHiJO + 6ALJwY4iJO) + remove_bg + cutn.py (q32 flower tile cut from the original grid by saturation mask because remove_bg deleted the pink petals). q33-q40 + WE: empty AI machines (mk.py template; q33,q34,q35 new, q36-q40 reuse of G9 empties e34..e38, WE reuse g9 e41) + code icons (items10.py/run10.py, window boxes win_new.json).
+q31 first scene had a tilted start arrow; retried (used 2nd).
