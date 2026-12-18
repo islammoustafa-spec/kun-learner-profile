@@ -1,0 +1,2 @@
+CMB G9: AI scene = setting background + indigo lock box (padlock, blank keypad, 2 lamps) on left + EMPTY cream board right (python3 work/g9/cmb/gen.py <id> prints the prompt). Refs nVO36eTYQD + 6ALJwY4iJO. Retry prompts (224,229,230,WE) add "pulled back wide, empty ground below bases, nothing cropped". Cards/arrows/dashed slot/yellow down arrow drawn in code: work/g9/cmb/draw.py, layout boxes work/g9/cmb/bx.txt, work/g9/cmb/final.sh.
+G10: backgrounds reused from G9 raws (mapping in bx.txt), q224 new ruins (ovYJiuF829). Larger cards via work/g10/cmb/draw.py, final.sh
