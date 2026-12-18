@@ -6,7 +6,7 @@ from prompts import PAT,ORDER,BENCH,TOP,SHELF,POS
 BENCH2="CAMERA: flat, straight-on FRONT ELEVATION view at item height, facing a long low smooth wooden bench head-on; top edge perfectly horizontal, no perspective convergence. The row spans about 85% of the picture width.\n"
 KIND={
 'boat':(BENCH2,"exactly six, in ONE horizontal row, left to right","toy boats seen from the side, each a long glossy hull with pointed bow and a small cabin and one small mast, resting on a small wooden cradle stand on the bench (the colour and pattern cover the hull and cabin)"),
-'statue':(BENCH2,"exactly six, in ONE horizontal row, left to right","statues, each an abstract tall slim smooth rounded pillar-shaped statue (NOT a person, no face) standing on a small square plinth (the colour and pattern cover the whole statue)"),
+'statue':(BENCH2,"exactly six, in ONE horizontal row, left to right","friendly chess-pawn-shaped statues, each with a round ball head clearly separated by a small flat collar ring from a smooth cone-shaped body that tapers upward and is widest at the bottom, standing on a low wide round plinth (NOT a person, no face, no hands; the colour and pattern cover the whole statue)"),
 'scarf':(TOP,"exactly six, side by side as six parallel vertical strips pointing up the picture","scarves, each a long narrow straight flat scarf lying on the table with short fringe at both ends (the colour and pattern cover the scarf)"),
 'snake':(TOP,"exactly six, side by side as six parallel vertical strips pointing up the picture","toy snakes, each a long thick straight friendly toy snake lying on the table with a rounded head with two small eyes and a tiny tail (body only very gently wavy, the colour and pattern cover the body)"),
 'belt':(TOP,"exactly six, side by side as six parallel vertical strips pointing up the picture","belts, each a long narrow straight leather belt lying flat on the table with a small silver buckle at one end and a row of small holes (the colour and pattern cover the belt)"),
@@ -30,7 +30,7 @@ def scene(q):
     on = "on the clean flat wooden table (nothing else on it)" if cam==TOP else "on the clean flat wooden bench (nothing else on it)"
     return PRE+cam+f"SCENE: {s}, softly blurred behind (no people). {on} {lay}: six {obj}: {items}. Six different colours and patterns, all otherwise identical, same length. Objects LARGE, each rests visibly on the surface with a contact shadow.\n"+POST
 OBJ={'boat':"a chubby toy boat seen from the side: long glossy hull with pointed bow, small cabin with windows and a funnel, one thin mast with a small white pennant, long side horizontal",
-'statue':"an abstract tall slim smooth rounded pillar-shaped statue (not a person) standing on a small square plinth",
+'statue':"a friendly chess-pawn-shaped statue: a round ball head, a small flat collar ring below it, a smooth cone-shaped body tapering upward and widest at the bottom, on a low wide round plinth; not a person, no face, no hands",
 'scarf':"a long narrow straight flat scarf with short fringe at both ends, shown from above, vertical (long side up the picture)",
 'snake':"a long thick straight friendly toy snake with rounded head and two small eyes, shown from above, vertical, body very gently wavy",
 'belt':"a long narrow straight leather belt with a small silver buckle at one end and small holes, shown from above, vertical",
