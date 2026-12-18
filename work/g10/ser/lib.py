@@ -311,7 +311,7 @@ def star_pair(top,bot,W):
     c=canvas(Wd,Hd*2+gap)
     for k,n in enumerate((top,bot)):
         t=canvas(Wd,Hd); paste(t,card,0,0)
-        db=glyph_block(n,ic('star'),0.135*W,0.155*W)
+        db=glyph_block(n,ic('star'),0.145*W,0.155*W)
         paste(t,db,(Wd-db.width)/2,(Hd-db.height)/2+0.01*Hd)
         paste(c,t,0,k*(Hd+gap))
     return c

@@ -8,6 +8,10 @@ BE={1:_E[6],2:_E[7],3:_E[8],4:_E[9],5:_E[10],6:597,7:_E[1],8:_E[2],9:_E[3],10:_E
 U0={1:46,2:44,3:200,4:46,5:46,6:56,7:235,8:68,9:200,10:46}
 GK={3:.2,7:.2,9:.2}
 DEFGK=.3
+GK[9]=.1
+BASE[9]=.795
+THREE={6}
+MARG={9:40}
 TARGET={3:200,7:230,9:200}   # one line if unit >= this
 def dashed2(c,box,r,w,dash,gap):
     x0,y0,x1,y1=box; S=2; lay=Image.new('RGBA',(c.width*S,c.height*S),(0,0,0,0))
@@ -40,21 +44,27 @@ def plan(q,sp):
     N=len(g0); gk=GK.get(q,DEFGK); u0=U0[q]; M=30
     base1=int(BASE[q]*941)
     best=None
-    for split in [None]+list(range(1,N)):
-        lines=[list(range(N))] if split is None else [list(range(split)),list(range(split,N))]
-        sw=min(((1672-2*(M if split is not None else 58))/(sum(g0[i].width for i in L)+(len(L)-1)*gk*u0)) for L in lines)
+    opts=[None]+list(range(1,N))
+    if q in THREE: opts=[(a,b) for a in range(1,N) for b in range(a+1,N)]
+    for split in opts:
+        if split is None: lines=[list(range(N))]
+        elif isinstance(split,tuple): lines=[list(range(split[0])),list(range(split[0],split[1])),list(range(split[1],N))]
+        else: lines=[list(range(split)),list(range(split,N))]
+        sw=min(((1672-2*(M if split is not None else MARG.get(q,58)))/(sum(g0[i].width for i in L)+(len(L)-1)*gk*u0)) for L in lines)
         # height bound
         s=sw
         while s>0.3:
             h=[max(g0[i].height for i in L)*s for L in lines]
             hf=g0[0].height*s+140
             if len(lines)==1: ok = base1-max(h[0],hf)>=12
-            else: ok = (871-h[1]-80)-max(h[0],hf)>=12
+            elif len(lines)==2: ok = (871-h[1]-80)-max(h[0],hf)>=12
+            else: ok = (871-h[2]-80-h[1]-80)-max(h[0],hf)>=12
             if ok: break
             s-=0.01
         cand=(s,lines)
         if split is None: single=cand
         if best is None or s>best[0]+1e-6: best=cand
+    if q in THREE: return best,g0
     tgt=TARGET.get(q,10**9)
     if single[0]*u0>=tgt and q in TARGET: return single,g0
     # prefer single if within 4% of best
@@ -76,19 +86,20 @@ def scene2(q,we=False,out=None,sp=None):
     u=U0[q]*s; gap=GK.get(q,DEFGK)*u
     bg=Image.open(BG%q).convert('RGBA').resize((1672,941),Image.LANCZOS)
     be=BE[q]; delta=int(BASE[q]*941)-be
-    two=len(lines)==2
+    two=len(lines)>=2
     if two:
-        base2=871; be2=base2-delta
+        base_last=871; be2=base_last-delta
         bg=vremap(bg,be,be2)
-        h1=max(allg[i].height for i in lines[0]); h2=max(allg[i].height for i in lines[1])
-        base1=base2-h2-80
-        # shelf strip from the bench
+        hs_=[max(allg[i].height for i in L) for L in lines]
+        bases=[0]*len(lines); bases[-1]=base_last
+        for k in range(len(lines)-2,-1,-1): bases[k]=bases[k+1]-hs_[k+1]-80
         hs=min(delta+40,130); strip=bg.crop((0,be2,1672,be2+delta+40)).resize((1672,hs),Image.LANCZOS)
-        d1=int(delta*hs/(delta+40)); y0=base1-d1
-        shd=Image.new('L',bg.size,0); ImageDraw.Draw(shd).rectangle((0,y0+hs-4,1672,y0+hs+10),fill=150); shd=shd.filter(ImageFilter.GaussianBlur(12))
-        blk=Image.new('RGBA',bg.size,(40,22,8,255)); blk.putalpha(shd); bg.alpha_composite(blk)
-        bg.alpha_composite(strip,(0,y0))
-        bases=[base1,base2]
+        d1=int(delta*hs/(delta+40))
+        for k in range(len(lines)-1):
+            y0=bases[k]-d1
+            shd=Image.new('L',bg.size,0); ImageDraw.Draw(shd).rectangle((0,y0+hs-4,1672,y0+hs+10),fill=150); shd=shd.filter(ImageFilter.GaussianBlur(12))
+            blk=Image.new('RGBA',bg.size,(40,22,8,255)); blk.putalpha(shd); bg.alpha_composite(blk)
+            bg.alpha_composite(strip,(0,y0))
     else:
         bases=[int(BASE[q]*941)]
     pos={}; basey={}
