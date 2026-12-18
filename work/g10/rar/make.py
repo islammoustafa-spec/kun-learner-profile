@@ -152,13 +152,14 @@ def scene_pieces(plane, pcs, cols, rows, q, nturn, seed):
     asym = sorted(range(n), key=lambda i: -np.abs(m[i] - np.asarray(pcs[i].rotate(90).resize((8, 8))).astype(float).reshape(-1, 3)).mean())
     turned = set(rnd.sample(asym[:nturn + 3], nturn)) if nturn else set()
     if n <= 4: pw *= 0.88
+    elif n <= 12: pw *= 1.0
     sc = pw / pcs[0].size[0]
     for slot in range(n):
         k = perm[slot]; s = pcs[k]
         if k in turned: s = s.rotate(rnd.choice([90, 180, 270]), expand=True)
         f = card(s, scale=sc * SS, radius=5)
         x, y = pts[slot]
-        ang = rnd.uniform(-3, 3) if n > 4 else rnd.uniform(-1.0, 1.0)
+        ang = rnd.uniform(-3, 3) if n > 12 else rnd.uniform(-1.0, 1.0)
         if n <= 4: x += rnd.uniform(-0.04, 0.04) * Wp
         put(plane, f, x * SS, y * SS, ang, thick=3, shadow=0.8)
     return perm, turned, (rc, pw, ph)
