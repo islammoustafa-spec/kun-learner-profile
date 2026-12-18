@@ -1,0 +1,2 @@
+# G10 VPT prompts (summary)
+Scenes: seedream-5-5 2k 16:9, refs nVO36eTYQD+6ALJwY4iJO; high-angle table + stool + yellow down arrow + one tripod camera (big) / 4 shape stands + green-screen monitor (pasted in code: work/g10/vpt/scr.py). Answers: icon grids (A-E,W) + rembg, composed in code (build10.py); 377-379 tiles table10.py (G9 table tile reused). WE: scene + gold-framed inset (composed inline).
