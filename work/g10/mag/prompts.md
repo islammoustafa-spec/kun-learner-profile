@@ -1,0 +1,1 @@
+Only bg q111 (wind farm) generated: seedream-5-5 2k 16:9 refs nVO36eTYQD+6ALJwY4iJO, empty paved yard, wind turbines far edge. Others reuse G9 bgs (g9mag111..119). Zones/tiles in code (work/g10/mag/zones.py compose.py answers.py run_scenes.py).
