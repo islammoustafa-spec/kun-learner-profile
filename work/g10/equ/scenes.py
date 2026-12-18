@@ -36,13 +36,23 @@ def scene001():
     draw(im,pl); draw(im,pr)
     for g in (gl,gr): restore_rim(im,base,g)
     return im,dict(s=s)
+def scene2(bg,nl,nr,jar,wl,wr,ow,cols,cap=260):
+    gl,gr=GEO[bg]; main=cyl if jar else carton
+    im=Image.open(R+bg+'.png').convert('RGB'); base=im.copy()
+    units=max(min(cols,nl)+wl+0.08,(min(cols,nr)+wr+0.08) if not ow else wr)
+    dw=fit_dw((gl,gr),units,cap=cap)
+    pl,l0,l1=stack(im,gl,main,nl,dw,[(weight,dw*wl)],cols=cols)
+    pr,r0,r1=stack(im,gr,main,0 if ow else nr,dw,[(weight,dw*wr)],cols=cols)
+    draw(im,pl); draw(im,pr)
+    for g in (gl,gr): restore_rim(im,base,g)
+    return im,dict(dw=round(dw),cols=cols)
 def build(qs):
     for q in qs:
         if q==121: im,info=scene001()
         else:
             bg,nl,nr,jar,wl,wr,ow=SC[q]
             s3.R=R
-            im,info=scene(q,bg,nl,nr,jar,wl,wr,only_weight_right=ow)
+            cols=6 if jar else min(5,-(-nl//3)); im,info=scene2(bg,nl,nr,jar,wl,wr,ow,cols)
         print(q,info)
         save(im,OUT+'q%d.webp'%q)
         im.resize((1672,941),Image.LANCZOS).save('/tmp/claude-0/s/365946204365/scratchpad/g10_%d.png'%q)
