@@ -1,6 +1,6 @@
 import os,re,shutil,json,csv,sys
 from PIL import Image,ImageDraw,ImageFont
-g=sys.argv[1]; sheet={'2':'work/sheet.json','3':'work/sheet3.json','6':'work/sheet6.json','9':'work/sheet9.json'}[g]
+g=sys.argv[1]; sheet={'2':'work/sheet.json','3':'work/sheet3.json','6':'work/sheet6.json','9':'work/sheet9.json','10':'work/sheet10.json'}[g]
 items=json.load(open(sheet))['items']
 src=f"output/grade {g}"; dst=f"G{g}"
 shutil.rmtree(dst,ignore_errors=True)
