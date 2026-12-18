@@ -1,0 +1,11 @@
+001|a high mountain pass with a winding stone road and snowy peaks on both sides
+002|a small coral island with white sand and turquoise water all around
+003|a polar research base with red huts and a tall radio mast on white ice under a pale sky
+004|a rocky canyon rim with layered red cliffs and a river far below
+005|a wooden boardwalk over still water among mangrove trees with tangled roots
+006|tall white wind turbines standing in a calm sea under a wide sky, on a white platform
+007|ancient stone ruins with broken columns and arches on a sunny hill
+008|a row of large white dish telescopes on a flat desert plain at dusk
+009|a large limestone cave with stalactites, lit by soft lamps along a path
+APP1|green tea terraces on steep hills with mist in the valleys
+WE|a sunny grassy plateau base camp with distant hills

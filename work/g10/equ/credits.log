@@ -3,3 +3,4 @@ APP1 cave bg 60 (mET4JbihJQ)
 icons remove bg 3 (LwuD0vjswO)
 TOTAL: 2 generations x 60 + 1 remove-bg 3 = 123 credits
 backgrounds for 002-008 reused from G9 (same settings), scenes/WE composited in code (0 credits)
+v2 fix pass (code only, 0 credits): contact line F=0.66, stronger contact shadows, rows overlap, front chains redrawn over objects; old versions in old_v1/

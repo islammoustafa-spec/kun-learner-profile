@@ -31,7 +31,7 @@ im=bg
 # pan geometry measured on the empty background (bg coords) -> transformed like the bg
 def T(g): cx,cy,aa,bb=g; return (cx*k-OX*S,cy*k-OY*S,aa*k,bb*k)
 GL=T((438,1134,305,50)); GR=T((1412,1106,292,47))
-import scenes3 as s3
+import scenes3 as s3, s10; s3.F=0.66
 bwid=84*S
 Wd={'sack':bwid,'ws':bwid*0.85,'wb':bwid*1.35}
 def hh(ic,w): return ic.height*w/ic.width
@@ -43,7 +43,7 @@ bw=bwid*sc_
 pl,eL=s3.group(im,GL,[(sack,hh(sack,bw)),(sack,hh(sack,bw)),(sack,hh(sack,bw)),(weight,hh(weight,bw*0.85))],fl,gap=0.12)
 pr,eR=s3.group(im,GR,[(weight,hh(weight,bw*1.35))],fr)
 base=im.copy()
-s3.draw(im,pl); s3.draw(im,pr)
+s10.draw2(im,pl); s10.draw2(im,pr)
 for g in (GL,GR): s3.restore_rim(im,base,g)
 print('WE extents',eL,eR,'chords',GL[0]-fl/2,GL[0]+fl/2,GR[0]-fr/2,GR[0]+fr/2)
 L=(GL[0],GL[1]); Rr=(GR[0],GR[1])
