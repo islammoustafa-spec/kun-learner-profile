@@ -1,0 +1,19 @@
+G10 CON log
+G10-CON-005 scene try1 (two-panel AI, ruins; ball vs plate) 60 WD91yEJcXe (not yet downloaded/checked)
+G10-CON-002 scene try1 (two-panel AI canyon clay) 60 SyqXFnqUb8
+G10-CON-009 scene try1 (two-panel AI delta bottles) 60 SyqXFIPUb8
+G10-CON-009 try1 top panel had one bottle looking frozen -> retry
+G10-CON-009 scene try2 60 3zSug08REY
+G10-CON-006 empty telescope table bg 60 EbdReYvuuO
+G10-CON-009 try2 accepted; q242 q245 q249 saved
+icon grid X bucket/pot/jar/bowl 60 dtGUz0PXSL
+icon grid shells 60 DoZl2MUpcl
+remove_background gridX 3 ksvcfYg16B
+remove_background gridS 3 LwuDFIeswO
+answer grid tilted scales (clay/crumbs, frozen bottle) 60 ksvcCnJ16B
+answer grid Y beakers ball/plate high-low water 60 VX3L2PeMMU
+remove_background gridT 3 0e6xZIjTfW
+remove_background gridY 3 LwuDqiJswO
+answer grid Z beaker PAIRS (ball/plate, high/low water) 60 LwuDq1QswO
+KLhWEWikqp remove_background gridZ 3
+TOTAL credits: 615 (scenes 002/005/009x2 = 240, telescope bg 60, grids X,S,T,Y,Z = 300, 5 remove_background = 15). gridY (+nobg) unused. Code: s1.py s2.py a.py we.py h.py
