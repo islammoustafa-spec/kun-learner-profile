@@ -37,8 +37,8 @@ QUAD = {
  'bg_010': [(420,100),(2100,100),(2490,1330),(80,1330)],
 }
 CROP = {}
-FORE = 0.85
-MARGIN = 0.95
+FORE = 0.95
+MARGIN = 0.97
 
 def bg(name):
     im = Image.open(f'{RAW}/g9rar_bg2_010.png' if name=='g9_mangrove' else f'{RAW}/g10rar_{name}.png').convert('RGB')
@@ -130,7 +130,7 @@ def best_layout(n, a, Wp, Hp):
         base_ = n // r; extra = n % r
         rc = [base_ + (1 if i < extra else 0) for i in range(r)]
         mx = max(rc)
-        pw = min(Wp / mx / 1.14, (Hp / r / 1.14) * a)
+        pw = min(Wp / mx / 1.05, (Hp / r / 1.05) * a)
         if best is None or pw > best[1]: best = (rc, pw)
     rc, pw = best
     return rc, pw, pw / a
@@ -198,7 +198,7 @@ def gold(plane, box, rad=14):
 
 def we():
     bgn = 'bg_001'
-    pcs = pieces(prep('hovercraft', 1, 4), 1, 4)
+    pcs = pieces(prep('windmill', 1, 4), 1, 4)
     cv = bg(bgn); q = quad_px(bgn); plane = make_plane(q)
     Wp, Hp = plane.width / SS, plane.height / SS
     pw0 = pcs[0].size[0]; sc = (Wp * 0.40) / pw0     # loose strips: left
