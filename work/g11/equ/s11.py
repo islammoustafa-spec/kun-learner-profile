@@ -15,9 +15,9 @@ def log_icon(L,D,seed=1,tone=1.0):
     ex=e*S/2
     m=((xx>=ex)&(xx<=W-ex))|(((xx-ex)/ex)**2+((yy-H/2)/(H/2))**2<=1)|(((xx-(W-ex))/ex)**2+((yy-H/2)/(H/2))**2<=1)
     t=(yy/H)  # 0 top .. 1 bottom
-    shade=0.35+0.95*np.sin(np.pi*np.clip(t*0.95+0.04,0,1))**0.8
+    shade=0.22+1.05*np.sin(np.pi*np.clip(t*0.96+0.02,0,1))**1.3
     shade=shade*(1.0+0.25*np.exp(-((t-0.25)/0.09)**2))
-    r=np.array([128,82,46],np.float32)*tone
+    r=np.array([118,74,42],np.float32)*tone
     img=np.zeros((H,W,4),np.float32)
     for c in range(3): img[:,:,c]=r[c]*shade
     # bark streaks along the log
@@ -53,11 +53,11 @@ def scene001():
     scale=1.5
     def mk(L,D,seed): return log_icon(L*scale,D*scale,seed)
     for it in range(30):
-        l1=mk(520,175,1); l2=mk(400,145,2); l3=mk(560,190,3)
-        cw=l3.height*1.3
+        l1=mk(520,175,1); l2=mk(400,145,2); l3=mk(500,190,3)
+        cw=l3.height*1.75
         if l1.width<=fl*0.95 and l3.width+cw*1.08<=fr*0.97 and l1.width<=fl*0.92: break
         scale*=0.97
-    cr_w=l3.height*1.35
+    cr_w=l3.height*1.75
     placed_l=[(l1,l1.width,gl[0],by[0],0),(l2,l2.width,gl[0]+8,by[0]-l1.height*0.80,1)]
     xr=gr[0]-(l3.width+cr_w*1.05)/2
     placed_r=[(l3,l3.width,xr+l3.width/2,by[1],0),(chest,cr_w,xr+l3.width+cr_w*0.05+cr_w/2,by[1],0)]

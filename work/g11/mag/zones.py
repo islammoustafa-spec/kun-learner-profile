@@ -44,12 +44,12 @@ def pot(d,sz,rot=0):
     dr=ImageDraw.Draw(im)
     sh=Image.new('L',(S,S),0); ImageDraw.Draw(sh).ellipse([c-r,c-r+d*.07,c+r,c+r+d*.07],fill=140); sh=sh.filter(ImageFilter.GaussianBlur(d*.05))
     im.paste((25,15,8,255),(0,0),sh)
-    dr.ellipse([c-r,c-r,c+r,c+r],fill=(150,66,32,255))
-    dr.ellipse([c-r*.96,c-r*.96,c+r*.96,c+r*.96],fill=(214,112,58,255))
-    dr.ellipse([c-r*.74,c-r*.74,c+r*.74,c+r*.74],fill=(122,52,26,255))
-    dr.ellipse([c-r*.70,c-r*.66,c+r*.70,c+r*.74],fill=(66,40,24,255))
+    dr.ellipse([c-r,c-r,c+r,c+r],fill=(196,150,118,255))
+    dr.ellipse([c-r*.96,c-r*.96,c+r*.96,c+r*.96],fill=(232,196,166,255))
+    dr.ellipse([c-r*.74,c-r*.74,c+r*.74,c+r*.74],fill=(176,140,108,255))
+    dr.ellipse([c-r*.70,c-r*.66,c+r*.70,c+r*.74],fill=(146,118,92,255))
     # sprout: 3 leaves
-    g1=(72,176,64,255); g2=(120,214,84,255); g3=(40,120,48,255)
+    g1=(110,176,112,255); g2=(150,200,128,255); g3=(84,140,92,255)
     def leaf(ang,L,W,col):
         lay=Image.new('RGBA',(S,S),(0,0,0,0)); ld=ImageDraw.Draw(lay)
         ld.ellipse([c-W/2,c-L,c+W/2,c],fill=col)
@@ -57,7 +57,7 @@ def pot(d,sz,rot=0):
         return lay.rotate(ang,center=(c,c),resample=Image.BICUBIC)
     for ang,L,W,col in [(-58,r*.78,r*.36,g3),(58,r*.78,r*.36,g3),(0,r*.84,r*.40,g1),(-24,r*.66,r*.32,g2),(26,r*.66,r*.32,g2)]:
         im.alpha_composite(leaf(ang,L,W,col))
-    dr.ellipse([c-r*.07,c-r*.07,c+r*.07,c+r*.07],fill=(40,120,48,255))
+    dr.ellipse([c-r*.07,c-r*.07,c+r*.07,c+r*.07],fill=(84,140,92,255))
     hl=Image.new('L',(S,S),0); ImageDraw.Draw(hl).arc([c-r*.9,c-r*.9,c+r*.9,c+r*.9],200,260,fill=150,width=max(2,int(d*.05)))
     im.paste((255,230,200,255),(0,0),hl.filter(ImageFilter.GaussianBlur(1)))
     return im
@@ -78,8 +78,8 @@ def zone(shape,rows,cols,cw=44,ch=56,scale=1.0,gx=7):
     pq=plaque(shape,int(HH*SS*0.82)); full.alpha_composite(pq,(int(W/2-pq.width/2),int((HH*SS-pq.height)/2+M*SS*0.2)))
     # soil bed
     bx0=int(M*SS*.7); bx1=W-bx0; by0=int((HH-6)*SS); by1=H-int(M*SS*.7)
-    d.rounded_rectangle([bx0,by0,bx1,by1],int(14*SS),fill=(86,58,38,255),outline=(60,40,26,255),width=SS*2)
-    d.rounded_rectangle([bx0+SS*3,by0+SS*3,bx1-SS*3,by1-SS*3],int(12*SS),fill=(112,78,50,255))
+    d.rounded_rectangle([bx0,by0,bx1,by1],int(14*SS),fill=(214,192,160,255),outline=(184,160,128,255),width=SS*2)
+    d.rounded_rectangle([bx0+SS*3,by0+SS*3,bx1-SS*3,by1-SS*3],int(12*SS),fill=(238,224,198,255))
     dp=int(min(cw,ch)*SS*0.92)
     P=getpot(dp)
     for rr in range(rows):
