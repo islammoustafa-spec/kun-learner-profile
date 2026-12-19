@@ -74,7 +74,7 @@ SPEC={
 263:([(['owl'],6,1,0),(['parrot'],2,1,1)],(4,2)),
 264:([(['sq'],4,1,0),(['rh'],3,1,1),(['oq'],2,1,2)],(3,3)),
 265:([(['cedar'],8,1,0),(['olive'],2,1,1)],(5,2)),
-266:([(['shark'],5,1,0),(['fish'],2,1,1),(['vert'],3,1,2)],(5,2)),
+266:([(['shark'],5,1,0),(['fish'],2,1.2,1),(['vert'],3,1.35,2)],(4,3)),
 267:([(['tablet'],7,.85,0),(['laptop'],7,.88,1)],(5,3)),
 268:([(['ri'],4,1,0),(['rs'],3,1,1),(['ot'],2,1,2)],(3,3)),
 269:([(['nplane'],6,1,0),(['dplane'],6,1,1)],(4,3)),
@@ -102,7 +102,7 @@ def S_for(q,size,N,force):
 def items_for(q):
     spec,force=SPEC[q]; bg,quad,inner,size=scene_geom(q); N=sum(s[1] for s in spec)
     S=S_for(q,size,N,force)
-    def ok(its,sh=0.8):
+    def ok(its,sh=0.88):
         bs=[(i['x']-i['sp'].width*sh/2,i['y']-i['sp'].height*sh/2,i['x']+i['sp'].width*sh/2,i['y']+i['sp'].height*sh/2) for i in its]
         if any(b[0]<4 or b[1]<4 or b[2]>size[0]-4 or b[3]>size[1]-4 for b in [(i['x']-i['sp'].width/2,i['y']-i['sp'].height/2,i['x']+i['sp'].width/2,i['y']+i['sp'].height/2) for i in its]): return False
         for a in range(len(bs)):

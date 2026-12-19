@@ -101,7 +101,7 @@ def pack(sprs,avail,kmax=None,seed=0,full=False):
 def base_sprites(q,seed):
     spec,_=SPEC[q]; rng=random.Random(seed); out=[]
     for types,cnt,sc,g in spec:
-        for n in range(cnt): out.append(dict(g=g,sp=sprite(types[n%len(types)],n,400*min(sc,1.0),rng)))
+        for n in range(cnt): out.append(dict(g=g,sp=sprite(types[n%len(types)],n,400*sc,rng)))
     return out
 def answers_for(q):
     base=base_sprites(q,q*13); N=len(base)
