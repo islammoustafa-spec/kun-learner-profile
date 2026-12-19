@@ -10,8 +10,8 @@ M={'q221':('g9cmb227',(680,200,1440,770)),'q222':('g9cmb228',(720,170,1490,755))
 def bg(name):
     im=Image.open(f'work/raw/{M[name][0]}.png').convert('RGBA').resize((W,H),Image.LANCZOS)
     bb=lockbox_bbox(im);boardx=M[name][1][0]
-    bb=(bb[0],bb[1]-30,bb[2],bb[3])
-    laptop(im,bb,boardx);p=T+name+'_bg.png';im.convert('RGB').save(p);return p
+    bb=(bb[0],bb[1],bb[2],bb[3]+6)
+    laptop(im,bb,boardx,{'q221':90,'WE':120}.get(name,50));p=T+name+'_bg.png';im.convert('RGB').save(p);return p
 for n in sys.argv[1:]:
     p=bg(n);bx=M[n][1]
     if n=='WE':
