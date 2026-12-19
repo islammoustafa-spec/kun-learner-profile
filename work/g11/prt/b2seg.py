@@ -64,3 +64,18 @@ def rowreflect(a, m):
                     j = e + t if t < rc else e + (2 * rc - 1 - t)
                     out[y, s + i] = a[y, max(0, min(w - 1, j))]
     return out
+
+def hullmask(m, pad=4, minarea=3000):
+    from scipy.spatial import ConvexHull
+    from PIL import ImageDraw
+    lab, n = ndi.label(m)
+    out = Image.new('L', (m.shape[1], m.shape[0]), 0); d = ImageDraw.Draw(out)
+    for i in range(1, n + 1):
+        ys, xs = np.where(lab == i)
+        if len(xs) < minarea: continue
+        pts = np.stack([xs, ys], 1)
+        if len(pts) > 20000: pts = pts[::max(1, len(pts) // 20000)]
+        hv = ConvexHull(pts)
+        d.polygon([tuple(pts[k]) for k in hv.vertices], fill=255)
+    a = np.asarray(out) > 0
+    return ndi.binary_dilation(a, structure=np.ones((3, 3)), iterations=pad)

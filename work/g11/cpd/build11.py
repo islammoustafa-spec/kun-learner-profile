@@ -53,15 +53,15 @@ def verify(only=None):
                 print(i,L,'n',sum(len(TRI[k]) for k in o),'target',len(tt),'rot',tri_cover(tt,o),'flip',tri_cover(tt,o,True),flush=True)
 def make_we():
     c=base9('WE'); x0,y0,x1,y1=box_of('WE'); cx=float((x0+x1)/2); h=float(y1-y0); y0=float(y0)
-    u=min(h*0.085,90.)
+    u=min(h*0.105,110.)
     sty=[(PU,'none'),(OR,'diag'),(TE,'check'),(PK,'dots')]
     def D(k): d=cells([(0,0),(0,1)],sty[k][0]); d['pat']=sty[k][1]; return d
     TT=cells([(i,j) for i in range(4) for j in range(2)],BLUE)
-    ty=y0+h*0.05; put2(c,TT,u,cx-2*u,ty,sa=0.25)
-    my=ty+2*u+h*0.07
+    ty=y0+h*0.04; put2(c,TT,u,cx-2*u,ty,sa=0.25)
+    my=ty+2*u+h*0.06
     xs=[cx-3.6*u,cx-1.3*u,cx+1.0*u,cx+3.3*u]
     for k in range(4): put2(c,D(k),u,xs[k],my)
-    by=my+2*u+h*0.08
+    by=my+2*u+h*0.07
     fx0,fx1=cx-2*u-0.4*u,cx+2*u+0.4*u; fy0,fy1=by-0.4*u,by+2*u+0.4*u
     gl=Image.new('RGBA',c.size,(0,0,0,0)); d=ImageDraw.Draw(gl)
     d.rounded_rectangle((fx0,fy0,fx1,fy1),radius=int(u*0.25),fill=(255,190,30,80))

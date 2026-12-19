@@ -42,12 +42,16 @@ def compose(sp, wedict=None):
     from b2seg import objmask
     from scipy import ndimage as ndi
     grect, gmode = sp['ghost'][0]
-    mm, bgfull = objmask(base0, [int(v) for v in grect], gmode, sp.get('thr', 55), cthr=sp.get('cthr', .03), ret_bg=True)
+    mm, bgfull = objmask(base0, [int(v) for v in grect], gmode, sp.get('thr', 22), cthr=sp.get('cthr', .035), ret_bg=True)
     hm = Image.new('L', base0.size, 0)
     polys_ = hull if isinstance(hull[0][0], (tuple, list)) else [hull]
     for pl_ in polys_: ImageDraw.Draw(hm).polygon(pl_, fill=255)
     hm = np.asarray(hm.filter(ImageFilter.MaxFilter(2 * sp.get('hpad', 7) + 1))) > 0
-    mm = mm & hm
+    core = objmask(base0, [int(v) for v in grect], gmode, sp.get('thr2', 55), cthr=sp.get('cthr', .035))
+    from b2seg import hullmask
+    core = core & hm
+    core = ndi.binary_opening(core, structure=np.ones((9, 9)))
+    mm = mm & hullmask(core, 3) & hm
     mm = ndi.binary_opening(mm, structure=np.ones((9, 9)))
     mm = ndi.binary_dilation(mm, structure=np.ones((5, 5)))
     # remove the old objects (+ their shadows) from the room before zooming
@@ -60,7 +64,7 @@ def compose(sp, wedict=None):
     gm = ndi.binary_dilation(mm, structure=np.ones((3, 3)), iterations=6) | ndi.binary_dilation(sh_, structure=np.ones((3, 3)), iterations=4)
     from b2seg import rowreflect
     gbin = gm
-    refl = rowreflect(a0, ndi.binary_dilation(gbin, structure=np.ones((3, 3)), iterations=3))
+    refl = bgfull + np.random.RandomState(3).normal(0, 1.4, bgfull.shape)
     refl = ndi.uniform_filter(refl, size=(1, 3, 1)) if False else refl
     gm = Image.fromarray((gbin * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4))
     room_clean = Image.composite(Image.fromarray(np.clip(refl, 0, 255).astype(np.uint8)), base0, gm)
