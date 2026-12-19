@@ -185,6 +185,48 @@ def compose(sp, wedict=None):
         d = tuple(int(v * z) for v in dest)
         d = (d[0] + 3, d[1] + 3, d[2] - 3, d[3] - 3)
         canvas = transplant_window(canvas, d, int(rad * z), r, sb, [tuple(int(v * z) for v in e) for e in excl])
+    fb = (dest_x + (hb[0] - pb[0]) * zc - cx0, dest_y + (hb[1] - pb[1]) * zc - cy0, dest_x + (hb[2] - pb[0]) * zc - cx0, dest_y + (hb[3] - pb[1]) * zc - cy0)
+    print('  old container bbox in frame', [int(v) for v in fb])
+    if 'sprite' in sp:
+        spr = Image.open('work/g11/prt/spr/%s_t.png' % sp['sprite']).convert('RGBA')
+        if 'place' in sp: px0, px1, pyb = sp['place']
+        else: px0, px1, pyb = fb[0], fb[2], fb[3]
+        tw = px1 - px0
+        sc = tw / spr.width
+        th = spr.height * sc
+        mh = sp.get('maxh')
+        if mh and th > mh: sc *= mh / th; tw = spr.width * sc; px0 = (px0 + px1) / 2 - tw / 2
+        pimg = spr.resize((int(spr.width * sc), int(spr.height * sc)), Image.LANCZOS)
+        pm = pimg.getchannel('A')
+        dest_x = px0 + cx0; dest_y = pyb + cy0 - pimg.height
+        print('  sprite frame box', int(px0), int(pyb - pimg.height), int(px0 + pimg.width), int(pyb))
+    if 'layout' in sp:
+        import numpy as _np
+        spr = Image.open('work/g11/prt/spr/%s_t.png' % sp['sprite']).convert('RGBA')
+        al = _np.asarray(spr.getchannel('A')) > 0
+        cols = al.any(axis=0)
+        segs = []; st = None
+        for x, v in enumerate(cols):
+            if v and st is None: st = x
+            if not v and st is not None: segs.append((st, x)); st = None
+        if st is not None: segs.append((st, len(cols)))
+        assert len(segs) == len(sp['layout']), segs
+        lay = Image.new('RGBA', (int(W * z) + 10, int(H * z) + 10), (0, 0, 0, 0))
+        order = sorted(range(len(segs)), key=lambda i: sp['layout'][i][1])
+        for i in order:
+            a0_, a1_ = segs[i]; cx_, yb_, w_ = sp['layout'][i]
+            comp = spr.crop((a0_, 0, a1_, spr.height)); comp = comp.crop(comp.getchannel('A').getbbox())
+            sc_ = w_ / comp.width
+            comp = comp.resize((int(comp.width * sc_), int(comp.height * sc_)), Image.LANCZOS)
+            # soft contact shadow
+            shw = Image.new('L', lay.size, 0)
+            ImageDraw.Draw(shw).ellipse((cx_ + cx0 - comp.width * .56, yb_ + cy0 - comp.height * .06, cx_ + cx0 + comp.width * .56, yb_ + cy0 + comp.height * .07), fill=120)
+            shw = shw.filter(ImageFilter.GaussianBlur(9)); shl_ = Image.new('RGBA', lay.size, (50, 32, 20, 0)); shl_.putalpha(shw)
+            lay.alpha_composite(shl_)
+            lay.alpha_composite(comp, (int(cx_ + cx0 - comp.width / 2), int(yb_ + cy0 - comp.height)))
+        canvas = canvas.convert('RGBA'); canvas.alpha_composite(lay.crop((0, 0, canvas.width, canvas.height))); canvas = canvas.convert('RGB')
+        pm = Image.new('L', (1, 1), 0); pimg = Image.new('RGBA', (1, 1), (0, 0, 0, 0)); dest_x = dest_y = 0
+    elif False: pass
     # paste containers
     canvas = canvas.convert('RGBA')
     sh = Image.new('L', canvas.size, 0)
@@ -319,6 +361,20 @@ spec('140', erode=3, strip2=(990, 1018), strip=(1527, 1557), poly=[[(1025,696),(
      hull=[(1020, 700), (1100, 650), (1160, 640), (1280, 650), (1330, 670), (1440, 680), (1500, 720), (1500, 790), (1430, 830), (1250, 830), (1100, 830), (1020, 800)],
      ghost=[((1000, 625, 1520, 850), 'both')], z=1.46, dy=45)
 
+
+# ---- v3: containers replaced by sprites matching the sheet wording
+SPECS['132'].update(sprite='sacks', place=(800, 1600, 885))
+SPECS['134'].update(sprite='cartons', place=(740, 1600, 885))
+SPECS['137'].update(sprite='pallets', place=(600, 1620, 900))
+SPECS['140'].update(sprite='boxes', layout=[(800, 890, 340), (1145, 890, 340), (1450, 890, 300)])
+SPECS['136'].update(sprite='cartons', z=1.4, place=(800, 1600, 890))
+SPECS['138'].update(sprite='barrels', z=1.4, place=(70, 880, 890))
+
+def _flat(pl, lim=520, k=.4): return [(x, lim - (lim - y) * k if y < lim else y) for x, y in pl]
+SPECS['138']['fills'] = [([(202, 520), (235, 510), (265, 505), (265, 593), (109, 593)], nail(24, 3), (13, 9), (60, 50, 45), 41),
+    (_flat([(265, 490), (310, 488), (350, 497), (395, 507), (430, 516), (359, 593), (265, 593)]), nail(38, 4), (19, 12), (60, 50, 45), 42),
+    (_flat(b2), nail(56, 5), (28, 15), (60, 50, 45), 43)]
+SPECS['138']['fills'][0] = (_flat([(202, 516), (235, 498), (265, 490), (265, 593), (109, 593)]), nail(24, 3), (13, 9), (60, 50, 45), 41)
 
 def build_all():
     for n in ['131', '132', '133', '134', '135', '137', '139', '140']:
