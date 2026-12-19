@@ -1,6 +1,5 @@
-sheetA grid dtGPnmVXSL 60
-sheetB grid MBR72sKDCm 60
-sheetC grid 60 (queued)
-rmbg A 3
-rmbg B 3
-rmbg C 3
+sheet A 3x3 icons grid (dtGPnmVXSL) 60
+sheet B 3x3 icons grid (MBR72sKDCm) 60
+sheet C 3x3 icons grid (IfciTBWtvE) 60
+rmbg A,B,C 3 each = 9
+TOTAL 189 credits. Backgrounds = G9 CND scenes (output/grade 9/CND/q91-q100, cards repainted in code, same settings/layouts), G9/G10 rembg icons reused (fan, window, doc, box, river-low, smoke detector, bulb+hourglass, ? mark).
