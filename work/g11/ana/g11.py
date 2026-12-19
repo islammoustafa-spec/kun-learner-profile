@@ -78,10 +78,10 @@ def mix(bk,brows,sk,srows,gap=10,sg=22):
 def q35():
     save(scene(35,[mix('ci',[2],'sq',[5,4]),mix('st',[2,2],'mo',[5,5,2]),mix('ci',[3,3],'sq',[3])],fill=0.92),OUT+'ANA/q35.webp')
     sheet(tl([mix('st',[4,4,4],'mo',[4]),mix('st',[4,4,4],'mo',[5,5,2]),mix('st',[2,2],'mo',[4]),mix('ci',[3,3],'sq',[3])],'q35',fill=0.86),SP+'a35.png')
-def r3(*s): return row3(list(s),S=190,gap=18)
+def r3(*s): return row3(list(s),S=200,gap=12)
 def q36():
     a=r3(('sq','fill'),('tri','hollow'),('ci','stripe')); b=r3(('star','fill'),('hex','hollow'),('heart','stripe')); c=r3(('ci','stripe'),('sq','fill'),('tri','hollow'))
-    save(scene(36,[a,b,c],fill=0.9),OUT+'ANA/q36.webp')
+    save(scene(36,[a,b,c],fill=0.80),OUT+'ANA/q36.webp')
     sheet(tl([r3(('hex','hollow'),('heart','stripe'),('star','fill')),b,r3(('star','stripe'),('heart','fill'),('hex','hollow')),r3(('heart','stripe'),('star','fill'),('hex','hollow'))],'q36',fill=0.88),SP+'a36.png')
 def q37():
     d=lambda *r:dotsrows(list(r),100,16)
