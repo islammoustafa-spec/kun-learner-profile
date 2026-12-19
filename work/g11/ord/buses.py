@@ -34,7 +34,7 @@ def bus(name):
     # windows
     for i in range(5):
         x=70+i*128; win=grad((120*S,85*S),(140,205,245),(70,140,205)).convert('RGBA'); m=Image.new('L',win.size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,120*S-1,85*S-1),16*S,fill=255); big.paste(win,(x*S,92*S),m)
-        d.polygon([((x+14)*S,95*S),((x+44)*S,95*S),((x+22)*S,170*S),((x+0)*S,170*S)],fill=(255,255,255,70))
+        gl=Image.new('RGBA',big.size,(0,0,0,0)); ImageDraw.Draw(gl).polygon([((x+14)*S,95*S),((x+44)*S,95*S),((x+22)*S,170*S),((x+0)*S,170*S)],fill=(255,255,255,90)); big=Image.alpha_composite(big,gl); d=ImageDraw.Draw(big)
     # windscreen / door at front
     win=grad((90*S,150*S),(140,205,245),(60,125,195)).convert('RGBA'); m=Image.new('L',win.size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,90*S-1,150*S-1),22*S,fill=255); big.paste(win,(765*S,92*S),m)
     # door seam
