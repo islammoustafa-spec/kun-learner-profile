@@ -319,15 +319,6 @@ spec('140', erode=3, strip2=(990, 1018), strip=(1527, 1557), poly=[[(1025,696),(
      hull=[(1020, 700), (1100, 650), (1160, 640), (1280, 650), (1330, 670), (1440, 680), (1500, 720), (1500, 790), (1430, 830), (1250, 830), (1100, 830), (1020, 800)],
      ghost=[((1000, 625, 1520, 850), 'both')], z=1.46, dy=45)
 
-if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'all':
-    build_all()
-elif __name__ == '__main__':
-    names = sys.argv[1:] or ['131','132','133','134','135','137','139','140']
-    for n in names:
-        out, aff = compose(SPECS[n])
-        out.save(SC + 'n%s.jpg' % n, quality=90)
-        print(n, out.size)
-
 
 def build_all():
     for n in ['131', '132', '133', '134', '135', '137', '139', '140']:
@@ -354,3 +345,14 @@ def sWE2(im, aff):
     im.save('output/grade 11/WE/G11-PRT-WE.webp', 'WEBP', quality=90)
     im.save(SC + 'nWE.jpg', quality=90)
     print('WE', box)
+
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'all':
+    build_all()
+elif __name__ == '__main__':
+    names = sys.argv[1:] or ['131','132','133','134','135','137','139','140']
+    for n in names:
+        out, aff = compose(SPECS[n])
+        out.save(SC + 'n%s.jpg' % n, quality=90)
+        print(n, out.size)
+
