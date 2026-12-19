@@ -53,10 +53,10 @@ def q33():
     save(scene(33,[Q(),C(),o(sq4(300,TEAL,16))],fill=0.90),OUT+'ANA/q33.webp')
     sheet(tl([o(sq4(300,TEAL,16)),o(cube_slices(260)),o(cube8(130)),C()],'q33',fill=0.78),SP+'a33.png')
 def q34():
-    F=lambda r:o(f_flag(400,r)); K=lambda r:o(f_key(N_(520),400,r))
+    F=lambda r:o(f_flag(330,r)); K=lambda r:o(f_key(N_(520),400,r))
     save(scene(34,[F(0),K(90),F(135)],fill=0.90),OUT+'ANA/q34.webp')
     sheet(tl([K(315),K(225),K(90),F(135)],'q34',fill=0.80),SP+'a34.png')
-BG_,SM_=120,62
+BG_,SM_=112,60
 def mk(k,S):
     if k=='sq': return shp('sq',S,'#2F6FD6')
     if k=='ci': return shp('ci',S,'#1FA67A')
@@ -76,33 +76,33 @@ def mix(bk,brows,sk,srows,gap=10,sg=22):
         y+=SM_+gap
     return grp(items)
 def q35():
-    save(scene(35,[mix('ci',[2],'sq',[5,4]),mix('st',[2,2],'mo',[5,5,2]),mix('ci',[5,1],'sq',[3])],fill=0.92),OUT+'ANA/q35.webp')
-    sheet(tl([mix('st',[5,5,2],'mo',[4]),mix('st',[5,5,2],'mo',[5,5,2]),mix('st',[2,2],'mo',[4]),mix('ci',[5,1],'sq',[3])],'q35',fill=0.86),SP+'a35.png')
-def r3(*s): return row3(list(s),S=210,gap=24)
+    save(scene(35,[mix('ci',[2],'sq',[5,4]),mix('st',[2,2],'mo',[5,5,2]),mix('ci',[3,3],'sq',[3])],fill=0.92),OUT+'ANA/q35.webp')
+    sheet(tl([mix('st',[4,4,4],'mo',[4]),mix('st',[4,4,4],'mo',[5,5,2]),mix('st',[2,2],'mo',[4]),mix('ci',[3,3],'sq',[3])],'q35',fill=0.86),SP+'a35.png')
+def r3(*s): return row3(list(s),S=190,gap=18)
 def q36():
     a=r3(('sq','fill'),('tri','hollow'),('ci','stripe')); b=r3(('star','fill'),('hex','hollow'),('heart','stripe')); c=r3(('ci','stripe'),('sq','fill'),('tri','hollow'))
-    save(scene(36,[a,b,c],fill=0.92),OUT+'ANA/q36.webp')
+    save(scene(36,[a,b,c],fill=0.9),OUT+'ANA/q36.webp')
     sheet(tl([r3(('hex','hollow'),('heart','stripe'),('star','fill')),b,r3(('star','stripe'),('heart','fill'),('hex','hollow')),r3(('heart','stripe'),('star','fill'),('hex','hollow'))],'q36',fill=0.88),SP+'a36.png')
 def q37():
     d=lambda *r:dotsrows(list(r),100,16)
-    save(scene(37,[d(2),d(4),d(2,2)],fill=0.84),OUT+'ANA/q37.webp')
+    save(scene(37,[d(2),d(4),d(2,2)],fill=0.92),OUT+'ANA/q37.webp')
     sheet(tl([d(8),d(2,2),d(4,4,4,4),d(4,4)],'q37',fill=0.88),SP+'a37.png')
 def q38():
     sm=lambda k,rows,rot: dots8(shape8(k,170 if k=='pen' else 190,False,True,rot),rows)
     bg=lambda k,st,hl,rot,rows: dots8(shape8(k,300 if k=='pen' else 330,st,hl,rot),rows)
-    save(scene(38,[sm('pen',[3],0),sm('ar',[5],-90),bg('pen',1,0,180,[5,4])],fill=0.92),OUT+'ANA/q38.webp')
+    save(scene(38,[sm('pen',[3],0),sm('ar',[5],-90),bg('pen',1,0,180,[5,4])],fill=0.84),OUT+'ANA/q38.webp')
     sheet(tl([bg('ar',1,0,90,[5,5]),bg('ar',1,0,90,[5,5,5]),bg('ar',1,0,-90,[5,5,5]),bg('ar',0,1,90,[5,5,5])],'q38',fill=0.88),SP+'a38.png')
 R39=300
 def q39():
     P=lambda k,p: one(pattern6(k,p,R39),bm(pattern6(k,p,R39)))
-    save(scene(39,[P('snow','wedge'),P('win','wedge'),P('snow','full')],fill=0.86,indep=True),OUT+'ANA/q39.webp')
+    save(scene(39,[P('snow','wedge'),P('win','wedge'),P('snow','full')],fill=0.76,indep=True),OUT+'ANA/q39.webp')
     sheet(tl([P('win','full'),P('win','half'),P('snow','full'),P('win','wedge')],'q39',fill=0.88),SP+'a39.png')
 def q40():
-    save(scene(40,[o(cell_ci(400,1)),o(cell_sq(400,1)),o(cell_ci(400,4))],fill=0.90),OUT+'ANA/q40.webp')
+    save(scene(40,[o(cell_ci(400,1)),o(cell_sq(400,1)),o(cell_ci(400,4))],fill=0.86),OUT+'ANA/q40.webp')
     sheet(tl([o(cell_sq(400,1)),o(cell_ci(400,4)),o(cell_sq(400,2)),o(cell_sq(400,4))],'q40',fill=0.80),SP+'a40.png')
 def qWE():
     g=[o(map_icon('rect',440,330)),o(map_icon('round',400,400)),o(map_icon('rect',440,330,True,20))]
     we=o(map_icon('round',400,400,True,20))
-    save(scene(41,g,fill=0.86,we=we),OUT+'WE/G11-ANA-WE.webp')
+    save(scene(41,g,fill=0.80,we=we),OUT+'WE/G11-ANA-WE.webp')
 if __name__=='__main__' and sys.argv[1]!='ov':
     for a in sys.argv[1:]: globals()['q'+a]()

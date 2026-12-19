@@ -99,21 +99,21 @@ def box_layer(N,x,y,w,h,dx,dy,col=TEAL):
         f.poly([(x,y),(x+dx,y-dy),(x+w+dx,y-dy),(x+w,y)],hx(top))
         f.poly([(x,y),(x+w,y),(x+w,y+h),(x,y+h)],col)
     return lay(N,fn,0.025)
-def cube1(S=300,dep=0.22):
+def cube1(S=300,dep=0.28):
     d=S*dep; N=N_(S+d+60); return comp([box_layer(N,-S/2-d/2,-S/2+d/2,S,S,d,d)],N)
-def cube_slices(S=300,n=4,dep=0.22,gap=22):
+def cube_slices(S=300,n=4,dep=0.28,gap=22):
     d=S*dep; w=S/n; N=N_(S+d+gap*n+60); L=[]
     tot=S+gap*(n-1)
     for i in range(n):
         x=-tot/2-d/2+i*(w+gap); L.append(box_layer(N,x,-S/2+d/2,w,S,d,d))
     return comp(L,N)
-def cube8(s=150,dep=0.22,g=40,kx=0.85):
-    d=s*dep; step=s+g; N=N_(2*step+d+step*kx+80); L=[]
-    ox=-(step+s+step*kx+d)/2; oy=(step+s+step*kx*0.9)/2-s-d*0
+def cube8(s=150,dep=0.28,g=18,kx=None):
+    d=s*dep; step=s+g; off=dep*step; N=N_(2*step+d+off+80); L=[]
+    tot=step+s
     for k in (1,0):
         for j in (0,1):
             for i in (0,1):
-                x=ox+i*step+k*step*kx; y=-(step+s)/2+j*step-k*step*kx*0.8+ (step*kx*0.8)/2
+                x=-tot/2-off/2+i*step+k*off; y=-tot/2+off/2+j*step-k*off
                 L.append(box_layer(N,x,y,s,s,d,d))
     return comp(L,N)
 # ================= 004 flag/key (items.py)
@@ -164,7 +164,7 @@ def shape8(kind,S,striped=False,hollow=False,rot=0):
 def dots8(shape,rows,dd=50,gap=12,sgap=34):
     return with_dots(shape,rows,dd=dd,gap=gap,sgap=sgap)
 # ================= APP1 solar cells
-SILV='#CBD3E0'; BLUE='#2B4FA8'
+SILV='#AFBCD2'; BLUE='#2B4FA8'
 def cell(polys,gap,S):
     N=N_(S+gap*3+80)
     f=Flat(N)
