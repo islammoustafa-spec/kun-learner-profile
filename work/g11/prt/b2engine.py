@@ -42,18 +42,18 @@ def compose(sp, wedict=None):
     from b2seg import objmask
     from scipy import ndimage as ndi
     grect, gmode = sp['ghost'][0]
-    mm, bgfull = objmask(base0, [int(v) for v in grect], gmode, sp.get('thr', 22), cthr=sp.get('cthr', .035), ret_bg=True)
-    hm = Image.new('L', base0.size, 0)
-    polys_ = hull if isinstance(hull[0][0], (tuple, list)) else [hull]
-    for pl_ in polys_: ImageDraw.Draw(hm).polygon(pl_, fill=255)
-    hm = np.asarray(hm.filter(ImageFilter.MaxFilter(2 * sp.get('hpad', 7) + 1))) > 0
-    core = objmask(base0, [int(v) for v in grect], gmode, sp.get('thr2', 55), cthr=sp.get('cthr', .035))
-    from b2seg import hullmask
-    core = core & hm
-    core = ndi.binary_opening(core, structure=np.ones((9, 9)))
-    mm = mm & hullmask(core, 3) & hm
-    mm = ndi.binary_opening(mm, structure=np.ones((9, 9)))
-    mm = ndi.binary_dilation(mm, structure=np.ones((5, 5)))
+    _, bgfull = objmask(base0, [int(v) for v in grect], gmode, 55, ret_bg=True)
+    pmk = Image.new('L', base0.size, 0)
+    for pl_ in sp['poly']: ImageDraw.Draw(pmk).polygon(pl_, fill=255)
+    mm = np.asarray(pmk) > 0
+    if 'sat' in sp:
+        hsv = np.asarray(base0.convert('HSV')).astype(float)
+        sm = ndi.binary_closing(hsv[..., 1] / 255 > sp['sat'], structure=np.ones((7, 7)))
+        sm = ndi.binary_fill_holes(sm)
+        mm = mm & sm
+        mm = ndi.binary_opening(mm, structure=np.ones((5, 5)))
+    if sp.get('erode', 1): mm = ndi.binary_erosion(mm, structure=np.ones((3, 3)), iterations=sp.get('erode', 1))
+    mm = ndi.binary_dilation(mm, structure=np.ones((3, 3)), iterations=1)
     # remove the old objects (+ their shadows) from the room before zooming
     a0 = np.asarray(base0).astype(float)
     dark = (bgfull.sum(axis=2) - a0.sum(axis=2)) > sp.get('shthr', .10) * bgfull.sum(axis=2)
@@ -61,11 +61,31 @@ def compose(sp, wedict=None):
     grx0, gry0, grx1, gry1 = [int(v) for v in grect]
     box_ = np.zeros(mm.shape, bool); box_[max(gry0, sp.get('fy', 760)):gry1, grx0:grx1] = True
     sh_ = ndi.binary_opening(dark & near & box_, structure=np.ones((3, 3)))
-    gm = ndi.binary_dilation(mm, structure=np.ones((3, 3)), iterations=6) | ndi.binary_dilation(sh_, structure=np.ones((3, 3)), iterations=4)
+    gm = ndi.binary_dilation(mm, structure=np.ones((3, 3)), iterations=sp.get('gdil', 32)) | ndi.binary_dilation(sh_, structure=np.ones((3, 3)), iterations=4)
     from b2seg import rowreflect
     gbin = gm
-    refl = bgfull + np.random.RandomState(3).normal(0, 1.4, bgfull.shape)
-    refl = ndi.uniform_filter(refl, size=(1, 3, 1)) if False else refl
+    sx0, sx1 = sp['strip']
+    rowR = ndi.uniform_filter1d(a0[:, sx0:sx1].mean(axis=1), 5, axis=0)
+    if 'strip2' in sp:
+        lx0, lx1 = sp['strip2']
+        rowL = ndi.uniform_filter1d(a0[:, lx0:lx1].mean(axis=1), 5, axis=0)
+        xc = (lx0 + lx1) / 2; xr = (sx0 + sx1) / 2
+        t = np.clip((np.arange(a0.shape[1]) - xc) / (xr - xc), 0, 1)[None, :, None]
+        refl = rowL[:, None, :] * (1 - t) + rowR[:, None, :] * t
+        if 'splity' in sp:
+            yy = np.arange(a0.shape[0]) < sp['splity']
+            src_ = rowL if sp.get('hi', 'L') == 'L' else rowR
+            refl[yy] = np.repeat(src_[yy][:, None, :], a0.shape[1], 1)
+    else:
+        refl = np.repeat(rowR[:, None, :], a0.shape[1], 1)
+    hole_ = ndi.binary_dilation(gbin, structure=np.ones((3, 3)), iterations=2)
+    ring = ndi.binary_dilation(hole_, structure=np.ones((3, 3)), iterations=18) & ~ndi.binary_dilation(hole_, structure=np.ones((3, 3)), iterations=6)
+    rf = ring.astype(float); sgc = sp.get('csig', 34)
+    den = ndi.gaussian_filter(rf, sgc)
+    corr = np.stack([ndi.gaussian_filter((a0[..., c] - refl[..., c]) * rf, sgc) for c in range(3)], -1) / (den[..., None] + 1e-6)
+    wgt = np.clip(den * 25, 0, 1)[..., None]
+    refl = refl + corr * wgt * sp.get('corrw', 1.0)
+    refl = refl + np.random.RandomState(3).normal(0, 1.3, refl.shape)
     gm = Image.fromarray((gbin * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4))
     room_clean = Image.composite(Image.fromarray(np.clip(refl, 0, 255).astype(np.uint8)), base0, gm)
     ys, xs = np.where(mm)
@@ -77,6 +97,7 @@ def compose(sp, wedict=None):
     pimg = pimg.resize((pw, ph), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 50, 2))
     pm = pm.resize((pw, ph), Image.LANCZOS)
     # canvas
+    room_clean.save(SC + 'rc%s.png' % sp['name'])
     canvas = room_clean.resize((int(W * z), int(H * z)), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.5, 40, 2))
     m = int(sp.get('margin', .05) * W)
     right = sp.get('table_right', False)

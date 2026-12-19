@@ -70,17 +70,56 @@ def ans_items(q,cell=250):
         if best is None or sc<best[0]: best=(sc,its)
         if sc<=N//3 and sd>q*7+15: break
     return best[1],(W,H)
+def pack(sprs,avail,kmax=None,seed=0,full=False):
+    """sprs: list of dict(g,sp). grid pack to fill avail x avail. returns items(x,y,sp scaled), k"""
+    N=len(sprs); mw=max(s['sp'].width for s in sprs)*1.05; mh=max(s['sp'].height for s in sprs)*1.05
+    best=None
+    for c in range(1,7):
+        for r in range(1,7):
+            if c*r<N or c*r>N+max(2,N//3): continue
+            k=min(avail/(c*mw),avail/(r*mh))
+            if best is None or k>best[0]*1.0001: best=(k,c,r)
+    k,c,r=best
+    if kmax: k=min(k,kmax)
+    cw,ch=mw*k,mh*k; rng=random.Random(seed); bs=None
+    for t in range(400 if full else 60):
+        cells=[(i,j) for i in range(c) for j in range(r)]; rng.shuffle(cells); cells=cells[:N]; order=list(range(N)); rng.shuffle(order)
+        sc=0
+        for a in range(N):
+            for b in range(a+1,N):
+                if sprs[order[a]]['g']==sprs[order[b]]['g'] and abs(cells[a][0]-cells[b][0])+abs(cells[a][1]-cells[b][1])==1: sc+=1
+        if bs is None or sc<bs[0]: bs=(sc,cells,order)
+        if sc==0: break
+    _,cells,order=bs; its=[]
+    for (i,j),o in zip(cells,order):
+        sp=sprs[o]['sp']; sp=sp.resize((max(1,int(sp.width*k)),max(1,int(sp.height*k))),Image.LANCZOS)
+        its.append(dict(g=sprs[o]['g'],sp=sp,x=(i+.5)*cw+rng.uniform(-.03,.03)*cw,y=(j+.5)*ch+rng.uniform(-.03,.03)*ch))
+    xs=[(it['x']-it['sp'].width/2,it['x']+it['sp'].width/2) for it in its]; ys=[(it['y']-it['sp'].height/2,it['y']+it['sp'].height/2) for it in its]
+    ox=512-(min(a for a,b in xs)+max(b for a,b in xs))/2; oy=512-(min(a for a,b in ys)+max(b for a,b in ys))/2
+    for it in its: it['x']+=ox; it['y']+=oy
+    return its,k
+def base_sprites(q,seed):
+    spec,_=SPEC[q]; rng=random.Random(seed); out=[]
+    for types,cnt,sc,g in spec:
+        for n in range(cnt): out.append(dict(g=g,sp=sprite(types[n%len(types)],n,400*min(sc,1.0),rng)))
+    return out
 def answers_for(q):
-    items,size=ans_items(q); size=(size[0]+400,size[1]+400); its=compact(items,size,1.0)
-    al=np.asarray(render(its,size).split()[3])>20; gl=hull_line(al,44,16); bb=gl.split()[3].getbbox()
-    k=min(TARGET/max(bb[2]-bb[0],bb[3]-bb[1]),1.6); print(q,'k',round(k,3),bb)
+    base=base_sprites(q,q*13); N=len(base)
+    _,kfull=pack(base,880,seed=q,full=True)
     for part in KEY[q].split('|'):
         L,v=part.split()
         if v=='same': t=balance_tile()
         elif v=='q': t=qmark_tile()
         else:
-            gs,_,line=v.partition(':'); sel=its if gs=='all' else [i for i in its if str(i['g']) in gs.split(',')]
-            t=tile_of(sel,its,size,k,line or None)
+            gs,_,line=v.partition(':'); sel=base if gs=='all' else [b for b in base if str(b['g']) in gs.split(',')]
+            av=880 if line else 900
+            its,k=pack(sel,av,kmax=kfull*1.7,seed=q*3+len(L),full=(gs=='all'))
+            lay=render_with_shadow(its,(1024,1024))
+            if line:
+                al=np.asarray(render(its,(1024,1024)).split()[3])>20
+                lay.alpha_composite(hull_line(al,26,12) if line=='gold' else thin_line(al,24,6))
+            t=Image.new('RGB',(1024,1024),(242,242,242)); t.paste(lay,(0,0),lay)
+            sz=[min(i['sp'].size) for i in its]; print(q,L,'N',len(its),'k',round(k,2),'minobj',min(max(i['sp'].size) for i in its))
         t.save(OD+f'q{q}-{L.lower()}.webp','WEBP',quality=92)
 if __name__=='__main__':
     what=sys.argv[1]

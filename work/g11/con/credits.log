@@ -9,3 +9,6 @@ REDO v2 (user: set was ugly)
 grid P jug/cup/bottle/bowl 50 Syqh7KiUb8
 grid Q jars+wax 50 ksvejjo16B
 grid R beakers clay 50 SyqhJP0Ub8
+grid R2 beakers low/high water (R1 levels too similar; R1 unused) 50 iGg5Gz43uK
+remove_background P,Q,R2 9 (Lwu8U10swO ksvesxd16B 1ladlT0r4r)
+TOTAL v2: 4 generations x50 = 200 + 3 remove_background x3 = 9 -> 209 credits (R1 grid wasted 50). Code: kit.py v2.py a2.py we2.py
