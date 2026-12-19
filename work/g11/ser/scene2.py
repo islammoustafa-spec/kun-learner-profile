@@ -130,7 +130,7 @@ def tiles2(q):
     sp=SPEC[q]
     if q==6:
         import scene as _s
-        _s.G=lambda q_,p,s_=1.0: _s.bar_img(p,170*s_,24*s_,2*s_)
+        _s.G=lambda q_,p,s_=1.0: _s.bar_img(p,360*s_,24*s_,2*s_)
         globals()['G']=_s.G
     gs=[G(q,p,1.0) for p in sp['a']]
     s=TILE/max(max(g.width,g.height) for g in gs)

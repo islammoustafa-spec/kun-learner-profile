@@ -14,30 +14,32 @@ def _shade_mask(m,c1,c2,lx=-0.35,ly=-0.5,vig=0.0):
 def sandbag_icon(w=300,h=190):
     S=3; W,H=w*S,h*S
     yy,xx=np.mgrid[0:H,0:W].astype(float)
-    u=(xx-W/2)/(W/2*0.97); v=(yy-H*0.53)/(H/2*0.93)
-    m=((np.abs(u)**2.8+np.abs(v)**2.2)<=1).astype(float)
-    # pinched ends: slightly narrower toward ends vertically
+    # body: squarish bag, bulging
+    u=(xx-W/2)/(W/2*0.97); v=(yy-H*0.62)/(H*0.37)
+    body=((np.abs(u)**3.2+np.abs(v)**3.0)<=1)
+    # neck: gathered top, flaring out into a frill
+    ny=(yy-H*0.04)/(H*0.30); nx=(xx-W/2)/(W*0.13)
+    neck=(ny>=0)&(ny<=1)&(np.abs(nx)<=1.0+0.9*(1-ny)**3+0.1*ny)
+    m=(body|neck).astype(float)
     mask=Image.fromarray((m*255).astype('uint8'),'L').filter(ImageFilter.GaussianBlur(S*1.2))
-    d=np.clip(1.0-(u**2*0.35+(v+0.35)**2*0.8),0.0,1.0)
-    base=np.array([208,176,120])
-    sh=(0.72+0.42*d)[...,None]
-    rng=np.random.RandomState(3); noise=rng.randn(H,W)*0.0
+    d=np.clip(1.0-(u**2*0.35+(v+0.45)**2*0.7),0.0,1.0)
+    base=np.array([214,182,124]); sh=(0.70+0.45*d)[...,None]
     col=np.clip(base*sh,0,255)
-    # burlap weave
-    wv=((np.sin(xx/(S*1.7))*np.sin(yy/(S*1.7)))*7)[...,None]
-    col=np.clip(col+wv,0,255)
+    wv=((np.sin(xx/(S*1.6))*np.sin(yy/(S*1.6)))*6)[...,None]; col=np.clip(col+wv,0,255)
     a=np.concatenate([col,np.full((H,W,1),255.)],-1)
     im=Image.fromarray(a.astype('uint8'),'RGBA'); im.putalpha(mask)
     dr=ImageDraw.Draw(im)
-    # seam
-    dr.line([(W*0.10,H*0.40),(W*0.9,H*0.40)],fill=(140,105,60,200),width=S*3)
-    # folds
-    for x0,ww in ((0.30,0.02),(0.55,0.02),(0.72,0.015)):
-        dr.line([(W*x0,H*0.52),(W*(x0+0.03),H*0.88)],fill=(150,110,60,110),width=S*3)
-    # dark rim for outline
+    # rope tie around the neck
+    ty=int(H*0.30)
+    for k in range(3):
+        dr.arc((W*0.30,ty-H*0.03+k*S*5,W*0.70,ty+H*0.07+k*S*5),0,180,fill=(120,80,40,255),width=S*4)
+    dr.ellipse((W*0.47,ty+H*0.02,W*0.53,ty+H*0.12),fill=(120,80,40,255))
+    # seams and wrinkles on the body
+    dr.line([(W*0.12,H*0.62),(W*0.88,H*0.62)],fill=(150,112,64,160),width=S*2)
+    for x0 in (0.25,0.5,0.75):
+        dr.line([(W*x0,H*0.40),(W*(x0+0.02),H*0.55)],fill=(150,110,60,110),width=S*2)
     ol=mask.filter(ImageFilter.MaxFilter(S*2+1)); edge=ImageChops.subtract(ol,mask)
     ed=Image.new('RGBA',(W,H),(110,78,40,255)); ed.putalpha(edge.point(lambda v:min(255,v*2)))
-    # composite edge under
     out=Image.new('RGBA',(W,H),(0,0,0,0)); out.alpha_composite(ed); out.alpha_composite(im)
     return out.resize((w,h),Image.LANCZOS)
 
