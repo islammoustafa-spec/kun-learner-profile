@@ -3,3 +3,19 @@ grid2 lamp/globe/shelf/oilcan fHpzHHsCDY 50
 grid3 monitor views+oilcan back tC0REHbmZJ 50
 grid4 pitcher+rover views 79KfNmcJAL 50
 rembg grid1-4 4x3=12
+scene371 ksvewBL16B 40
+scene372 u5XWxVCQLD 40
+scene373 mETZkmnhJQ 40
+scene374 EbdYlFCuuO 40
+scene375 mETZ1C0hJQ 40
+scene376 JNkCnh6Oq4 40
+scene380 u5XWgf1QLD 40
+scene377 ovY65uZ829 40
+reroll373 and reroll375 (camera on ground beside short end) 40+40 (ids in next lines)
+reroll373 EbdYgWAuuO 40
+reroll375 WD9ghwlcXe 40
+scene378 cpNSaFK0eP 40
+scene379 1ladNGNr4r 40
+reroll372 gOHmAqWSXO 40
+reroll374 rgfX6uMxtc 40
+TOTAL 772 (4 grids 200, rembg 12, 14 scenes 560)
