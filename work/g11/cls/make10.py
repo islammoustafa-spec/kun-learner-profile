@@ -55,10 +55,10 @@ def tile_of(sel,its,size,k,line):
     lay=lay.resize((max(1,int(lay.width*k)),max(1,int(lay.height*k))),Image.LANCZOS)
     assert max(lay.size)<=960,lay.size
     c=Image.new('RGB',(1024,1024),(242,242,242)); c.paste(lay,((1024-lay.width)//2,(1024-lay.height)//2),lay); return c
-ANSG={261:(4,3),262:(4,3),263:(3,3),264:(3,3),265:(4,3),266:(4,3),267:(5,3),268:(3,3),269:(4,3),270:(3,2)}
+ANSG={261:(4,3),262:(4,3),263:(3,3),264:(3,3),265:(4,3),266:(4,3),267:(5,3),268:(3,3),269:(3,4),270:(3,2)}
 def ans_items(q,cell=250):
     import lib10; lib10.JIT=.035
-    spec,_=SPEC[q]; N=sum(s[1] for s in spec); c,r=ANSG[q]; W,H=c*cell,r*cell; best=None
+    spec,_=SPEC[q]; spec=[(a,b,min(c_,1.0),d) for a,b,c_,d in spec]; N=sum(s[1] for s in spec); c,r=ANSG[q]; W,H=c*cell,r*cell; best=None
     for sd in range(q*7,q*7+300):
         its=make(spec,W,H,sd,cell*ASF,(c,r))
         bs=[(i['x']-i['sp'].width*.43,i['y']-i['sp'].height*.43,i['x']+i['sp'].width*.43,i['y']+i['sp'].height*.43) for i in its]

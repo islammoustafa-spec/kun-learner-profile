@@ -174,10 +174,15 @@ def compose(sp, wedict=None):
     canvas.alpha_composite(layer); canvas = canvas.convert('RGB')
     aff = dict(zc=zc, ox=dest_x - cx0 - (0), oy=dest_y - cy0, pb=pb, cx0=cx0, cy0=cy0, z=z)
     # tray fills (canvas coords)
+    fm = sp.get('fills_move', False)
+    lib2.ZM = zc if fm else z
     for (poly, mk, spc, bc, sd) in sp['fills']:
         if sp.get('flip'): poly = fxp(poly)
-        poly = [(x * z, y * z) for x, y in poly]
-        canvas = fill_region(canvas, poly, mk, (spc[0] * z, spc[1] * z), bc, seed=sd)
+        if fm:
+            poly = [((x - pb[0]) * zc + dest_x, (y - pb[1]) * zc + dest_y) for x, y in poly]; kk = zc
+        else:
+            poly = [(x * z, y * z) for x, y in poly]; kk = z
+        canvas = fill_region(canvas, poly, mk, (spc[0] * kk, spc[1] * kk), bc, seed=sd)
     out = canvas.crop((cx0, cy0, cx0 + W, cy0 + H))
     # report
     tw = (tb[2] - tb[0]) * z; cw = (hb[2] - hb[0]) * zc
@@ -232,11 +237,11 @@ spec('135', fy=770, hpad=25, room=135, flip=True,
 
 b1 = [(202, 516), (235, 498), (270, 488), (310, 488), (350, 497), (395, 507), (430, 516), (359, 593), (109, 593)]
 b2 = [(465, 519), (495, 508), (530, 502), (560, 494), (600, 498), (650, 508), (693, 519), (656, 593), (406, 593)]
-spec('136', fy=760, hpad=25, room=131,
+spec('136', fy=760, hpad=10, room=131, fills_move=True, mover='table',
      fills=[(b1, marble(10), (11, 8), (70, 55, 50), 9), (b2, marble(19), (19, 13), (70, 55, 50), 11)],
-     tb=(45, 455, 740, 865),
-     hull=[R(895,550,1170,780),R(1015,585,1315,890),R(1305,575,1635,895),R(1200,400,1500,595)],
-     ghost=[((880, 380, 1658, 905), 'both')], z=1.19, dy=45)
+     tb=(895, 400, 1640, 895), table_right=True,
+     hull=[R(40, 430, 745, 870)],
+     ghost=[((30, 420, 765, 890), 'both')], z=1.19, dy=0)
 
 spec('137', fy=800, hpad=25, room=132, patch_up=[(200, 600, 470, 610), (480, 600, 715, 610)],
      fills=[([(256, 610), (454, 610), (446, 647), (196, 647)], tile(4, 30), (24, 17), (120, 90, 60), 12),
@@ -246,14 +251,14 @@ spec('137', fy=800, hpad=25, room=132, patch_up=[(200, 600, 470, 610), (480, 600
      hull=[(915, 690), (1000, 650), (1130, 640), (1240, 640), (1330, 655), (1450, 650), (1525, 700), (1525, 840), (1450, 870), (1200, 890), (1050, 890), (915, 840)],
      ghost=[((900, 630, 1560, 905), 'both')], z=1.36, dy=45)
 
-spec('138', fy=740, hpad=25, room=131, flip=True,
+spec('138', fy=740, hpad=10, room=131, flip=True, fills_move=True, mover='table',
      fills=[([(202, 516), (235, 498), (265, 490), (265, 593), (109, 593)], nail(24, 3), (13, 9), (60, 50, 45), 41),
             ([(265, 490), (310, 488), (350, 497), (395, 507), (430, 516), (359, 593), (265, 593)], nail(38, 4), (19, 12), (60, 50, 45), 42),
             (b2, nail(56, 5), (28, 15), (60, 50, 45), 43)],
      win=((464, 125, 1210, 502), 4, 'g10prt_133.png', (775, 128, 1258, 375), ()),
-     tb=(930, 470, 1560, 860), table_right=True,
-     hull=[R(40,620,370,895),R(355,585,660,885),R(495,550,780,780),R(140,375,470,585)],
-     ghost=[((30, 370, 840, 905), 'both')], z=1.26, dy=45)
+     tb=(45, 380, 775, 895),
+     hull=[R(915, 455, 1570, 870)],
+     ghost=[((905, 450, 1580, 880), 'both')], z=1.26, dy=0)
 
 bx = [[(270, 545), (370, 540), (405, 560), (410, 582), (285, 586), (272, 560)],
       [(410, 560), (440, 553), (510, 553), (538, 566), (539, 580), (445, 584)],

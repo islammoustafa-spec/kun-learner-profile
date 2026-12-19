@@ -5,10 +5,10 @@ bg,quad=zoom_bg(RAW+'bwe.png',999); inner=inset_quad(quad,0.04)
 p=[np.array(x) for x in inner]; w_=(np.linalg.norm(p[1]-p[0])+np.linalg.norm(p[2]-p[3]))/2; h_=(np.linalg.norm(p[3]-p[0])+np.linalg.norm(p[2]-p[1]))/2
 W_=int(w_); H_=int(h_); rng=random.Random(11); S=190
 items=[]
-for k,(x,y,r) in enumerate([(.17,.28,-20),(.37,.30,15),(.20,.70,10),(.40,.72,-25),(.58,.50,5)]):
-    items.append(dict(g=0,t='pigeon',sp=sprite('pigeon',0,S*0.95,rng,rot=r),x=x*W_,y=y*H_))
-for k,(x,y,r) in enumerate([(.80,.30,5),(.80,.70,-6)]):
-    items.append(dict(g=1,t='parrot',sp=sprite('parrot',0,S*1.05,rng,rot=r),x=x*W_,y=y*H_))
+for k,(x,y,r) in enumerate([(.17,.28,-8),(.37,.28,6),(.17,.72,5),(.37,.72,-6)]):
+    items.append(dict(g=0,t='cow',sp=sprite('cow',0,S*0.95,rng,rot=r),x=x*W_,y=y*H_))
+for k,(x,y,r) in enumerate([(.62,.50,4),(.82,.28,5),(.82,.72,-4)]):
+    items.append(dict(g=1,t='horse',sp=sprite('horse',0,S*1.05,rng,rot=r),x=x*W_,y=y*H_))
 lay=render_with_shadow(items,(W_,H_))
 al=np.asarray(render(items,(W_,H_)).split()[3])>20
 lay.alpha_composite(hull_line(al,50,16))
@@ -19,4 +19,4 @@ poly=Image.new('L',bg.size,0); ImageDraw.Draw(poly).polygon([tuple(q) for q in [
 d=ndi.distance_transform_edt(np.asarray(poly)==0)
 glow=np.exp(-(d/22.0)**2)*0.75*(np.asarray(poly)==0); ring=np.clip(7-d+0.5,0,1)*(np.asarray(poly)==0)
 g=Image.new('RGBA',bg.size,GOLD+(0,)); g.putalpha(Image.fromarray((np.clip(glow+ring,0,1)*255).astype('uint8'))); out.alpha_composite(g)
-out.convert('RGB').save(OUT+'WE/G10-CLS-WE.webp','WEBP',quality=90)
+out.convert('RGB').save(OUT+'WE/G11-CLS-WE.webp','WEBP',quality=90)

@@ -112,10 +112,15 @@ def compose(sp, wedict=None):
     canvas.alpha_composite(layer); canvas = canvas.convert('RGB')
     aff = dict(zc=zc, ox=dest_x - cx0 - (0), oy=dest_y - cy0, pb=pb, cx0=cx0, cy0=cy0, z=z)
     # tray fills (canvas coords)
+    fm = sp.get('fills_move', False)
+    lib2.ZM = zc if fm else z
     for (poly, mk, spc, bc, sd) in sp['fills']:
         if sp.get('flip'): poly = fxp(poly)
-        poly = [(x * z, y * z) for x, y in poly]
-        canvas = fill_region(canvas, poly, mk, (spc[0] * z, spc[1] * z), bc, seed=sd)
+        if fm:
+            poly = [((x - pb[0]) * zc + dest_x, (y - pb[1]) * zc + dest_y) for x, y in poly]; kk = zc
+        else:
+            poly = [(x * z, y * z) for x, y in poly]; kk = z
+        canvas = fill_region(canvas, poly, mk, (spc[0] * kk, spc[1] * kk), bc, seed=sd)
     out = canvas.crop((cx0, cy0, cx0 + W, cy0 + H))
     # report
     tw = (tb[2] - tb[0]) * z; cw = (hb[2] - hb[0]) * zc
