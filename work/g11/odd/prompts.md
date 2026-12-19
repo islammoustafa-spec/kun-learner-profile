@@ -1,0 +1,1 @@
+Backgrounds: reused g9odd_q27 (polar), g10odd_q21/q22/q25/q26/q27 (card faces repainted in code), g10odd_blank23/24/28/29. Answer grids: seedream-5-5 2x2, refs 6Ase1VHiJO+6ALJwY4iJO, then images_remove_background; steam cloud cut in code (work/g11/odd/cloud.py). Everything else in code (build.py, lib11.py, cards.py, we.py).

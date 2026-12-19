@@ -1,6 +1,6 @@
 import sys, os
 from items import *
-OUT='/home/user/kun-learner-profile/output/grade 10/'
+OUT='/home/user/kun-learner-profile/output/grade 11/'
 RAW='/home/user/kun-learner-profile/work/raw/'
 
 os.makedirs(OUT+'ANA',exist_ok=True); os.makedirs(OUT+'WE',exist_ok=True)
