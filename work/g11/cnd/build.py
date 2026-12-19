@@ -32,19 +32,29 @@ def dashed_box(w,h,r=None,sw=7):
         for p in (sub[0],sub[-1]): d.ellipse((p[0]-sw/2,p[1]-sw/2,p[0]+sw/2,p[1]+sw/2),fill=255)
         pos+=dash+gap
     im=im.resize((w,h),Image.LANCZOS)
-    out=Image.new('RGBA',(w,h),(245,245,245,0)); out.putalpha(im); return out
+    out=Image.new('RGBA',(w,h),(60,50,106,0)); out.putalpha(im); return out
 def repaint(bg,rc,keep_arrow_card=None):
     a=np.asarray(bg.convert('RGB')).astype(float)
     x0,y0,x1,y1=rc
+    x0-=5;y0-=5;x1+=5;y1+=5
     # sample navy colour at card side margin
     col=np.median(a[y0+250:y1-150,x0+12:x0+26].reshape(-1,3),axis=0)
     colt=np.median(a[y0+25:y0+40,x0+60:x1-60].reshape(-1,3),axis=0) if False else col
     v=np.linspace(0,1,y1-y0)[:,None,None]
-    fill=np.clip(col*(1.08-0.14*v),0,255)*np.ones((1,x1-x0,1))
+    top=np.array([252,246,230.]); bot=np.array([241,230,206.])
+    fill=(top*(1-v)+bot*v)*np.ones((1,x1-x0,1))
     m=Image.new('L',(x1-x0,y1-y0),0); r=int((x1-x0)*0.11); ImageDraw.Draw(m).rounded_rectangle((3,3,x1-x0-4,y1-y0-4),radius=r,fill=255)
     m=m.filter(ImageFilter.GaussianBlur(1))
     tile=Image.fromarray(fill.astype('uint8'),'RGB')
     bg.paste(tile,(x0,y0),m)
+    # remove navy remnants around the card edge
+    P=16; ax0,ay0,ax1,ay1=max(0,x0-P),max(0,y0-P),min(a.shape[1],x1+P),min(a.shape[0],y1+P)
+    sub=a[ay0:ay1,ax0:ax1]; nv=(sub.max(2)<85)&(sub[...,2]>=sub[...,0]+12)
+    nv=ndi.binary_dilation(nv,iterations=2)
+    ys,xs=np.mgrid[ay0:ay1,ax0:ax1]; vv=np.clip((ys-y0)/max(1,(y1-y0)),0,1)[...,None]
+    cream=np.array([252,246,230.])*(1-vv)+np.array([241,230,206.])*vv
+    alpha=Image.fromarray((nv*255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.2))
+    bg.paste(Image.fromarray(cream.astype('uint8'),'RGB'),(ax0,ay0),alpha)
 def content_card(bg,rc,top,arrow_dir,bottom,first=False):
     x0,y0,x1,y1=rc; W=x1-x0; H=y1-y0; cx=(x0+x1)//2
     cv=bg  # RGBA
@@ -52,7 +62,7 @@ def content_card(bg,rc,top,arrow_dir,bottom,first=False):
         o=lib.fit(o,int(maxw),int(maxh)); lib.shadow_paste(cv,o,cx,y0+H*cyfrac,blur=9,op=110,dy=8)
     mw=W*0.86; mh=H*0.30
     if top is not None: place(top,0.255,mw,mh)
-    ah=int(H*0.125); ar=lib.arrow(ah,arrow_dir); lib.shadow_paste(cv,ar,cx,y0+H*0.52,blur=5,op=90,dy=4)
+    ah=int(H*0.125); ar=lib.arrow(ah,arrow_dir,col=(60,50,106)); lib.shadow_paste(cv,ar,cx,y0+H*0.52,blur=4,op=60,dy=3)
     if bottom=='box':
         bw=int(min(W*0.64,H*0.27)); bh=int(bw*1.0)
         b=dashed_box(bw,bh); cv.alpha_composite(b,(cx-bw//2,int(y0+H*0.765-bh/2)))
@@ -65,9 +75,11 @@ def keep_arrow(orig,new,rc):
     yel=ndi.binary_opening(yel,iterations=2)
     l,n=ndi.label(yel)
     if n==0: return
-    sizes=ndi.sum(yel,l,range(1,n+1)); k=np.argmax(sizes)+1; m=ndi.binary_dilation(l==k,iterations=16)
-    al=Image.fromarray((m*255).astype('uint8')).filter(ImageFilter.GaussianBlur(7))
+    sizes=ndi.sum(yel,l,range(1,n+1)); k=np.argmax(sizes)+1; m=ndi.binary_dilation(l==k,iterations=7)
+    al=Image.fromarray((m*255).astype('uint8')).filter(ImageFilter.GaussianBlur(4))
     patch=orig.convert('RGBA').crop((max(0,x0-60),max(0,y0-90),max(0,x0-60)+sub.shape[1],max(0,y0-90)+sub.shape[0]))
+    pa=np.asarray(patch).copy(); nvp=(pa[...,:3].max(2)<95)&(pa[...,2]>=pa[...,0]+8)
+    nvp=ndi.binary_dilation(nvp,iterations=2); pa[nvp,:3]=(250,243,225); patch=Image.fromarray(pa,'RGBA')
     new.paste(patch,(max(0,x0-60),max(0,y0-90)),al)
 def scene(q,spec,src=None,rcs=None,gold=None):
     orig=Image.open(f'/home/user/kun-learner-profile/output/grade 9/CND/q{src or q}.webp').convert('RGBA')
