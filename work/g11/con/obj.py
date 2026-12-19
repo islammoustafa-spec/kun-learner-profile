@@ -8,8 +8,9 @@ def hue_pink_to_clay(o,col=(190,110,60)):
     """recolour pink/salmon pixels (soap) to clay brown, keep glass"""
     a=np.asarray(o).astype(float); r,g,b,al=a[...,0],a[...,1],a[...,2],a[...,3]
     m=(r>g+25)&(r>b+10)&(al>0)
+    m[:425]=False
     l=(0.3*r+0.59*g+0.11*b)/180
-    for i,c in enumerate(col): a[...,i]=np.where(m,np.clip(c*(0.55+0.6*l),0,255),a[...,i])
+    for i,c in enumerate(col): a[...,i]=np.where(m,np.clip(c*(0.45+0.55*l),0,255),a[...,i])
     return Image.fromarray(a.astype('uint8'),'RGBA')
 # ---------- primitive: glass jar with sealed lid and wool
 def wool(w,h,base,rust,seed=1):
@@ -17,7 +18,7 @@ def wool(w,h,base,rust,seed=1):
     im=Image.new('RGBA',(w*ss,h*ss),(0,0,0,0)); d=ImageDraw.Draw(im)
     cx,cy=w*ss/2,h*ss/2
     # base blob
-    d.ellipse((cx-w*ss*0.46,cy-h*ss*0.46,cx+w*ss*0.46,cy+h*ss*0.46),fill=tuple(int(c*0.6) for c in base)+(255,))
+    d.ellipse((cx-w*ss*0.46,cy-h*ss*0.46,cx+w*ss*0.46,cy+h*ss*0.46),fill=tuple(int(c*0.85) for c in base)+(255,))
     for i in range(520):
         ang=rnd.uniform(0,6.28); r=rnd.uniform(0,0.46)**0.8
         x=cx+math.cos(ang)*r*w*ss*1.0; y=cy+math.sin(ang)*r*h*ss*1.0
@@ -124,10 +125,10 @@ def bowl(w=300,juice=(245,150,20),fill=0.55,ss=3):
     d.ellipse((0,0,W_-1,rim_h),fill=(250,248,244,255),outline=(205,200,195,255),width=S)
     ix=int(W_*0.035); iy=int(rim_h*0.12)
     d.ellipse((ix,iy,W_-1-ix,rim_h-iy),fill=(215,210,205,255))
-    jx=int(W_*0.065); 
-    d.ellipse((jx,int(rim_h*0.22),W_-1-jx,rim_h-int(rim_h*0.12)),fill=tuple(int(c*0.85) for c in juice)+(255,))
-    d.ellipse((jx+S*3,int(rim_h*0.22)+S*2,W_-1-jx-S*3,rim_h-int(rim_h*0.2)),fill=juice+(255,))
-    d.ellipse((int(W_*0.18),int(rim_h*0.30),int(W_*0.45),int(rim_h*0.46)),fill=(255,225,140,255))
+    jx=int(W_*0.13); 
+    d.ellipse((jx,int(rim_h*0.42),W_-1-jx,rim_h-int(rim_h*0.08)),fill=tuple(int(c*0.8) for c in juice)+(255,))
+    d.ellipse((jx+S*3,int(rim_h*0.45)+S*2,W_-1-jx-S*3,rim_h-int(rim_h*0.15)),fill=juice+(255,))
+    d.ellipse((int(W_*0.22),int(rim_h*0.52),int(W_*0.44),int(rim_h*0.62)),fill=(255,225,140,255))
     # foot
     ft=Image.new('RGBA',(W_,Hh+S*8),(0,0,0,0)); ft.alpha_composite(im,(0,0))
     ImageDraw.Draw(ft).ellipse((int(W_*0.34),int(rim_h/2+body_h*0.93),int(W_*0.66),int(rim_h/2+body_h*0.93)+S*10),fill=(200,196,190,255))
@@ -154,8 +155,8 @@ def solar(w,d,col=(25,60,150),k=0.7,t=10,cols=3,rows=3):
     for j in range(1,rows): y=pad*0.8+(topH-1.6*pad)*j/rows; dr.line((pad,y,W2-pad,y),fill=lt+(255,),width=1)
     dr.polygon([(pad,pad*0.8),(W2*0.55,pad*0.8),(pad+ (W2-2*pad)*0.12,topH-pad*0.8),(pad,topH-pad*0.8)],fill=None)
     # sheen
-    sh=Image.new('RGBA',o.size,(0,0,0,0)); ImageDraw.Draw(sh).polygon([(pad,pad*0.8),(W2*0.5,pad*0.8),(W2*0.25,topH-pad*0.8),(pad,topH-pad*0.8)],fill=(255,255,255,45))
-    o.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5)))
+    sh=Image.new('RGBA',o.size,(0,0,0,0)); ImageDraw.Draw(sh).polygon([(pad,pad*0.8),(W2*0.5,pad*0.8),(W2*0.25,topH-pad*0.8),(pad,topH-pad*0.8)],fill=(255,255,255,40))
+    o.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
     return o
 def wax_block(w,d,h,col=(160,115,215),k=0.7):
     return plane(rect(w,d),col,k=k,t=h,rnd=3,gloss=0.35)
