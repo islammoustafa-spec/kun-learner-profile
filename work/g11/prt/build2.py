@@ -105,7 +105,9 @@ def compose(sp, wedict=None):
     from scipy import ndimage as ndi
     grect, gmode = sp['ghost'][0]
     mm, bgfull = objmask(base0, [int(v) for v in grect], gmode, sp.get('thr', 55), cthr=sp.get('cthr', .03), ret_bg=True)
-    hm = Image.new('L', base0.size, 0); ImageDraw.Draw(hm).polygon(hull, fill=255)
+    hm = Image.new('L', base0.size, 0)
+    polys_ = hull if isinstance(hull[0][0], (tuple, list)) else [hull]
+    for pl_ in polys_: ImageDraw.Draw(hm).polygon(pl_, fill=255)
     hm = np.asarray(hm.filter(ImageFilter.MaxFilter(2 * sp.get('hpad', 7) + 1))) > 0
     mm = mm & hm
     mm = ndi.binary_opening(mm, structure=np.ones((9, 9)))
@@ -118,10 +120,12 @@ def compose(sp, wedict=None):
     box_ = np.zeros(mm.shape, bool); box_[max(gry0, sp.get('fy', 760)):gry1, grx0:grx1] = True
     sh_ = ndi.binary_opening(dark & near & box_, structure=np.ones((3, 3)))
     gm = ndi.binary_dilation(mm, structure=np.ones((3, 3)), iterations=6) | ndi.binary_dilation(sh_, structure=np.ones((3, 3)), iterations=4)
-    gm = Image.fromarray((gm * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7))
-    rng_ = np.random.RandomState(3)
-    bgn = np.clip(bgfull + rng_.normal(0, 1.4, bgfull.shape), 0, 255).astype(np.uint8)
-    room_clean = Image.composite(Image.fromarray(bgn), base0, gm)
+    from b2seg import rowreflect
+    gbin = gm
+    refl = rowreflect(a0, ndi.binary_dilation(gbin, structure=np.ones((3, 3)), iterations=3))
+    refl = ndi.uniform_filter(refl, size=(1, 3, 1)) if False else refl
+    gm = Image.fromarray((gbin * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4))
+    room_clean = Image.composite(Image.fromarray(np.clip(refl, 0, 255).astype(np.uint8)), base0, gm)
     ys, xs = np.where(mm)
     hb = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
     pb = (int(hb[0]) - 6, int(hb[1]) - 6, int(hb[2]) + 6, int(hb[3]) + 6)
@@ -186,6 +190,7 @@ def map_pt(aff, x, y):
     return (aff['ox'] + (x - pb[0]) * zc, aff['oy'] + (y - pb[1]) * zc)
 
 SPECS = {}
+def R(x0, y0, x1, y1): return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 def spec(n, **k): k['name'] = n; SPECS[n] = k
 
 p131a = [(256, 610), (454, 610), (446, 647), (196, 647)]; p131b = [(502, 611), (704, 611), (706, 647), (460, 647)]
@@ -201,28 +206,28 @@ spec('132', fy=750, hpad=25, room=137,
      fills=[(p, mk_bead, (12, 9), (90, 60, 40), 10 + k) for k, p in enumerate(polys132)],
      win=((345, 117, 1295, 455), 4, 'g10prt_138.png', (420, 122, 1258, 380), [(200, 418, 815, 470), (1180, 440, 1300, 470)]),
      tb=(130, 415, 850, 800),
-     hull=[(915, 700), (950, 560), (1000, 530), (1090, 500), (1130, 455), (1230, 445), (1320, 455), (1330, 520), (1390, 520), (1470, 555), (1500, 620), (1545, 780), (1535, 825), (1380, 815), (1200, 805), (1000, 795), (920, 775)],
+     hull=[R(915,515,1140,810),R(1120,435,1345,800),R(1305,525,1550,830)],
      ghost=[((900, 440, 1650, 840), 'both')], z=1.26, dy=45)
 
 spec('133', fy=775, hpad=25, room=140, patch_up=[(250, 512, 480, 529), (530, 512, 765, 529)],
      fills=[([(258, 529), (476, 529), (428, 593), (184, 593)], mk_screw, (13, 9), (110, 80, 50), 5), ([(536, 529), (760, 529), (751, 593), (500, 593)], mk_screw, (13, 9), (110, 80, 50), 6)],
      win=((378, 185, 1282, 462), 55, 'g10prt_139.png', (322, 150, 1348, 465), ()),
      tb=(100, 500, 830, 860),
-     hull=[(955, 610), (1140, 600), (1175, 600), (1330, 615), (1490, 595), (1500, 700), (1500, 830), (1480, 880), (1330, 890), (1200, 870), (1090, 865), (960, 860)],
+     hull=[R(955,595,1195,830),R(1080,690,1335,880),R(1225,590,1495,845)],
      ghost=[((940, 580, 1520, 900), 'both')], z=1.32, dy=45)
 
 spec('134', fy=770, hpad=25, room=134,
      fills=[],
      win=((262, 182, 1445, 520), 4, 'g10prt_140.png', (378, 190, 1280, 448), ()),
      tb=(140, 505, 730, 840),
-     hull=[(915, 640), (1000, 630), (1050, 550), (1290, 545), (1290, 610), (1490, 640), (1495, 810), (1450, 860), (1250, 880), (1000, 860), (915, 830)],
+     hull=[R(915,630,1175,840),R(1045,540,1300,700),R(1205,635,1500,850)],
      ghost=[((900, 530, 1520, 900), 'both')], z=1.46, dy=45)
 
 spec('135', fy=770, hpad=25, room=135, flip=True,
      fills=[([(407, 536), (627, 536), (597, 638), (354, 636)], mk_round, (31, 22), (70, 72, 78), 7), ([(652, 536), (876, 536), (886, 636), (625, 636)], mk_square, (31, 22), (70, 72, 78), 8)],
      win=((202, 85, 1447, 520), 42, 'g9prt_q133_v5.png', (355, 150, 1315, 480), ()),
      tb=(730, 535, 1425, 850), table_right=True,
-     hull=[(240, 650), (330, 625), (420, 630), (480, 640), (650, 660), (655, 780), (600, 830), (400, 830), (250, 805)],
+     hull=[R(240,645,400,810),R(370,620,525,725),R(355,690,525,835),R(500,655,655,795)],
      ghost=[((200, 600, 700, 860), 'both')], z=1.54, dy=45)
 
 b1 = [(202, 516), (235, 498), (270, 488), (310, 488), (350, 497), (395, 507), (430, 516), (359, 593), (109, 593)]
@@ -230,8 +235,8 @@ b2 = [(465, 519), (495, 508), (530, 502), (560, 494), (600, 498), (650, 508), (6
 spec('136', fy=760, hpad=25, room=131,
      fills=[(b1, marble(10), (11, 8), (70, 55, 50), 9), (b2, marble(19), (19, 13), (70, 55, 50), 11)],
      tb=(45, 455, 740, 865),
-     hull=[(900, 520), (1000, 480), (1120, 400), (1500, 395), (1640, 560), (1640, 800), (1600, 880), (1400, 890), (1120, 870), (940, 840), (900, 700)],
-     ghost=[((890, 380, 1672, 900), 'both')], z=1.19, dy=45)
+     hull=[R(895,550,1170,780),R(1015,585,1315,890),R(1305,575,1635,895),R(1200,400,1500,595)],
+     ghost=[((880, 380, 1658, 905), 'both')], z=1.19, dy=45)
 
 spec('137', fy=800, hpad=25, room=132, patch_up=[(200, 600, 470, 610), (480, 600, 715, 610)],
      fills=[([(256, 610), (454, 610), (446, 647), (196, 647)], tile(4, 30), (24, 17), (120, 90, 60), 12),
@@ -247,7 +252,7 @@ spec('138', fy=740, hpad=25, room=131, flip=True,
             (b2, nail(56, 5), (28, 15), (60, 50, 45), 43)],
      win=((464, 125, 1210, 502), 4, 'g10prt_133.png', (775, 128, 1258, 375), ()),
      tb=(930, 470, 1560, 860), table_right=True,
-     hull=[(45, 640), (150, 590), (150, 385), (455, 385), (470, 560), (520, 555), (770, 590), (770, 760), (650, 800), (650, 870), (360, 890), (100, 890), (45, 870)],
+     hull=[R(40,620,370,895),R(355,585,660,885),R(495,550,780,780),R(140,375,470,585)],
      ghost=[((30, 370, 840, 905), 'both')], z=1.26, dy=45)
 
 bx = [[(270, 545), (370, 540), (405, 560), (410, 582), (285, 586), (272, 560)],

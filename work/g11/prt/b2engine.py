@@ -43,7 +43,9 @@ def compose(sp, wedict=None):
     from scipy import ndimage as ndi
     grect, gmode = sp['ghost'][0]
     mm, bgfull = objmask(base0, [int(v) for v in grect], gmode, sp.get('thr', 55), cthr=sp.get('cthr', .03), ret_bg=True)
-    hm = Image.new('L', base0.size, 0); ImageDraw.Draw(hm).polygon(hull, fill=255)
+    hm = Image.new('L', base0.size, 0)
+    polys_ = hull if isinstance(hull[0][0], (tuple, list)) else [hull]
+    for pl_ in polys_: ImageDraw.Draw(hm).polygon(pl_, fill=255)
     hm = np.asarray(hm.filter(ImageFilter.MaxFilter(2 * sp.get('hpad', 7) + 1))) > 0
     mm = mm & hm
     mm = ndi.binary_opening(mm, structure=np.ones((9, 9)))
@@ -56,10 +58,12 @@ def compose(sp, wedict=None):
     box_ = np.zeros(mm.shape, bool); box_[max(gry0, sp.get('fy', 760)):gry1, grx0:grx1] = True
     sh_ = ndi.binary_opening(dark & near & box_, structure=np.ones((3, 3)))
     gm = ndi.binary_dilation(mm, structure=np.ones((3, 3)), iterations=6) | ndi.binary_dilation(sh_, structure=np.ones((3, 3)), iterations=4)
-    gm = Image.fromarray((gm * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7))
-    rng_ = np.random.RandomState(3)
-    bgn = np.clip(bgfull + rng_.normal(0, 1.4, bgfull.shape), 0, 255).astype(np.uint8)
-    room_clean = Image.composite(Image.fromarray(bgn), base0, gm)
+    from b2seg import rowreflect
+    gbin = gm
+    refl = rowreflect(a0, ndi.binary_dilation(gbin, structure=np.ones((3, 3)), iterations=3))
+    refl = ndi.uniform_filter(refl, size=(1, 3, 1)) if False else refl
+    gm = Image.fromarray((gbin * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4))
+    room_clean = Image.composite(Image.fromarray(np.clip(refl, 0, 255).astype(np.uint8)), base0, gm)
     ys, xs = np.where(mm)
     hb = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
     pb = (int(hb[0]) - 6, int(hb[1]) - 6, int(hb[2]) + 6, int(hb[3]) + 6)

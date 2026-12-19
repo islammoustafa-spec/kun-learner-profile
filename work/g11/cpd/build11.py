@@ -1,10 +1,11 @@
 import sys, json, math
 sys.path.insert(0,'/home/user/kun-learner-profile/work/g10/cpd')
-import build10 as B
+import build10 as B10
 from build10 import *
 ROOT='/home/user/kun-learner-profile'
-B.OUT=OUT=f'{ROOT}/output/grade 11/CPD'; B.WEOUT=WEOUT=f'{ROOT}/output/grade 11/WE'
-B.S10=json.load(open(f'{ROOT}/work/sheet11.json'))
+B10.OUT=OUT=f'{ROOT}/output/grade 11/CPD'; B10.WEOUT=WEOUT=f'{ROOT}/output/grade 11/WE'
+B10.S10=json.load(open(f'{ROOT}/work/sheet11.json'))
+CELLS['s']=SHP.flip(SHP.S4)  # S piece chirality so the key set tiles by rotation only
 CELLS['v3']=[(0,0),(0,1),(1,1)]
 STY9['v3']=((230,90,60),'check')
 STY9['i3']=(PU,'none')
@@ -34,12 +35,13 @@ O={
 'G11-CPD-009':('x009',star(),[['tz','tz']+['tri']*6,['rh','rh']+['tri']*6,['tz','tz']+['tri']*5,['tz','tz']+['tri']*6+['sq']]),
 'G11-CPD-APP1':('xAPP1',R(3,3),[['i3','i3'],['i3','i3','v3'],['i3','i3','i3','m'],['i3','i3','i3']]),
 }
-B.O=O
-B.BG={'x001':'005','x002':'006','x003':'007','x004':'008','x005':'009','x006':'APP1','x007':'g10new','x008':'001','x009':'002','xAPP1':'003','WE':'WE'}
-def verify():
+B10.O=O
+B10.BG={'x001':'005','x002':'006','x003':'007','x004':'008','x005':'009','x006':'APP1','x007':'g10new','x008':'001','x009':'002','xAPP1':'003','WE':'WE'}
+def verify(only=None):
     cells={'001':(5,4),'002':(5,3),'004':(5,5),'005':(10,4),'007':(8,5),'008':(10,5),'APP1':(3,3)}
     for i,(bg,tg,opts) in O.items():
         n=i.split('-')[-1]
+        if only and n not in only: continue
         for L,o in zip('abcd',opts):
             if n in cells:
                 w,h=cells[n]; ps=[CELLS[k] for k in o]
@@ -69,9 +71,9 @@ def make_we():
     c.convert('RGB').save(f'{WEOUT}/G11-CPD-WE.webp','WEBP',quality=90); return round(u),(fy1,y1)
 if __name__=='__main__':
     args=sys.argv[1:]
-    if 'verify' in args: verify()
+    if 'verify' in args: verify([a for a in args if a!='verify'])
     else:
         for i in O:
             if args and i not in args: continue
-            print(i,B.make_scene(i),B.make_answers(i),flush=True)
+            print(i,B10.make_scene(i),B10.make_answers(i),flush=True)
         if not args or 'WE' in args: print(make_we())

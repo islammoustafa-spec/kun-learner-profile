@@ -37,3 +37,30 @@ def objmask(img, rect, mode='both', thr=55, minarea=1500, cthr=0.0, ret_bg=False
         fb = a.copy(); fb[y0:y1, x0:x1] = bg
         return full, fb
     return full
+
+def rowreflect(a, m):
+    """fill masked pixels per row by reflecting the nearest clean pixels (keeps horizontal structure)"""
+    out = a.copy(); h, w = m.shape
+    for y in np.where(m.any(axis=1))[0]:
+        row = m[y]
+        d = np.diff(np.concatenate([[0], row.astype(int), [0]]))
+        starts = np.where(d == 1)[0]; ends = np.where(d == -1)[0]
+        for s, e in zip(starts, ends):
+            n = e - s
+            # clean space left / right
+            ls = s; k = s
+            while k > 0 and not row[k - 1]: k -= 1
+            lc = s - k
+            k2 = e
+            while k2 < w and not row[k2]: k2 += 1
+            rc = k2 - e
+            if lc >= rc and lc > 4:
+                for i in range(n):
+                    j = s - 1 - (i % (2 * lc)) if (i % (2 * lc)) < lc else s - lc + ((i % (2 * lc)) - lc)
+                    out[y, s + i] = a[y, max(0, min(w - 1, j))]
+            elif rc > 4:
+                for i in range(n):
+                    t = i % (2 * rc)
+                    j = e + t if t < rc else e + (2 * rc - 1 - t)
+                    out[y, s + i] = a[y, max(0, min(w - 1, j))]
+    return out
