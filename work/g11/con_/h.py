@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g11/con')
+import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g11/con_')
 from lib import *
 import lib, math
 def band2(png,y0,h=720,patch=None):

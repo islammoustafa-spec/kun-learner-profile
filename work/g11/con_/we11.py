@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g11/con')
+import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g11/con_')
 from s11 import *
 cv=two('g9con_WEbg.png',250)
 na=nut(84,(170,180,205)); nb=nut(84,(232,172,50))

@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g11/con')
+import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g11/con_')
 from obj import *
 CLAY=(176,92,52)
 def _cell(i): return gcell('g9con_gridC_nobg.png',i)

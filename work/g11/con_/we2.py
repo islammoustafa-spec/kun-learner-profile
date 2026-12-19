@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g11/con')
+import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g11/con_')
 from v2 import *
 cv=two('wind')
 na=nut3d(92,(190,200,222)); nb=nut3d(92,(238,176,46))

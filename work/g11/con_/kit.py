@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g11/con')
+import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g11/con_')
 from h import *
 import math, random
 from obj import scale_rig

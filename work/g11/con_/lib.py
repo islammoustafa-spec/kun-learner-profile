@@ -6,7 +6,7 @@ OUT=R+'output/grade 11/CON_/'
 SCR='/tmp/claude-0/s/365946204365/scratchpad/'
 W,H=1672,941; PH=470
 BG=(242,242,242)
-ARROW=Image.open(R+'work/g11/con/arrow.png').convert('RGBA')
+ARROW=Image.open(R+'work/g11/con_/arrow.png').convert('RGBA')
 
 def band(png,y0,h=720):
     """crop a panel band (2560 wide) -> 1672x470"""

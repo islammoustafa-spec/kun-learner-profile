@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g11/con')
+import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g11/con_')
 from kit import *
 def sv(cv,name): cv.save(SCR+name+'.png'); cv.save(OUT+name+'.webp','WEBP',quality=92)
 K=1672/2560

@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g11/con')
+import sys; sys.path.insert(0,'/home/user/kun-learner-profile/work/g11/con_')
 from v2 import *
 def sc_(n): one(SCALE,n,w=900)
 def qm_(n): one(QM,n,h=800)
