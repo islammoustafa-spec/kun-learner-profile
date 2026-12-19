@@ -106,7 +106,7 @@ def item(n):
             dash=[((0,.5),(.25,.75)),((.25,.75),(0,1))],creases=c89,
             wrong=lambda H,fo:unfold(H,[RX(.5),RY(.5),RD,RX(.25)]),few=FEW)
     if n==10:
-        A=rot_poly(arrow(.25,.5,L=.4,hw=.085,sw=.034),.25,.5,-math.pi/5)
+        A=rot_poly(arrow(.25,.36,L=.4,hw=.085,sw=.034),.25,.36,-math.pi/5)
         return dict(F=[(0,0),(.5,0),(.5,1),(0,1)],folds=[RX(.5)],holes=[A],col=ORA,dash=[((.5,0),(.5,1))],
             creases=[(.5,0,.5,1)],wrong=lambda H,fo:H+refl(H,RY(.5)))
 def opened_polys(n,kind):
